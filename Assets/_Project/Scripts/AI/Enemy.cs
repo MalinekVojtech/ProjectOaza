@@ -1,0 +1,134 @@
+using ProjectOaza.Combat;
+using UnityEngine;
+using UnityEngine.AI;
+
+namespace ProjectOaza.AI
+{
+    /// <summary>
+    /// Connects the parts of an enemy and owns its state machine. Behavior lives in the states,
+    /// differences between enemy types live in <see cref="EnemyData"/> and <see cref="EnemyAttack"/>.
+    /// </summary>
+    [RequireComponent(typeof(NavMeshAgent), typeof(HealthSystem), typeof(EnemyAnimator))]
+    public sealed class Enemy : MonoBehaviour
+    {
+        private const string PlayerTag = "Player";
+        private const float StaggerDecayPerSecond = 4f;
+        private const float TurnSpeed = 360f;
+
+        [SerializeField] private EnemyData data;
+
+        private readonly StateMachine stateMachine = new StateMachine();
+        private float staggerBuildup;
+
+        public EnemyData Data => data;
+        public NavMeshAgent Agent { get; private set; }
+        public HealthSystem Health { get; private set; }
+        public EnemyAnimator Animator { get; private set; }
+        public EnemyAttack Attack { get; private set; }
+        public HealthSystem Target { get; private set; }
+
+        public IdleState IdleState { get; private set; }
+        public ChaseState ChaseState { get; private set; }
+        public AttackState AttackState { get; private set; }
+        public StaggerState StaggerState { get; private set; }
+        public DeadState DeadState { get; private set; }
+
+        public bool IsStaggered => stateMachine.Current == StaggerState;
+        public bool HasLivingTarget => Target != null && !Target.IsDead;
+
+        /// <summary>Horizontal offset from the enemy to the player.</summary>
+        public Vector3 ToTarget
+        {
+            get
+            {
+                Vector3 offset = Target.transform.position - transform.position;
+                offset.y = 0f;
+                return offset;
+            }
+        }
+
+        private void Awake()
+        {
+            Agent = GetComponent<NavMeshAgent>();
+            Health = GetComponent<HealthSystem>();
+            Animator = GetComponent<EnemyAnimator>();
+            Attack = GetComponent<EnemyAttack>();
+
+            IdleState = new IdleState(this);
+            ChaseState = new ChaseState(this);
+            AttackState = new AttackState(this);
+            StaggerState = new StaggerState(this);
+            DeadState = new DeadState(this);
+        }
+
+        private void OnEnable()
+        {
+            Health.Damaged += OnDamaged;
+            Health.Died += OnDied;
+        }
+
+        private void OnDisable()
+        {
+            Health.Damaged -= OnDamaged;
+            Health.Died -= OnDied;
+        }
+
+        private void Start()
+        {
+            GameObject player = GameObject.FindGameObjectWithTag(PlayerTag);
+            Target = player != null ? player.GetComponent<HealthSystem>() : null;
+
+            Health.SetMax(data.MaxHealth);
+            Agent.speed = data.MoveSpeed;
+            stateMachine.ChangeState(IdleState);
+        }
+
+        private void Update()
+        {
+            staggerBuildup = Mathf.Max(0f, staggerBuildup - StaggerDecayPerSecond * Time.deltaTime);
+            stateMachine.Tick();
+        }
+
+        public void ChangeState(IState next)
+        {
+            if (stateMachine.Current != DeadState)
+            {
+                stateMachine.ChangeState(next);
+            }
+        }
+
+        public void FaceTarget()
+        {
+            Vector3 direction = ToTarget;
+            if (direction.sqrMagnitude > 0.01f)
+            {
+                transform.rotation = Quaternion.RotateTowards(
+                    transform.rotation, Quaternion.LookRotation(direction), TurnSpeed * Time.deltaTime);
+            }
+        }
+
+        private void OnDamaged(DamageInfo damage)
+        {
+            if (Health.IsDead || IsStaggered)
+            {
+                return;
+            }
+
+            staggerBuildup += damage.Knockback;
+            if (staggerBuildup >= data.StaggerThreshold)
+            {
+                staggerBuildup = 0f;
+                ChangeState(StaggerState);
+            }
+            else if (stateMachine.Current == IdleState && HasLivingTarget)
+            {
+                ChangeState(ChaseState);
+            }
+        }
+
+        private void OnDied()
+        {
+            ChangeState(DeadState);
+        }
+    }
+}

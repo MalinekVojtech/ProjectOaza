@@ -52,6 +52,12 @@ namespace ProjectOaza.Combat
             }
         }
 
+        public void SetMax(float value)
+        {
+            maxHealth = value;
+            RestoreFull();
+        }
+
         public void RestoreFull()
         {
             SetHealth(maxHealth);

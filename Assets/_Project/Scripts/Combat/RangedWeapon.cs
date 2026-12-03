@@ -19,6 +19,7 @@ namespace ProjectOaza.Combat
 
         /// <summary>Raised when ammo or the reloading state changes.</summary>
         public event Action AmmoChanged;
+        public event Action Fired;
 
         public override WeaponData Data => data;
         public int Magazine { get; private set; }
@@ -88,6 +89,7 @@ namespace ProjectOaza.Combat
             }
 
             muzzleFlash.Play();
+            Fired?.Invoke();
             Magazine--;
             AmmoChanged?.Invoke();
 

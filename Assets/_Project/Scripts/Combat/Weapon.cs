@@ -8,9 +8,15 @@ namespace ProjectOaza.Combat
         [Tooltip("Everything the attack can hit, including walls.")]
         [SerializeField] private LayerMask hitMask = ~0;
 
+        [Header("Hands")]
+        [SerializeField] private Transform rightHandGrip;
+        [SerializeField] private Transform leftHandGrip;
+
         private float nextAttackTime;
 
         public abstract WeaponData Data { get; }
+        public Transform RightHandGrip => rightHandGrip;
+        public Transform LeftHandGrip => leftHandGrip;
         protected LayerMask HitMask => hitMask;
 
         public void TryAttack(Vector3 origin, Vector3 direction)

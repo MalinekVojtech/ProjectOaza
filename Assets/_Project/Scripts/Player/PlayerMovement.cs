@@ -13,7 +13,7 @@ namespace ProjectOaza.Player
         // Keeps the controller pressed to the ground so it does not hop when walking down slopes.
         private const float GroundedVerticalSpeed = -4f;
 
-        [SerializeField, Min(0f)] private float moveSpeed = 6f;
+        [SerializeField, Min(0.1f)] private float moveSpeed = 6f;
         [SerializeField, Min(0f)] private float acceleration = 70f;
         [SerializeField, Min(0f)] private float deceleration = 90f;
         [SerializeField] private float gravity = -25f;
@@ -27,6 +27,9 @@ namespace ProjectOaza.Player
 
         /// <summary>Direction the player wants to walk in, in world space. Zero when idle.</summary>
         public Vector3 MoveDirection => CameraRelativeInput.ToWorld(input.Move, cameraTransform);
+
+        /// <summary>World velocity where length 1 means full running speed.</summary>
+        public Vector3 NormalizedVelocity => Vector3.ClampMagnitude(planarVelocity / moveSpeed, 1f);
 
         private void Awake()
         {

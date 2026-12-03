@@ -8,7 +8,8 @@ namespace ProjectOaza.Combat
     {
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
 
-        [SerializeField] private Color flashColor = Color.white;
+        [ColorUsage(false, true)]
+        [SerializeField] private Color flashColor = new Color(5f, 5f, 5f);
         [SerializeField, Min(0.01f)] private float duration = 0.08f;
 
         private HealthSystem health;

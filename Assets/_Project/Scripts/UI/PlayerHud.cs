@@ -14,11 +14,14 @@ namespace ProjectOaza.UI
         [SerializeField] private TMP_Text weaponText;
         [SerializeField] private TMP_Text ammoText;
 
+        [SerializeField] private GameObject deathMessage;
+
         private RangedWeapon shownGun;
 
         private void Start()
         {
             health.HealthChanged += ShowHealth;
+            health.Died += ShowDeath;
             weapons.WeaponChanged += ShowWeapon;
             ShowHealth(health.Current, health.Max);
             ShowWeapon(weapons.Current);
@@ -27,6 +30,7 @@ namespace ProjectOaza.UI
         private void OnDestroy()
         {
             health.HealthChanged -= ShowHealth;
+            health.Died -= ShowDeath;
             weapons.WeaponChanged -= ShowWeapon;
             TrackGun(null);
         }
@@ -34,6 +38,11 @@ namespace ProjectOaza.UI
         private void ShowHealth(float current, float max)
         {
             healthText.text = $"HP {Mathf.CeilToInt(current)} / {Mathf.CeilToInt(max)}";
+        }
+
+        private void ShowDeath()
+        {
+            deathMessage.SetActive(true);
         }
 
         private void ShowWeapon(Weapon weapon)

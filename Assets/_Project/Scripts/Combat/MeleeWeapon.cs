@@ -16,14 +16,20 @@ namespace ProjectOaza.Combat
 
         private readonly Collider[] overlaps = new Collider[MaxColliders];
         private readonly HashSet<IDamageable> alreadyHit = new HashSet<IDamageable>();
+        private Quaternion restRotation;
         private float swingTimer;
 
         public override WeaponData Data => data;
 
+        private void Awake()
+        {
+            restRotation = swingPivot.localRotation;
+        }
+
         private void OnDisable()
         {
             swingTimer = 0f;
-            swingPivot.localRotation = Quaternion.identity;
+            swingPivot.localRotation = restRotation;
         }
 
         private void Update()
@@ -36,7 +42,7 @@ namespace ProjectOaza.Combat
             swingTimer -= Time.deltaTime;
             float progress = 1f - swingTimer / swingDuration;
             float angle = Mathf.Lerp(data.ArcAngle * 0.5f, -data.ArcAngle * 0.5f, progress);
-            swingPivot.localRotation = swingTimer > 0f ? Quaternion.Euler(0f, angle, 0f) : Quaternion.identity;
+            swingPivot.localRotation = swingTimer > 0f ? Quaternion.Euler(0f, angle, 0f) : restRotation;
         }
 
         protected override void Attack(Vector3 origin, Vector3 direction)

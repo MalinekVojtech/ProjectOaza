@@ -1,0 +1,58 @@
+using UnityEngine;
+
+namespace ProjectOaza.AI
+{
+    /// <summary>Balance values of one enemy type.</summary>
+    [CreateAssetMenu(fileName = "Enemy", menuName = "Project Oaza/Enemy")]
+    public sealed class EnemyData : ScriptableObject
+    {
+        [Header("Body")]
+        [SerializeField, Min(1f)] private float maxHealth = 60f;
+        [SerializeField, Min(0f)] private float moveSpeed = 2f;
+        [Tooltip("How long the body stays after death. 0 = disappears immediately.")]
+        [SerializeField, Min(0f)] private float corpseDuration = 8f;
+
+        [Header("Senses")]
+        [SerializeField, Min(0f)] private float detectionRange = 14f;
+        [SerializeField, Min(0f)] private float loseRange = 35f;
+
+        [Header("Attack")]
+        [SerializeField, Min(0f)] private float attackRange = 1.6f;
+        [SerializeField, Min(0f)] private float attackDamage = 10f;
+        [SerializeField, Min(0f)] private float attackKnockback = 3f;
+        [Tooltip("Warning time before the attack lands. The player can dodge during it.")]
+        [SerializeField, Min(0.05f)] private float attackWindup = 0.6f;
+        [Tooltip("Length of the whole attack including the windup and the rest after it.")]
+        [SerializeField, Min(0.1f)] private float attackDuration = 1.4f;
+
+        [Header("Stagger")]
+        [Tooltip("Knockback needed in a short time to interrupt the enemy.")]
+        [SerializeField, Min(0f)] private float staggerThreshold = 6f;
+        [SerializeField, Min(0f)] private float staggerDuration = 0.6f;
+        [Tooltip("1 = full knockback, 0 = cannot be pushed.")]
+        [SerializeField, Range(0f, 1f)] private float pushMultiplier = 1f;
+
+        [Header("Only some enemy types")]
+        [SerializeField, Min(0f)] private float projectileSpeed = 14f;
+        [SerializeField, Min(0f)] private float explosionRadius = 3.5f;
+        [Tooltip("Damage taken from the front when armored. 0.25 = a quarter.")]
+        [SerializeField, Range(0f, 1f)] private float frontalDamageMultiplier = 0.25f;
+
+        public float MaxHealth => maxHealth;
+        public float MoveSpeed => moveSpeed;
+        public float CorpseDuration => corpseDuration;
+        public float DetectionRange => detectionRange;
+        public float LoseRange => loseRange;
+        public float AttackRange => attackRange;
+        public float AttackDamage => attackDamage;
+        public float AttackKnockback => attackKnockback;
+        public float AttackWindup => attackWindup;
+        public float AttackDuration => attackDuration;
+        public float StaggerThreshold => staggerThreshold;
+        public float StaggerDuration => staggerDuration;
+        public float PushMultiplier => pushMultiplier;
+        public float ProjectileSpeed => projectileSpeed;
+        public float ExplosionRadius => explosionRadius;
+        public float FrontalDamageMultiplier => frontalDamageMultiplier;
+    }
+}
