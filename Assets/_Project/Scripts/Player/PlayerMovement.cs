@@ -1,0 +1,66 @@
+using ProjectOaza.Core;
+using UnityEngine;
+
+namespace ProjectOaza.Player
+{
+    /// <summary>
+    /// Moves the CharacterController relative to the camera. Other systems (dash, later knockback)
+    /// can temporarily take over through <see cref="BeginForcedMove"/>.
+    /// </summary>
+    [RequireComponent(typeof(CharacterController), typeof(PlayerInputReader))]
+    public sealed class PlayerMovement : MonoBehaviour
+    {
+        // Keeps the controller pressed to the ground so it does not hop when walking down slopes.
+        private const float GroundedVerticalSpeed = -4f;
+
+        [SerializeField, Min(0f)] private float moveSpeed = 6f;
+        [SerializeField, Min(0f)] private float acceleration = 70f;
+        [SerializeField, Min(0f)] private float deceleration = 90f;
+        [SerializeField] private float gravity = -25f;
+
+        private CharacterController controller;
+        private PlayerInputReader input;
+        private Transform cameraTransform;
+        private Vector3 planarVelocity;
+        private float verticalSpeed;
+        private bool isForced;
+
+        /// <summary>Direction the player wants to walk in, in world space. Zero when idle.</summary>
+        public Vector3 MoveDirection => CameraRelativeInput.ToWorld(input.Move, cameraTransform);
+
+        private void Awake()
+        {
+            controller = GetComponent<CharacterController>();
+            input = GetComponent<PlayerInputReader>();
+            cameraTransform = Camera.main.transform;
+        }
+
+        private void Update()
+        {
+            if (!isForced)
+            {
+                Vector3 targetVelocity = MoveDirection * moveSpeed;
+                float rate = targetVelocity.sqrMagnitude > 0f ? acceleration : deceleration;
+                planarVelocity = Vector3.MoveTowards(planarVelocity, targetVelocity, rate * Time.deltaTime);
+            }
+
+            verticalSpeed = controller.isGrounded && verticalSpeed <= 0f
+                ? GroundedVerticalSpeed
+                : verticalSpeed + gravity * Time.deltaTime;
+
+            controller.Move((planarVelocity + Vector3.up * verticalSpeed) * Time.deltaTime);
+        }
+
+        public void BeginForcedMove(Vector3 velocity)
+        {
+            isForced = true;
+            planarVelocity = velocity;
+        }
+
+        public void EndForcedMove()
+        {
+            isForced = false;
+            planarVelocity = Vector3.ClampMagnitude(planarVelocity, moveSpeed);
+        }
+    }
+}

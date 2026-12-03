@@ -1,0 +1,79 @@
+using System;
+using ProjectOaza.Core;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace ProjectOaza.Player
+{
+    /// <summary>
+    /// The only player script that talks to the Input System. Everything else reads values from here.
+    /// </summary>
+    public sealed class PlayerInputReader : MonoBehaviour
+    {
+        private const float StickThresholdSqr = 0.04f;
+
+        private GameInputActions actions;
+        private Vector2 lastPointerPosition;
+
+        public event Action DashPressed;
+
+        public Vector2 Move { get; private set; }
+        public Vector2 PointerPosition { get; private set; }
+        public Vector2 AimStick { get; private set; }
+
+        /// <summary>Mouse wheel movement this frame. Positive means scrolling up.</summary>
+        public float Zoom { get; private set; }
+
+        /// <summary>True while the player aims with a gamepad stick instead of the mouse.</summary>
+        public bool IsAimingWithStick { get; private set; }
+
+        private void Awake()
+        {
+            actions = new GameInputActions();
+        }
+
+        private void OnEnable()
+        {
+            actions.Player.Dash.performed += OnDashPerformed;
+            actions.Player.Enable();
+        }
+
+        private void OnDisable()
+        {
+            actions.Player.Dash.performed -= OnDashPerformed;
+            actions.Player.Disable();
+            Move = Vector2.zero;
+            AimStick = Vector2.zero;
+            Zoom = 0f;
+        }
+
+        private void OnDestroy()
+        {
+            actions.Dispose();
+        }
+
+        private void Update()
+        {
+            Move = Vector2.ClampMagnitude(actions.Player.Move.ReadValue<Vector2>(), 1f);
+            PointerPosition = actions.Player.AimPointer.ReadValue<Vector2>();
+            AimStick = actions.Player.AimStick.ReadValue<Vector2>();
+            Zoom = Mathf.Clamp(actions.Player.Zoom.ReadValue<float>(), -1f, 1f);
+
+            if (AimStick.sqrMagnitude > StickThresholdSqr)
+            {
+                IsAimingWithStick = true;
+            }
+            else if (PointerPosition != lastPointerPosition)
+            {
+                IsAimingWithStick = false;
+            }
+
+            lastPointerPosition = PointerPosition;
+        }
+
+        private void OnDashPerformed(InputAction.CallbackContext context)
+        {
+            DashPressed?.Invoke();
+        }
+    }
+}

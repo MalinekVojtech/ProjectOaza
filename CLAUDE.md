@@ -37,7 +37,7 @@
 ---
 
 ## 4. GAME DESIGN SPECIFICATION
-* **Camera & Genre:** 2.5D Isometric Top-Down Action Survival Shooter (60–70° angled perspective inspired by *Hades*, smooth damping follow with subtle look-ahead toward the mouse cursor).
+* **Camera & Genre:** 2.5D Isometric Top-Down Action Survival Shooter (distant 50° angled perspective inspired by *Project Zomboid* and *Last Train Home*, mouse wheel zoom, smooth damping follow with subtle look-ahead toward the mouse cursor).
 * **Protagonist:** Jack Miller, a survivor arriving by boat at an isolated island ("Oáza") expecting a safe haven, only to find a military bio-weapon zombie outbreak.
 * **Movement & Dash:**
   * Snappy 8-directional movement (`CharacterController` or `Rigidbody` — optimized for isometric slope/obstacle handling and NavMesh compatibility).
