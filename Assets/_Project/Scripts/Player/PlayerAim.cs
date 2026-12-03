@@ -11,8 +11,17 @@ namespace ProjectOaza.Player
 
         [SerializeField, Min(0f)] private float rotationSharpness = 25f;
 
+        [Tooltip("Height of the weapon. Shots fly at this height, so the cursor aims at the body, not the feet.")]
+        [SerializeField, Min(0f)] private float aimHeight = 1.2f;
+
         private PlayerInputReader input;
         private Camera mainCamera;
+
+        /// <summary>Point where attacks start.</summary>
+        public Vector3 AimOrigin => transform.position + Vector3.up * aimHeight;
+
+        /// <summary>Exact horizontal direction to the cursor, without rotation smoothing.</summary>
+        public Vector3 AimDirection { get; private set; }
 
         /// <summary>
         /// Where the player looks on the screen: (0,0) is the center, length 1 is the edge.
@@ -36,18 +45,19 @@ namespace ProjectOaza.Player
         {
             input = GetComponent<PlayerInputReader>();
             mainCamera = Camera.main;
+            AimDirection = transform.forward;
         }
 
         private void Update()
         {
             Vector3 direction = GetAimDirection();
-            if (direction.sqrMagnitude < MinAimDistanceSqr)
+            if (direction.sqrMagnitude >= MinAimDistanceSqr)
             {
-                return;
+                AimDirection = direction.normalized;
             }
 
             float blend = 1f - Mathf.Exp(-rotationSharpness * Time.deltaTime);
-            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), blend);
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(AimDirection), blend);
         }
 
         private Vector3 GetAimDirection()
@@ -58,8 +68,8 @@ namespace ProjectOaza.Player
             }
 
             Ray ray = mainCamera.ScreenPointToRay(input.PointerPosition);
-            Plane ground = new Plane(Vector3.up, transform.position);
-            if (!ground.Raycast(ray, out float distance))
+            Plane aimPlane = new Plane(Vector3.up, AimOrigin);
+            if (!aimPlane.Raycast(ray, out float distance))
             {
                 return Vector3.zero;
             }

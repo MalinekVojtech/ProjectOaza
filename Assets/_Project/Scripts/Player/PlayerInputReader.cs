@@ -16,6 +16,11 @@ namespace ProjectOaza.Player
         private Vector2 lastPointerPosition;
 
         public event Action DashPressed;
+        public event Action ReloadPressed;
+        public event Action NextWeaponPressed;
+
+        /// <summary>Weapon slot index, starting at 0.</summary>
+        public event Action<int> WeaponSlotPressed;
 
         public Vector2 Move { get; private set; }
         public Vector2 PointerPosition { get; private set; }
@@ -23,6 +28,9 @@ namespace ProjectOaza.Player
 
         /// <summary>Mouse wheel movement this frame. Positive means scrolling up.</summary>
         public float Zoom { get; private set; }
+
+        public bool IsAttackHeld => actions.Player.Attack.IsPressed();
+        public bool WasAttackPressed => actions.Player.Attack.WasPressedThisFrame();
 
         /// <summary>True while the player aims with a gamepad stick instead of the mouse.</summary>
         public bool IsAimingWithStick { get; private set; }
@@ -35,12 +43,18 @@ namespace ProjectOaza.Player
         private void OnEnable()
         {
             actions.Player.Dash.performed += OnDashPerformed;
+            actions.Player.Reload.performed += OnReloadPerformed;
+            actions.Player.NextWeapon.performed += OnNextWeaponPerformed;
+            actions.Player.WeaponSlot.performed += OnWeaponSlotPerformed;
             actions.Player.Enable();
         }
 
         private void OnDisable()
         {
             actions.Player.Dash.performed -= OnDashPerformed;
+            actions.Player.Reload.performed -= OnReloadPerformed;
+            actions.Player.NextWeapon.performed -= OnNextWeaponPerformed;
+            actions.Player.WeaponSlot.performed -= OnWeaponSlotPerformed;
             actions.Player.Disable();
             Move = Vector2.zero;
             AimStick = Vector2.zero;
@@ -74,6 +88,26 @@ namespace ProjectOaza.Player
         private void OnDashPerformed(InputAction.CallbackContext context)
         {
             DashPressed?.Invoke();
+        }
+
+        private void OnReloadPerformed(InputAction.CallbackContext context)
+        {
+            ReloadPressed?.Invoke();
+        }
+
+        private void OnNextWeaponPerformed(InputAction.CallbackContext context)
+        {
+            NextWeaponPressed?.Invoke();
+        }
+
+        private void OnWeaponSlotPerformed(InputAction.CallbackContext context)
+        {
+            // Bindings are scaled so that key 1 gives 1, key 2 gives 2... Releasing a key gives 0.
+            int slot = Mathf.RoundToInt(context.ReadValue<float>());
+            if (slot > 0)
+            {
+                WeaponSlotPressed?.Invoke(slot - 1);
+            }
         }
     }
 }

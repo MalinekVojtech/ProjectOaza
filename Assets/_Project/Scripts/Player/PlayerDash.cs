@@ -1,4 +1,5 @@
 using System;
+using ProjectOaza.Combat;
 using UnityEngine;
 
 namespace ProjectOaza.Player
@@ -8,7 +9,7 @@ namespace ProjectOaza.Player
     /// the "PlayerDash" layer, which does not collide with the "Enemy" layer.
     /// </summary>
     [RequireComponent(typeof(PlayerMovement), typeof(PlayerInputReader))]
-    public sealed class PlayerDash : MonoBehaviour
+    public sealed class PlayerDash : MonoBehaviour, IDamageModifier
     {
         private const string DashLayerName = "PlayerDash";
 
@@ -59,6 +60,11 @@ namespace ProjectOaza.Player
             invulnerabilityTimer = Mathf.Max(0f, invulnerabilityTimer - Time.deltaTime);
             UpdateDash();
             UpdateRecharge();
+        }
+
+        float IDamageModifier.GetDamageMultiplier(DamageInfo damage)
+        {
+            return IsInvulnerable ? 0f : 1f;
         }
 
         private void TryDash()

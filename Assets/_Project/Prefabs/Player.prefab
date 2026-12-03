@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 6649291784342617380}
   - component: {fileID: 4909677615496375736}
   - component: {fileID: 4451653308178250392}
+  - component: {fileID: 4977830161502696565}
+  - component: {fileID: 2307920581886752237}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -35,6 +37,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6217445836635554471}
+  - {fileID: 5922683885199973739}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &8777892171645963748
@@ -103,6 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerAim
   rotationSharpness: 25
+  aimHeight: 1.2
 --- !u!114 &4451653308178250392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120,6 +124,37 @@ MonoBehaviour:
   invulnerabilityDuration: 0.25
   maxCharges: 2
   rechargeTime: 1.2
+--- !u!114 &4977830161502696565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656070459123572866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61314aefb51d9a94f8a1f1318a572dbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Combat.HealthSystem
+  maxHealth: 100
+--- !u!114 &2307920581886752237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656070459123572866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e810dba7487398499e7072d245f4e89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerWeapons
+  weaponSocket: {fileID: 5922683885199973739}
+  weaponPrefabs:
+  - {fileID: 1968706892004229351, guid: 06b84209846446b4fa6ba33562532daf, type: 3}
+  - {fileID: 1233967559485729139, guid: 7cd70dc4dd0b3334fadb8b48f3ed0a38, type: 3}
+  - {fileID: 3761292403430926645, guid: b904b5abef987a54da2cc574496383ab, type: 3}
+  - {fileID: 872693904788947047, guid: 10d2e9f4603448f4787e3cacd2f7f441, type: 3}
 --- !u!1 &956741035370059511
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,3 +368,34 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8550872166325922322
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5922683885199973739}
+  m_Layer: 6
+  m_Name: WeaponSocket
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5922683885199973739
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8550872166325922322}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.35, y: 1.15, z: 0.35}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1212629489909035069}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

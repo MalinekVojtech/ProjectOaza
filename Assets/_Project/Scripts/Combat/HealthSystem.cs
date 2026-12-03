@@ -1,0 +1,66 @@
+using System;
+using UnityEngine;
+
+namespace ProjectOaza.Combat
+{
+    /// <summary>Reusable health for everything that can be damaged.</summary>
+    public sealed class HealthSystem : MonoBehaviour, IDamageable
+    {
+        [SerializeField, Min(1f)] private float maxHealth = 100f;
+
+        private IDamageModifier[] modifiers;
+
+        /// <summary>Current health, maximum health.</summary>
+        public event Action<float, float> HealthChanged;
+        public event Action<DamageInfo> Damaged;
+        public event Action Died;
+
+        public float Current { get; private set; }
+        public float Max => maxHealth;
+        public bool IsDead => Current <= 0f;
+
+        private void Awake()
+        {
+            modifiers = GetComponents<IDamageModifier>();
+            Current = maxHealth;
+        }
+
+        public void TakeDamage(DamageInfo damage)
+        {
+            if (IsDead)
+            {
+                return;
+            }
+
+            float amount = damage.Amount;
+            foreach (IDamageModifier modifier in modifiers)
+            {
+                amount *= modifier.GetDamageMultiplier(damage);
+            }
+
+            if (amount <= 0f)
+            {
+                return;
+            }
+
+            SetHealth(Current - amount);
+            Damaged?.Invoke(damage);
+
+            if (IsDead)
+            {
+                Died?.Invoke();
+            }
+        }
+
+        public void RestoreFull()
+        {
+            SetHealth(maxHealth);
+        }
+
+        private void SetHealth(float value)
+        {
+            Current = Mathf.Clamp(value, 0f, maxHealth);
+            HealthChanged?.Invoke(Current, maxHealth);
+        }
+    }
+}
