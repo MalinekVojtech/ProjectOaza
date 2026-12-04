@@ -66,6 +66,17 @@ namespace ProjectOaza.Core
             SaveFile.Write(Save);
         }
 
+        public bool IsDialogueHeard(string id)
+        {
+            return Save != null && Save.heardDialogues.Contains(id);
+        }
+
+        public void MarkDialogueHeard(string id)
+        {
+            Save.heardDialogues.Add(id);
+            SaveFile.Write(Save);
+        }
+
         private DifficultyData FindDifficulty(string id)
         {
             foreach (DifficultyData difficulty in difficulties)

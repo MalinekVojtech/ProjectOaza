@@ -79,6 +79,7 @@ GameObject:
   - component: {fileID: 7736297768257615201}
   - component: {fileID: 5370967139120452439}
   - component: {fileID: 4084004400438679333}
+  - component: {fileID: 358271614578278744}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -358,6 +359,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerFlashlight
   lamp: {fileID: 4900212166095311151}
+--- !u!114 &358271614578278744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656070459123572866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43bb9e6bb4aba854daf1cf27f06754d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerDialogue
+  baseLineTime: 2
+  timePerCharacter: 0.055
 --- !u!1 &1105845537287066601
 GameObject:
   m_ObjectHideFlags: 0

@@ -21,6 +21,7 @@ namespace ProjectOaza.Core
         public int medkits;
         public List<WeaponSave> weapons = new List<WeaponSave>();
         public List<string> defeatedBosses = new List<string>();
+        public List<string> heardDialogues = new List<string>();
     }
 
     /// <summary>State of one weapon the player owns.</summary>

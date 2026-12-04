@@ -1028,6 +1028,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46d8b6de1ba10514dbb606f65ce96fee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.BossProgress
+  defeatDialogue: {fileID: 11400000, guid: 88ab87f487f5a2c438c8064ba2e59ecd, type: 2}
 --- !u!1001 &5760783951906888716
 PrefabInstance:
   m_ObjectHideFlags: 0

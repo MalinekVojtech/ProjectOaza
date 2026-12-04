@@ -1,5 +1,7 @@
 using ProjectOaza.Combat;
 using ProjectOaza.Core;
+using ProjectOaza.Player;
+using ProjectOaza.Systems;
 using UnityEngine;
 
 namespace ProjectOaza.AI
@@ -8,13 +10,17 @@ namespace ProjectOaza.AI
     [RequireComponent(typeof(Enemy), typeof(HealthSystem))]
     public sealed class BossProgress : MonoBehaviour
     {
+        [SerializeField] private DialogueData defeatDialogue;
+
+        private Enemy enemy;
         private HealthSystem health;
         private string id;
 
         private void Awake()
         {
             health = GetComponent<HealthSystem>();
-            id = GetComponent<Enemy>().Data.name;
+            enemy = GetComponent<Enemy>();
+            id = enemy.Data.name;
         }
 
         private void OnEnable()
@@ -38,6 +44,7 @@ namespace ProjectOaza.AI
         private void OnDied()
         {
             GameManager.Instance.MarkBossDefeated(id);
+            enemy.Target.GetComponent<PlayerDialogue>().Add(defeatDialogue);
         }
     }
 }

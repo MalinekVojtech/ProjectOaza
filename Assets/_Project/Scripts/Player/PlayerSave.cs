@@ -58,7 +58,8 @@ namespace ProjectOaza.Player
                 grenades = inventory.Grenades.Count,
                 medkits = inventory.Medkits.Count,
                 weapons = inventory.Weapons.Capture(),
-                defeatedBosses = GameManager.Instance.Save?.defeatedBosses ?? new List<string>()
+                defeatedBosses = GameManager.Instance.Save?.defeatedBosses ?? new List<string>(),
+                heardDialogues = GameManager.Instance.Save?.heardDialogues ?? new List<string>()
             };
         }
 
