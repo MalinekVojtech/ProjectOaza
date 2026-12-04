@@ -54,6 +54,18 @@ namespace ProjectOaza.Core
             SaveFile.Write(data);
         }
 
+        public bool IsBossDefeated(string id)
+        {
+            return Save != null && Save.defeatedBosses.Contains(id);
+        }
+
+        /// <summary>Written right away, so a boss stays dead even if the player dies before saving.</summary>
+        public void MarkBossDefeated(string id)
+        {
+            Save.defeatedBosses.Add(id);
+            SaveFile.Write(Save);
+        }
+
         private DifficultyData FindDifficulty(string id)
         {
             foreach (DifficultyData difficulty in difficulties)

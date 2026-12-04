@@ -47,6 +47,7 @@ namespace ProjectOaza.AI
 
         public override void BeginWindup()
         {
+            base.BeginWindup();
             windupTimer = 0f;
             isSwelling = true;
         }

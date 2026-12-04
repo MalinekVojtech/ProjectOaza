@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab2ec9cf34bd0c43aff96cc7e95ff18, type: 3}
+  m_Name: CitySpawns
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.SpawnTable
+  entries:
+  - enemy: {fileID: 3214113564151594301, guid: 2026176b02b825c4cb411ddeea3111d5, type: 3}
+    weight: 24
+  - enemy: {fileID: 3092593854413883847, guid: 4806a7bc1de752e4e85db823fe23a90a, type: 3}
+    weight: 12
+  - enemy: {fileID: 688466683127682590, guid: 9bf5bc3589f619843a571da519a0f825, type: 3}
+    weight: 20
+  - enemy: {fileID: 5617924583904830682, guid: 24a91876bcd523147a6c2b82b467cd32, type: 3}
+    weight: 16
+  - enemy: {fileID: 7695089524123059412, guid: 3393638064feaab499b44b19ffd0b5cc, type: 3}
+    weight: 16
+  - enemy: {fileID: 4998344741160244430, guid: ad6c72a8a29fc0644b54509ccd827fcc, type: 3}
+    weight: 7
+  - enemy: {fileID: 2943630839114309266, guid: e1f40b02a34da1f4eafb81c47ec00254, type: 3}
+    weight: 5

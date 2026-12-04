@@ -19,14 +19,17 @@ namespace ProjectOaza.AI
         [SerializeField] private EnemyData data;
 
         private readonly StateMachine stateMachine = new StateMachine();
+        private EnemyAttack[] attacks;
         private float staggerBuildup;
 
         public EnemyData Data => data;
         public NavMeshAgent Agent { get; private set; }
         public HealthSystem Health { get; private set; }
         public EnemyAnimator Animator { get; private set; }
-        public EnemyAttack Attack { get; private set; }
         public HealthSystem Target { get; private set; }
+
+        /// <summary>The attack chosen by <see cref="TrySelectAttack"/>.</summary>
+        public EnemyAttack Attack { get; private set; }
 
         public IdleState IdleState { get; private set; }
         public ChaseState ChaseState { get; private set; }
@@ -35,9 +38,10 @@ namespace ProjectOaza.AI
         public DeadState DeadState { get; private set; }
 
         /// <summary>Damage adjusted by the difficulty.</summary>
-        public float AttackDamage => data.AttackDamage * GameManager.Instance.Difficulty.EnemyDamageMultiplier;
+        public float AttackDamage => ScaleDamage(data.AttackDamage);
 
         public bool IsStaggered => stateMachine.Current == StaggerState;
+        public bool IsFighting => HasLivingTarget && !Health.IsDead && stateMachine.Current != IdleState;
         public bool HasLivingTarget => Target != null && !Target.IsDead;
 
         /// <summary>Horizontal offset from the enemy to the player.</summary>
@@ -56,7 +60,7 @@ namespace ProjectOaza.AI
             Agent = GetComponent<NavMeshAgent>();
             Health = GetComponent<HealthSystem>();
             Animator = GetComponent<EnemyAnimator>();
-            Attack = GetComponent<EnemyAttack>();
+            attacks = GetComponents<EnemyAttack>();
 
             IdleState = new IdleState(this);
             ChaseState = new ChaseState(this);
@@ -101,6 +105,35 @@ namespace ProjectOaza.AI
             }
         }
 
+        /// <summary>Picks the first attack that can be used now. Their order on the enemy is their priority.</summary>
+        public bool TrySelectAttack()
+        {
+            foreach (EnemyAttack attack in attacks)
+            {
+                if (attack.CanReachTarget())
+                {
+                    Attack = attack;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public float ScaleDamage(float damage)
+        {
+            return damage * GameManager.Instance.Difficulty.EnemyDamageMultiplier;
+        }
+
+        /// <summary>Wakes up an enemy that has not noticed the player yet.</summary>
+        public void Alert()
+        {
+            if (stateMachine.Current == IdleState && HasLivingTarget)
+            {
+                ChangeState(ChaseState);
+            }
+        }
+
         public void FaceTarget()
         {
             Vector3 direction = ToTarget;
@@ -124,9 +157,9 @@ namespace ProjectOaza.AI
                 staggerBuildup = 0f;
                 ChangeState(StaggerState);
             }
-            else if (stateMachine.Current == IdleState && HasLivingTarget)
+            else
             {
-                ChangeState(ChaseState);
+                Alert();
             }
         }
 

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: EnemyParasite
+  m_Controller: {fileID: 9100000, guid: 86a1cf58e920fc247b441c28e0289d72, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: -203655887218126122, guid: a1325576a5f13474db6bbb26fcb554ca, type: 3}
+    m_OverrideClip: {fileID: -203655887218126122, guid: 19fe2a8ed1e16484db3b34983e3e8c26, type: 3}
+  - m_OriginalClip: {fileID: -203655887218126122, guid: b170432e966cc874fad48f826be22d9c, type: 3}
+    m_OverrideClip: {fileID: -203655887218126122, guid: 2b12d8f560f7d53488eb7e426c87c957, type: 3}
+  - m_OriginalClip: {fileID: -203655887218126122, guid: de47b481e0dbe7945ab20184386ee235, type: 3}
+    m_OverrideClip: {fileID: -203655887218126122, guid: ed22e791cb2e18c4cb60da258d8c18ca, type: 3}

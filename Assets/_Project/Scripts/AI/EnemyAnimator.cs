@@ -14,6 +14,8 @@ namespace ProjectOaza.AI
 
         private static readonly int Locomotion = Animator.StringToHash("Locomotion");
         private static readonly int Attack = Animator.StringToHash("Attack");
+        private static readonly int Roar = Animator.StringToHash("Roar");
+        private static readonly int Charge = Animator.StringToHash("Charge");
         private static readonly int Death = Animator.StringToHash("Death");
         private static readonly int Moving = Animator.StringToHash("Moving");
         private static readonly int MoveRate = Animator.StringToHash("MoveRate");
@@ -56,6 +58,16 @@ namespace ProjectOaza.AI
         {
             animator.SetFloat(AttackRate, attackClipHitTime / windup);
             animator.CrossFadeInFixedTime(Attack, BlendTime, 0, 0f);
+        }
+
+        public void PlayRoar()
+        {
+            animator.CrossFadeInFixedTime(Roar, BlendTime, 0, 0f);
+        }
+
+        public void PlayCharge()
+        {
+            animator.CrossFadeInFixedTime(Charge, BlendTime);
         }
 
         public void PlayDeath()

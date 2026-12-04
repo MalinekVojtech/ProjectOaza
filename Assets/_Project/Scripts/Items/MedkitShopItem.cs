@@ -3,20 +3,18 @@ using UnityEngine;
 
 namespace ProjectOaza.Items
 {
-    /// <summary>Heals the player right in the shop.</summary>
+    /// <summary>One medkit.</summary>
     [CreateAssetMenu(fileName = "ShopMedkit", menuName = "Project Oaza/Shop/Medkit")]
     public sealed class MedkitShopItem : ShopItem
     {
-        [SerializeField, Min(1f)] private float healAmount = 50f;
-
         public override bool IsAvailable(PlayerInventory player)
         {
-            return player.Health.Current < player.Health.Max;
+            return player.Medkits.Count < player.Medkits.MaxCount;
         }
 
         protected override void Apply(PlayerInventory player)
         {
-            player.Health.Heal(healAmount);
+            player.Medkits.SetCount(player.Medkits.Count + 1);
         }
     }
 }

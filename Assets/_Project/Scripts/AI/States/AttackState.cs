@@ -6,6 +6,9 @@ namespace ProjectOaza.AI
     public sealed class AttackState : IState
     {
         private readonly Enemy enemy;
+        private float windup;
+        private float aimTime;
+        private float duration;
         private float timer;
         private bool hasAttacked;
 
@@ -18,7 +21,9 @@ namespace ProjectOaza.AI
         {
             timer = 0f;
             hasAttacked = false;
-            enemy.Animator.PlayAttack(enemy.Data.AttackWindup);
+            windup = enemy.Attack.Windup;
+            aimTime = enemy.Attack.AimTime;
+            duration = enemy.Attack.Duration;
             enemy.Attack.BeginWindup();
         }
 
@@ -28,16 +33,24 @@ namespace ProjectOaza.AI
 
             if (!hasAttacked)
             {
-                enemy.FaceTarget();
-                if (timer >= enemy.Data.AttackWindup)
+                if (timer <= aimTime)
+                {
+                    enemy.FaceTarget();
+                }
+
+                if (timer >= windup)
                 {
                     hasAttacked = true;
                     enemy.Attack.Execute();
                 }
             }
-            else if (timer >= enemy.Data.AttackDuration)
+            else if (timer >= duration)
             {
                 enemy.ChangeState(enemy.ChaseState);
+            }
+            else
+            {
+                enemy.Attack.Continue();
             }
         }
 

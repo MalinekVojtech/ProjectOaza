@@ -49,4 +49,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 34b1dbe97db4470448e6c4889f500c99, type: 2}
   - {fileID: 11400000, guid: d29ffe97fbd155f489cd545aab9e91c4, type: 2}
   defaultDifficulty: {fileID: 11400000, guid: 34b1dbe97db4470448e6c4889f500c99, type: 2}
-  firstScene: MovementSandbox
+  firstScene: Coast

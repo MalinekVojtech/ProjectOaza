@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using ProjectOaza.Core;
+using ProjectOaza.Systems;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -31,16 +33,33 @@ namespace ProjectOaza.Player
 
         public void Save()
         {
-            GameManager.Instance.WriteSave(new SaveData
+            GameManager.Instance.WriteSave(Capture());
+            inventory.SetBankedCells(inventory.Cells);
+        }
+
+        /// <summary>Saves the game and continues in another area.</summary>
+        public void TravelTo(string scene)
+        {
+            SaveData save = Capture();
+            save.scene = scene;
+            save.previousScene = SceneManager.GetActiveScene().name;
+            GameManager.Instance.WriteSave(save);
+            GameManager.Instance.LoadLastSave();
+        }
+
+        private SaveData Capture()
+        {
+            return new SaveData
             {
                 scene = SceneManager.GetActiveScene().path,
                 position = transform.position,
                 health = inventory.Health.Current,
                 cells = inventory.Cells,
                 grenades = inventory.Grenades.Count,
-                weapons = inventory.Weapons.Capture()
-            });
-            inventory.SetBankedCells(inventory.Cells);
+                medkits = inventory.Medkits.Count,
+                weapons = inventory.Weapons.Capture(),
+                defeatedBosses = GameManager.Instance.Save?.defeatedBosses ?? new List<string>()
+            };
         }
 
         /// <summary>Loads the last save after death. New cells are kept, except for the difficulty penalty.</summary>
@@ -60,10 +79,27 @@ namespace ProjectOaza.Player
             inventory.SetBankedCells(save.cells);
             inventory.Weapons.Restore(save.weapons);
             inventory.Grenades.SetCount(save.grenades);
+            inventory.Medkits.SetCount(save.medkits);
 
-            if (save.scene == SceneManager.GetActiveScene().path)
+            if (!string.IsNullOrEmpty(save.previousScene))
+            {
+                MoveToDoor(save.previousScene);
+            }
+            else if (save.scene == SceneManager.GetActiveScene().path)
             {
                 MoveTo(save.position);
+            }
+        }
+
+        private void MoveToDoor(string previousScene)
+        {
+            foreach (AreaDoor door in FindObjectsByType<AreaDoor>(FindObjectsSortMode.None))
+            {
+                if (door.Scene == previousScene)
+                {
+                    MoveTo(door.ArrivalPoint);
+                    return;
+                }
             }
         }
 

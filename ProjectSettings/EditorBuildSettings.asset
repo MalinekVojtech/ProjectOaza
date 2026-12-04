@@ -11,6 +11,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/MovementSandbox.unity
     guid: eb0154f26f1b59a44aa845fa13a10c3d
+  - enabled: 1
+    path: Assets/_Project/Scenes/SewersLab.unity
+    guid: cc1a8632f5a41f245afa1d8673b45caf
+  - enabled: 1
+    path: Assets/_Project/Scenes/Coast.unity
+    guid: 5c2430f36ee6ba7448a8418d63bf5ad8
+  - enabled: 1
+    path: Assets/_Project/Scenes/Village.unity
+    guid: e732a473413e974489530cddf3b58c1c
+  - enabled: 1
+    path: Assets/_Project/Scenes/City.unity
+    guid: 4508fa027b259634b8b089b6e0e32f53
+  - enabled: 1
+    path: Assets/_Project/Scenes/MilitaryBase.unity
+    guid: 03701f6860c87c844b2d966666d35d6e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

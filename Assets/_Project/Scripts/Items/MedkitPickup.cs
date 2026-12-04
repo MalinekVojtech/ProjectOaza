@@ -1,20 +1,16 @@
-using UnityEngine;
-
 namespace ProjectOaza.Items
 {
-    /// <summary>Heals immediately. Stays on the ground while the player is healthy.</summary>
+    /// <summary>One medkit. Stays on the ground while the player cannot carry more.</summary>
     public sealed class MedkitPickup : Pickup
     {
-        [SerializeField, Min(1f)] private float healAmount = 30f;
-
         protected override bool CanCollect()
         {
-            return Player.Health.Current < Player.Health.Max;
+            return Player.Medkits.Count < Player.Medkits.MaxCount;
         }
 
         protected override void Collect()
         {
-            Player.Health.Heal(healAmount);
+            Player.Medkits.SetCount(Player.Medkits.Count + 1);
         }
     }
 }

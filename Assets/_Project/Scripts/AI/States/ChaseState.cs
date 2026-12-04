@@ -30,7 +30,7 @@ namespace ProjectOaza.AI
                 return;
             }
 
-            if (enemy.Attack.CanReachTarget())
+            if (enemy.TrySelectAttack())
             {
                 enemy.ChangeState(enemy.AttackState);
                 return;

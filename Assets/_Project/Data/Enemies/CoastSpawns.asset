@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ab2ec9cf34bd0c43aff96cc7e95ff18, type: 3}
+  m_Name: CoastSpawns
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.SpawnTable
+  entries:
+  - enemy: {fileID: 3214113564151594301, guid: 2026176b02b825c4cb411ddeea3111d5, type: 3}
+    weight: 60
+  - enemy: {fileID: 3092593854413883847, guid: 4806a7bc1de752e4e85db823fe23a90a, type: 3}
+    weight: 40

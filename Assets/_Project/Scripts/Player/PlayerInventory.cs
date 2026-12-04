@@ -6,6 +6,7 @@ namespace ProjectOaza.Player
 {
     /// <summary>Holds Mutated Cells and gives pickups and shops access to everything the player has.</summary>
     [RequireComponent(typeof(HealthSystem), typeof(PlayerWeapons), typeof(PlayerGrenades))]
+    [RequireComponent(typeof(PlayerMedkits))]
     public sealed class PlayerInventory : MonoBehaviour
     {
         public event Action<int> CellsChanged;
@@ -13,6 +14,7 @@ namespace ProjectOaza.Player
         public HealthSystem Health { get; private set; }
         public PlayerWeapons Weapons { get; private set; }
         public PlayerGrenades Grenades { get; private set; }
+        public PlayerMedkits Medkits { get; private set; }
         public int Cells { get; private set; }
 
         /// <summary>Cells collected since the last save.</summary>
@@ -23,6 +25,7 @@ namespace ProjectOaza.Player
             Health = GetComponent<HealthSystem>();
             Weapons = GetComponent<PlayerWeapons>();
             Grenades = GetComponent<PlayerGrenades>();
+            Medkits = GetComponent<PlayerMedkits>();
         }
 
         public void AddCells(int amount)

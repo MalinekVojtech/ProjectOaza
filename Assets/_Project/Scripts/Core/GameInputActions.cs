@@ -195,6 +195,26 @@ namespace ProjectOaza.Core
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""Heal"",
+                    ""type"": ""Button"",
+                    ""id"": ""cfb96c76-76dd-4abe-a1a2-9d038047acb0"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Flashlight"",
+                    ""type"": ""Button"",
+                    ""id"": ""7cfedf80-92df-427b-bb10-c4dd04a60027"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""WeaponSlot"",
                     ""type"": ""PassThrough"",
                     ""id"": ""bc28fdec-01ea-47d6-b50d-a6a2c5b2501e"",
@@ -206,6 +226,50 @@ namespace ProjectOaza.Core
                 }
             ],
             ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""cff1021d-fd81-442e-9c05-50ac53fbae78"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Flashlight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a12e7765-53a2-4bf9-97c5-e35c2f787c10"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Flashlight"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""71d64583-3da8-4896-a4eb-c4ae53d85a15"",
+                    ""path"": ""<Keyboard>/h"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Heal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""adcec8cf-3dca-47ec-8acf-e415f805fe14"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Heal"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
                 {
                     ""name"": """",
                     ""id"": ""1be43cc6-b68c-4ef9-9da7-c394eb2549ad"",
@@ -1140,6 +1204,8 @@ namespace ProjectOaza.Core
             m_Player_NextWeapon = m_Player.FindAction("NextWeapon", throwIfNotFound: true);
             m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
             m_Player_Grenade = m_Player.FindAction("Grenade", throwIfNotFound: true);
+            m_Player_Heal = m_Player.FindAction("Heal", throwIfNotFound: true);
+            m_Player_Flashlight = m_Player.FindAction("Flashlight", throwIfNotFound: true);
             m_Player_WeaponSlot = m_Player.FindAction("WeaponSlot", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
@@ -1244,6 +1310,8 @@ namespace ProjectOaza.Core
         private readonly InputAction m_Player_NextWeapon;
         private readonly InputAction m_Player_Interact;
         private readonly InputAction m_Player_Grenade;
+        private readonly InputAction m_Player_Heal;
+        private readonly InputAction m_Player_Flashlight;
         private readonly InputAction m_Player_WeaponSlot;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
@@ -1296,6 +1364,14 @@ namespace ProjectOaza.Core
             /// Provides access to the underlying input action "Player/Grenade".
             /// </summary>
             public InputAction @Grenade => m_Wrapper.m_Player_Grenade;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/Heal".
+            /// </summary>
+            public InputAction @Heal => m_Wrapper.m_Player_Heal;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/Flashlight".
+            /// </summary>
+            public InputAction @Flashlight => m_Wrapper.m_Player_Flashlight;
             /// <summary>
             /// Provides access to the underlying input action "Player/WeaponSlot".
             /// </summary>
@@ -1356,6 +1432,12 @@ namespace ProjectOaza.Core
                 @Grenade.started += instance.OnGrenade;
                 @Grenade.performed += instance.OnGrenade;
                 @Grenade.canceled += instance.OnGrenade;
+                @Heal.started += instance.OnHeal;
+                @Heal.performed += instance.OnHeal;
+                @Heal.canceled += instance.OnHeal;
+                @Flashlight.started += instance.OnFlashlight;
+                @Flashlight.performed += instance.OnFlashlight;
+                @Flashlight.canceled += instance.OnFlashlight;
                 @WeaponSlot.started += instance.OnWeaponSlot;
                 @WeaponSlot.performed += instance.OnWeaponSlot;
                 @WeaponSlot.canceled += instance.OnWeaponSlot;
@@ -1400,6 +1482,12 @@ namespace ProjectOaza.Core
                 @Grenade.started -= instance.OnGrenade;
                 @Grenade.performed -= instance.OnGrenade;
                 @Grenade.canceled -= instance.OnGrenade;
+                @Heal.started -= instance.OnHeal;
+                @Heal.performed -= instance.OnHeal;
+                @Heal.canceled -= instance.OnHeal;
+                @Flashlight.started -= instance.OnFlashlight;
+                @Flashlight.performed -= instance.OnFlashlight;
+                @Flashlight.canceled -= instance.OnFlashlight;
                 @WeaponSlot.started -= instance.OnWeaponSlot;
                 @WeaponSlot.performed -= instance.OnWeaponSlot;
                 @WeaponSlot.canceled -= instance.OnWeaponSlot;
@@ -1773,6 +1861,20 @@ namespace ProjectOaza.Core
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnGrenade(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Heal" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnHeal(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Flashlight" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnFlashlight(InputAction.CallbackContext context);
             /// <summary>
             /// Method invoked when associated input action "WeaponSlot" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>

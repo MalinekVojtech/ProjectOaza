@@ -11,10 +11,16 @@ namespace ProjectOaza.Core
         public string difficulty;
         public string scene;
         public Vector3 position;
+
+        /// <summary>Set after walking here from another area. The player then starts at the door back.</summary>
+        public string previousScene;
+
         public float health;
         public int cells;
         public int grenades;
+        public int medkits;
         public List<WeaponSave> weapons = new List<WeaponSave>();
+        public List<string> defeatedBosses = new List<string>();
     }
 
     /// <summary>State of one weapon the player owns.</summary>
