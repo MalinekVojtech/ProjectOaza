@@ -115,6 +115,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "90814c43-600e-4928-bcdc-67a813a8cb33",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "WeaponSlot",
                     "type": "PassThrough",
                     "id": "bc28fdec-01ea-47d6-b50d-a6a2c5b2501e",
@@ -125,6 +134,28 @@
                 }
             ],
             "bindings": [
+                {
+                    "name": "",
+                    "id": "64de88dd-048e-45b5-ace0-00abce849501",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5b9f486d-c1b7-4ac0-acd5-47a3df7dcd49",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
                 {
                     "name": "",
                     "id": "cff1021d-fd81-442e-9c05-50ac53fbae78",

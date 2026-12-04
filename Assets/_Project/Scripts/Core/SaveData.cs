@@ -9,6 +9,10 @@ namespace ProjectOaza.Core
     public sealed class SaveData
     {
         public string difficulty;
+
+        /// <summary>UTC time in ticks. Zero in saves from older versions.</summary>
+        public long savedAt;
+
         public string scene;
         public Vector3 position;
 

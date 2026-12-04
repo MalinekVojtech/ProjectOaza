@@ -215,6 +215,16 @@ namespace ProjectOaza.Core
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""Pause"",
+                    ""type"": ""Button"",
+                    ""id"": ""90814c43-600e-4928-bcdc-67a813a8cb33"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""WeaponSlot"",
                     ""type"": ""PassThrough"",
                     ""id"": ""bc28fdec-01ea-47d6-b50d-a6a2c5b2501e"",
@@ -226,6 +236,28 @@ namespace ProjectOaza.Core
                 }
             ],
             ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""64de88dd-048e-45b5-ace0-00abce849501"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5b9f486d-c1b7-4ac0-acd5-47a3df7dcd49"",
+                    ""path"": ""<Gamepad>/start"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Pause"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
                 {
                     ""name"": """",
                     ""id"": ""cff1021d-fd81-442e-9c05-50ac53fbae78"",
@@ -1206,6 +1238,7 @@ namespace ProjectOaza.Core
             m_Player_Grenade = m_Player.FindAction("Grenade", throwIfNotFound: true);
             m_Player_Heal = m_Player.FindAction("Heal", throwIfNotFound: true);
             m_Player_Flashlight = m_Player.FindAction("Flashlight", throwIfNotFound: true);
+            m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
             m_Player_WeaponSlot = m_Player.FindAction("WeaponSlot", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
@@ -1312,6 +1345,7 @@ namespace ProjectOaza.Core
         private readonly InputAction m_Player_Grenade;
         private readonly InputAction m_Player_Heal;
         private readonly InputAction m_Player_Flashlight;
+        private readonly InputAction m_Player_Pause;
         private readonly InputAction m_Player_WeaponSlot;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
@@ -1372,6 +1406,10 @@ namespace ProjectOaza.Core
             /// Provides access to the underlying input action "Player/Flashlight".
             /// </summary>
             public InputAction @Flashlight => m_Wrapper.m_Player_Flashlight;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/Pause".
+            /// </summary>
+            public InputAction @Pause => m_Wrapper.m_Player_Pause;
             /// <summary>
             /// Provides access to the underlying input action "Player/WeaponSlot".
             /// </summary>
@@ -1438,6 +1476,9 @@ namespace ProjectOaza.Core
                 @Flashlight.started += instance.OnFlashlight;
                 @Flashlight.performed += instance.OnFlashlight;
                 @Flashlight.canceled += instance.OnFlashlight;
+                @Pause.started += instance.OnPause;
+                @Pause.performed += instance.OnPause;
+                @Pause.canceled += instance.OnPause;
                 @WeaponSlot.started += instance.OnWeaponSlot;
                 @WeaponSlot.performed += instance.OnWeaponSlot;
                 @WeaponSlot.canceled += instance.OnWeaponSlot;
@@ -1488,6 +1529,9 @@ namespace ProjectOaza.Core
                 @Flashlight.started -= instance.OnFlashlight;
                 @Flashlight.performed -= instance.OnFlashlight;
                 @Flashlight.canceled -= instance.OnFlashlight;
+                @Pause.started -= instance.OnPause;
+                @Pause.performed -= instance.OnPause;
+                @Pause.canceled -= instance.OnPause;
                 @WeaponSlot.started -= instance.OnWeaponSlot;
                 @WeaponSlot.performed -= instance.OnWeaponSlot;
                 @WeaponSlot.canceled -= instance.OnWeaponSlot;
@@ -1875,6 +1919,13 @@ namespace ProjectOaza.Core
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnFlashlight(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Pause" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnPause(InputAction.CallbackContext context);
             /// <summary>
             /// Method invoked when associated input action "WeaponSlot" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>

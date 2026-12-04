@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using ProjectOaza.Core;
 using ProjectOaza.Systems;
@@ -51,6 +52,7 @@ namespace ProjectOaza.Player
         {
             return new SaveData
             {
+                savedAt = DateTime.UtcNow.Ticks,
                 scene = SceneManager.GetActiveScene().path,
                 position = transform.position,
                 health = inventory.Health.Current,
