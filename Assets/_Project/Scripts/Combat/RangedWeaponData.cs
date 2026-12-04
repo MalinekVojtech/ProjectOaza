@@ -8,6 +8,8 @@ namespace ProjectOaza.Combat
         [Header("Ammo")]
         [SerializeField, Min(1)] private int magazineSize = 12;
         [SerializeField, Min(0)] private int startingReserve = 60;
+        [Tooltip("Ammo from one ammo box.")]
+        [SerializeField, Min(1)] private int ammoPerBox = 12;
         [SerializeField, Min(0f)] private float reloadTime = 1.2f;
 
         [Header("Shot")]
@@ -18,6 +20,7 @@ namespace ProjectOaza.Combat
 
         public int MagazineSize => magazineSize;
         public int StartingReserve => startingReserve;
+        public int AmmoPerBox => ammoPerBox;
         public float ReloadTime => reloadTime;
         public int PelletCount => pelletCount;
         public float SpreadAngle => spreadAngle;

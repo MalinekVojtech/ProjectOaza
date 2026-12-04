@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 5065808736014307237}
   - component: {fileID: 2008055156176709069}
   - component: {fileID: 3268970313527254023}
+  - component: {fileID: 5897990885321523118}
   m_Layer: 8
   m_Name: InfectedPolice
   m_TagString: Untagged
@@ -199,6 +200,19 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 1
+--- !u!114 &5897990885321523118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2355163511968350113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3b1b50cbf76144bb02806d6ba6e40e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootDropper
+  lootTable: {fileID: 11400000, guid: 0054d998a0aa64c468aad12633e7e257, type: 2}
 --- !u!1 &2781429538899343499
 GameObject:
   m_ObjectHideFlags: 0

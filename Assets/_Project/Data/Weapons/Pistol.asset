@@ -13,13 +13,17 @@ MonoBehaviour:
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Combat.RangedWeaponData
   displayName: Pistol
+  icon: {fileID: 21300000, guid: 8235fe3e198880342a458d32185094ed, type: 3}
   damage: 20
   range: 30
   knockback: 1.5
   attackInterval: 0.18
   isAutomatic: 0
+  upgradeBonus: 0.2
+  maxUpgradeLevel: 3
   magazineSize: 12
   startingReserve: 60
+  ammoPerBox: 12
   reloadTime: 1.1
   pelletCount: 1
   spreadAngle: 2

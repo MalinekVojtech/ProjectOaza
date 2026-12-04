@@ -60,6 +60,20 @@ namespace ProjectOaza.Player
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(AimDirection), blend);
         }
 
+        /// <summary>Point on the ground under the cursor. With a gamepad, the stick covers the whole range.</summary>
+        public Vector3 GetGroundPoint(float stickRange)
+        {
+            if (input.IsAimingWithStick)
+            {
+                return transform.position
+                       + CameraRelativeInput.ToWorld(input.AimStick, mainCamera.transform) * stickRange;
+            }
+
+            Ray ray = mainCamera.ScreenPointToRay(input.PointerPosition);
+            Plane ground = new Plane(Vector3.up, transform.position);
+            return ground.Raycast(ray, out float distance) ? ray.GetPoint(distance) : transform.position;
+        }
+
         private Vector3 GetAimDirection()
         {
             if (input.IsAimingWithStick)

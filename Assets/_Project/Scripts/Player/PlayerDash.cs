@@ -31,6 +31,7 @@ namespace ProjectOaza.Player
         public event Action<int, int> ChargesChanged;
 
         public int Charges { get; private set; }
+        public int MaxCharges => maxCharges;
         public bool IsDashing { get; private set; }
         public bool IsInvulnerable => invulnerabilityTimer > 0f;
 

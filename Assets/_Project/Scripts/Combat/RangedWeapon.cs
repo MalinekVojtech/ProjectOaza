@@ -1,4 +1,5 @@
 using System;
+using ProjectOaza.Core;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -25,6 +26,12 @@ namespace ProjectOaza.Combat
         public int Magazine { get; private set; }
         public int Reserve { get; private set; }
         public bool IsReloading { get; private set; }
+        public int MagazineSize => Mathf.RoundToInt(data.MagazineSize * GetMultiplier(WeaponStat.MagazineSize));
+
+        /// <summary>0 = just started, 1 = done.</summary>
+        public float ReloadProgress => 1f - reloadTimer / ReloadTime;
+
+        private float ReloadTime => data.ReloadTime / GetMultiplier(WeaponStat.ReloadSpeed);
 
         private void Awake()
         {
@@ -60,14 +67,42 @@ namespace ProjectOaza.Combat
 
         public void TryReload()
         {
-            if (IsReloading || Reserve <= 0 || Magazine >= data.MagazineSize)
+            if (IsReloading || Reserve <= 0 || Magazine >= MagazineSize)
             {
                 return;
             }
 
             IsReloading = true;
-            reloadTimer = data.ReloadTime;
+            reloadTimer = ReloadTime;
             AmmoChanged?.Invoke();
+        }
+
+        /// <summary>Adds one ammo box. The multiplier comes from the difficulty.</summary>
+        public void AddAmmo(float multiplier)
+        {
+            Reserve += Mathf.Max(1, Mathf.RoundToInt(data.AmmoPerBox * multiplier));
+            AmmoChanged?.Invoke();
+        }
+
+        public override WeaponSave Capture()
+        {
+            WeaponSave save = base.Capture();
+            save.magazine = Magazine;
+            save.reserve = Reserve;
+            return save;
+        }
+
+        public override void Restore(WeaponSave save)
+        {
+            base.Restore(save);
+            Magazine = save.magazine;
+            Reserve = save.reserve;
+            AmmoChanged?.Invoke();
+        }
+
+        protected override bool HasStat(WeaponStat stat)
+        {
+            return true;
         }
 
         protected override bool PrepareAttack()
@@ -108,7 +143,7 @@ namespace ProjectOaza.Combat
             {
                 end = hit.point;
                 hit.collider.GetComponentInParent<IDamageable>()
-                    ?.TakeDamage(new DamageInfo(data.Damage, direction, data.Knockback));
+                    ?.TakeDamage(new DamageInfo(Damage, direction, data.Knockback));
             }
 
             tracer.Show(muzzle.position, end);
@@ -116,7 +151,7 @@ namespace ProjectOaza.Combat
 
         private void FinishReload()
         {
-            int loaded = Mathf.Min(data.MagazineSize - Magazine, Reserve);
+            int loaded = Mathf.Min(MagazineSize - Magazine, Reserve);
             Magazine += loaded;
             Reserve -= loaded;
             IsReloading = false;

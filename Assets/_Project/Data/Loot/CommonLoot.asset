@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ae25773e32bc464aae6a3a39b2271e5, type: 3}
+  m_Name: CommonLoot
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootTable
+  entries:
+  - pickup: {fileID: 3961769504401035238, guid: 295f13e4612e9d04dba03b7ebc72ffd8, type: 3}
+    chance: 1
+    minCount: 1
+    maxCount: 2
+  - pickup: {fileID: 4313276320551611812, guid: 7c357745dd20385409269f68827f9262, type: 3}
+    chance: 0.25
+    minCount: 1
+    maxCount: 1
+  - pickup: {fileID: 286767328821470364, guid: 3803f59459f1d2f43be4df75be79130b, type: 3}
+    chance: 0.1
+    minCount: 1
+    maxCount: 1
+  - pickup: {fileID: 4110994933954258506, guid: 71acf8d0a169b434a8a5fffbf9bd29dd, type: 3}
+    chance: 0.06
+    minCount: 1
+    maxCount: 1

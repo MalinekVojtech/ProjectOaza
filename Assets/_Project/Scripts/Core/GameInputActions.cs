@@ -175,6 +175,26 @@ namespace ProjectOaza.Core
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""Interact"",
+                    ""type"": ""Button"",
+                    ""id"": ""1dace0b7-d6dd-4e0b-809c-31747771b080"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Grenade"",
+                    ""type"": ""Button"",
+                    ""id"": ""3845ea0d-69c6-407b-87c7-b3558a6f326b"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""WeaponSlot"",
                     ""type"": ""PassThrough"",
                     ""id"": ""bc28fdec-01ea-47d6-b50d-a6a2c5b2501e"",
@@ -186,6 +206,50 @@ namespace ProjectOaza.Core
                 }
             ],
             ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""1be43cc6-b68c-4ef9-9da7-c394eb2549ad"",
+                    ""path"": ""<Keyboard>/g"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Grenade"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""82fab105-1fd6-4523-abca-184097d220a0"",
+                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Grenade"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7e384021-3c90-4a59-90fb-c182d284e9a9"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f52bddf8-a941-4b97-85db-866dcb1db197"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
                 {
                     ""name"": ""WASD"",
                     ""id"": ""a965dbc2-4c84-47ff-aeaf-aa70a0ff4673"",
@@ -1074,6 +1138,8 @@ namespace ProjectOaza.Core
             m_Player_Attack = m_Player.FindAction("Attack", throwIfNotFound: true);
             m_Player_Reload = m_Player.FindAction("Reload", throwIfNotFound: true);
             m_Player_NextWeapon = m_Player.FindAction("NextWeapon", throwIfNotFound: true);
+            m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
+            m_Player_Grenade = m_Player.FindAction("Grenade", throwIfNotFound: true);
             m_Player_WeaponSlot = m_Player.FindAction("WeaponSlot", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
@@ -1176,6 +1242,8 @@ namespace ProjectOaza.Core
         private readonly InputAction m_Player_Attack;
         private readonly InputAction m_Player_Reload;
         private readonly InputAction m_Player_NextWeapon;
+        private readonly InputAction m_Player_Interact;
+        private readonly InputAction m_Player_Grenade;
         private readonly InputAction m_Player_WeaponSlot;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
@@ -1220,6 +1288,14 @@ namespace ProjectOaza.Core
             /// Provides access to the underlying input action "Player/NextWeapon".
             /// </summary>
             public InputAction @NextWeapon => m_Wrapper.m_Player_NextWeapon;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/Interact".
+            /// </summary>
+            public InputAction @Interact => m_Wrapper.m_Player_Interact;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/Grenade".
+            /// </summary>
+            public InputAction @Grenade => m_Wrapper.m_Player_Grenade;
             /// <summary>
             /// Provides access to the underlying input action "Player/WeaponSlot".
             /// </summary>
@@ -1274,6 +1350,12 @@ namespace ProjectOaza.Core
                 @NextWeapon.started += instance.OnNextWeapon;
                 @NextWeapon.performed += instance.OnNextWeapon;
                 @NextWeapon.canceled += instance.OnNextWeapon;
+                @Interact.started += instance.OnInteract;
+                @Interact.performed += instance.OnInteract;
+                @Interact.canceled += instance.OnInteract;
+                @Grenade.started += instance.OnGrenade;
+                @Grenade.performed += instance.OnGrenade;
+                @Grenade.canceled += instance.OnGrenade;
                 @WeaponSlot.started += instance.OnWeaponSlot;
                 @WeaponSlot.performed += instance.OnWeaponSlot;
                 @WeaponSlot.canceled += instance.OnWeaponSlot;
@@ -1312,6 +1394,12 @@ namespace ProjectOaza.Core
                 @NextWeapon.started -= instance.OnNextWeapon;
                 @NextWeapon.performed -= instance.OnNextWeapon;
                 @NextWeapon.canceled -= instance.OnNextWeapon;
+                @Interact.started -= instance.OnInteract;
+                @Interact.performed -= instance.OnInteract;
+                @Interact.canceled -= instance.OnInteract;
+                @Grenade.started -= instance.OnGrenade;
+                @Grenade.performed -= instance.OnGrenade;
+                @Grenade.canceled -= instance.OnGrenade;
                 @WeaponSlot.started -= instance.OnWeaponSlot;
                 @WeaponSlot.performed -= instance.OnWeaponSlot;
                 @WeaponSlot.canceled -= instance.OnWeaponSlot;
@@ -1671,6 +1759,20 @@ namespace ProjectOaza.Core
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnNextWeapon(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Interact" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnInteract(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Grenade" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnGrenade(InputAction.CallbackContext context);
             /// <summary>
             /// Method invoked when associated input action "WeaponSlot" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
             /// </summary>

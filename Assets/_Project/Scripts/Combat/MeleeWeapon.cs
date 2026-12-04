@@ -75,7 +75,7 @@ namespace ProjectOaza.Combat
             }
 
             alreadyHit.Add(damageable);
-            damageable.TakeDamage(new DamageInfo(data.Damage, toTarget.normalized, data.Knockback));
+            damageable.TakeDamage(new DamageInfo(Damage, toTarget.normalized, data.Knockback));
         }
 
         private bool IsBehindWall(Collider target, Vector3 origin)

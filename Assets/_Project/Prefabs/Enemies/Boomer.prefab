@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 8161461234960660692}
   - component: {fileID: 574846733628068383}
   - component: {fileID: 1564848366748470006}
+  - component: {fileID: 4610891986519987749}
   m_Layer: 8
   m_Name: Boomer
   m_TagString: Untagged
@@ -195,6 +196,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.ExplodeAttack
   body: {fileID: 3781224101318727058}
   explosionPrefab: {fileID: 5452402082007438936, guid: bad5f009020759240a2b353ae4097b9c, type: 3}
+--- !u!114 &4610891986519987749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5741554686457785110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3b1b50cbf76144bb02806d6ba6e40e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootDropper
+  lootTable: {fileID: 11400000, guid: 0054d998a0aa64c468aad12633e7e257, type: 2}
 --- !u!1001 &3295096340379979642
 PrefabInstance:
   m_ObjectHideFlags: 0

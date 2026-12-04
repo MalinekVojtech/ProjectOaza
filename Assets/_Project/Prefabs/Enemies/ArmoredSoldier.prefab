@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 8171457911894364199}
   - component: {fileID: 6078645069336151794}
   - component: {fileID: 5663872193445951964}
+  - component: {fileID: 7215164696186074751}
   m_Layer: 8
   m_Name: ArmoredSoldier
   m_TagString: Untagged
@@ -207,6 +208,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8edb0a60540359e4d842a16a7a0c1785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.FrontalArmor
+--- !u!114 &7215164696186074751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2349928779302852742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3b1b50cbf76144bb02806d6ba6e40e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootDropper
+  lootTable: {fileID: 11400000, guid: 0054d998a0aa64c468aad12633e7e257, type: 2}
 --- !u!1 &6005595289799065066
 GameObject:
   m_ObjectHideFlags: 0

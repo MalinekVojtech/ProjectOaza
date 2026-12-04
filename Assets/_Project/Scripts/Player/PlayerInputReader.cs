@@ -18,6 +18,8 @@ namespace ProjectOaza.Player
         public event Action DashPressed;
         public event Action ReloadPressed;
         public event Action NextWeaponPressed;
+        public event Action InteractPressed;
+        public event Action GrenadePressed;
 
         /// <summary>Weapon slot index, starting at 0.</summary>
         public event Action<int> WeaponSlotPressed;
@@ -46,6 +48,8 @@ namespace ProjectOaza.Player
             actions.Player.Reload.performed += OnReloadPerformed;
             actions.Player.NextWeapon.performed += OnNextWeaponPerformed;
             actions.Player.WeaponSlot.performed += OnWeaponSlotPerformed;
+            actions.Player.Interact.performed += OnInteractPerformed;
+            actions.Player.Grenade.performed += OnGrenadePerformed;
             actions.Player.Enable();
         }
 
@@ -55,6 +59,8 @@ namespace ProjectOaza.Player
             actions.Player.Reload.performed -= OnReloadPerformed;
             actions.Player.NextWeapon.performed -= OnNextWeaponPerformed;
             actions.Player.WeaponSlot.performed -= OnWeaponSlotPerformed;
+            actions.Player.Interact.performed -= OnInteractPerformed;
+            actions.Player.Grenade.performed -= OnGrenadePerformed;
             actions.Player.Disable();
             Move = Vector2.zero;
             AimStick = Vector2.zero;
@@ -98,6 +104,16 @@ namespace ProjectOaza.Player
         private void OnNextWeaponPerformed(InputAction.CallbackContext context)
         {
             NextWeaponPressed?.Invoke();
+        }
+
+        private void OnInteractPerformed(InputAction.CallbackContext context)
+        {
+            InteractPressed?.Invoke();
+        }
+
+        private void OnGrenadePerformed(InputAction.CallbackContext context)
+        {
+            GrenadePressed?.Invoke();
         }
 
         private void OnWeaponSlotPerformed(InputAction.CallbackContext context)

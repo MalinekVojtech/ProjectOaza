@@ -51,6 +51,12 @@ namespace ProjectOaza.Systems
 
         private void LateUpdate()
         {
+            // SmoothDamp breaks when no time passes, which happens while the game is paused.
+            if (Time.deltaTime <= 0f)
+            {
+                return;
+            }
+
             UpdateZoom();
 
             followPoint = Vector3.SmoothDamp(

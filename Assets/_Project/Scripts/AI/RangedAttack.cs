@@ -27,7 +27,7 @@ namespace ProjectOaza.AI
             muzzleFlash.Play();
 
             Vector3 direction = Enemy.ToTarget.normalized;
-            DamageInfo damage = new DamageInfo(Enemy.Data.AttackDamage, direction, Enemy.Data.AttackKnockback);
+            DamageInfo damage = new DamageInfo(Enemy.AttackDamage, direction, Enemy.Data.AttackKnockback);
             Projectile projectile = Instantiate(projectilePrefab, AimOrigin, Quaternion.LookRotation(direction));
             projectile.Launch(damage, Enemy.Data.ProjectileSpeed);
         }

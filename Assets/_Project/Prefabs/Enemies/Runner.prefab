@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 714066658160803660}
   - component: {fileID: 5121309928802420325}
   - component: {fileID: 6749336231488881901}
+  - component: {fileID: 4557722023588142193}
   m_Layer: 8
   m_Name: Runner
   m_TagString: Untagged
@@ -193,6 +194,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efa3709116ffad946893ecb78b515020, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.MeleeAttack
+--- !u!114 &4557722023588142193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6043139607537255371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb3b1b50cbf76144bb02806d6ba6e40e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootDropper
+  lootTable: {fileID: 11400000, guid: 25655df854eb41c4d82d3aecc63d5515, type: 2}
 --- !u!1001 &918506194117931301
 PrefabInstance:
   m_ObjectHideFlags: 0

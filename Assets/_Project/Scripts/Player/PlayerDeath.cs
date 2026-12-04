@@ -1,12 +1,11 @@
 using System.Collections;
 using ProjectOaza.Combat;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace ProjectOaza.Player
 {
-    /// <summary>Stops the controls after death and restarts the scene. Checkpoints come with the save system.</summary>
-    [RequireComponent(typeof(HealthSystem))]
+    /// <summary>Stops the controls after death and returns to the last save.</summary>
+    [RequireComponent(typeof(HealthSystem), typeof(PlayerSave))]
     public sealed class PlayerDeath : MonoBehaviour
     {
         [SerializeField, Min(0f)] private float restartDelay = 4f;
@@ -44,7 +43,7 @@ namespace ProjectOaza.Player
         private IEnumerator Restart()
         {
             yield return new WaitForSeconds(restartDelay);
-            SceneManager.LoadScene(SceneManager.GetActiveScene().path);
+            GetComponent<PlayerSave>().ReturnToLastSave();
         }
     }
 }

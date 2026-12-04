@@ -6,6 +6,7 @@ namespace ProjectOaza.Combat
     public abstract class WeaponData : ScriptableObject
     {
         [SerializeField] private string displayName = "Weapon";
+        [SerializeField] private Sprite icon;
         [SerializeField, Min(0f)] private float damage = 20f;
         [SerializeField, Min(0f)] private float range = 20f;
         [SerializeField, Min(0f)] private float knockback = 2f;
@@ -14,11 +15,19 @@ namespace ProjectOaza.Combat
         [Tooltip("Keeps attacking while the button is held.")]
         [SerializeField] private bool isAutomatic;
 
+        [Header("Upgrades")]
+        [Tooltip("Improvement per upgrade level. 0.2 = 20 %.")]
+        [SerializeField, Min(0f)] private float upgradeBonus = 0.2f;
+        [SerializeField, Min(0)] private int maxUpgradeLevel = 3;
+
         public string DisplayName => displayName;
+        public Sprite Icon => icon;
         public float Damage => damage;
         public float Range => range;
         public float Knockback => knockback;
         public float AttackInterval => attackInterval;
         public bool IsAutomatic => isAutomatic;
+        public float UpgradeBonus => upgradeBonus;
+        public int MaxUpgradeLevel => maxUpgradeLevel;
     }
 }

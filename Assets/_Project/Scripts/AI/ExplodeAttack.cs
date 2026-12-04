@@ -66,7 +66,7 @@ namespace ProjectOaza.AI
         private void Explode()
         {
             Explosion explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-            explosion.Detonate(Enemy.Data.AttackDamage, Enemy.Data.ExplosionRadius, Enemy.Data.AttackKnockback);
+            explosion.Detonate(Enemy.AttackDamage, Enemy.Data.ExplosionRadius, Enemy.Data.AttackKnockback);
         }
     }
 }

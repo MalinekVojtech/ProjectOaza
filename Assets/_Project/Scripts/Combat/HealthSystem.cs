@@ -43,7 +43,7 @@ namespace ProjectOaza.Combat
                 return;
             }
 
-            SetHealth(Current - amount);
+            SetCurrent(Current - amount);
             Damaged?.Invoke(damage);
 
             if (IsDead)
@@ -60,10 +60,19 @@ namespace ProjectOaza.Combat
 
         public void RestoreFull()
         {
-            SetHealth(maxHealth);
+            SetCurrent(maxHealth);
         }
 
-        private void SetHealth(float value)
+        public void Heal(float amount)
+        {
+            if (!IsDead)
+            {
+                SetCurrent(Current + amount);
+            }
+        }
+
+        /// <summary>Sets the health directly, without damage events. Used for loading.</summary>
+        public void SetCurrent(float value)
         {
             Current = Mathf.Clamp(value, 0f, maxHealth);
             HealthChanged?.Invoke(Current, maxHealth);

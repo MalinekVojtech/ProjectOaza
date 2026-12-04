@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: BaseballBat
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Combat.MeleeWeaponData
   displayName: Baseball Bat
+  icon: {fileID: 21300000, guid: 85477a16d4d310e4bbc785b9066e8f77, type: 3}
   damage: 35
   range: 2.2
   knockback: 8
   attackInterval: 0.45
   isAutomatic: 1
+  upgradeBonus: 0.2
+  maxUpgradeLevel: 3
   arcAngle: 120

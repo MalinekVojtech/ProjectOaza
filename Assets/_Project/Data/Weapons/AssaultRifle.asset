@@ -13,13 +13,17 @@ MonoBehaviour:
   m_Name: AssaultRifle
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Combat.RangedWeaponData
   displayName: Assault Rifle
+  icon: {fileID: 21300000, guid: 18860f5ec80f3b14baf891591238ae9a, type: 3}
   damage: 16
   range: 35
   knockback: 0.8
   attackInterval: 0.1
   isAutomatic: 1
+  upgradeBonus: 0.2
+  maxUpgradeLevel: 3
   magazineSize: 30
   startingReserve: 120
+  ammoPerBox: 20
   reloadTime: 1.6
   pelletCount: 1
   spreadAngle: 5

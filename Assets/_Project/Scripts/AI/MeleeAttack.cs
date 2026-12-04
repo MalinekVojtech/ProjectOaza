@@ -19,7 +19,7 @@ namespace ProjectOaza.AI
             }
 
             Enemy.Target.TakeDamage(
-                new DamageInfo(Enemy.Data.AttackDamage, toTarget.normalized, Enemy.Data.AttackKnockback));
+                new DamageInfo(Enemy.AttackDamage, toTarget.normalized, Enemy.Data.AttackKnockback));
         }
     }
 }

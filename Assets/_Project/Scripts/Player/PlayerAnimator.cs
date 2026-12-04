@@ -5,6 +5,7 @@ namespace ProjectOaza.Player
 {
     /// <summary>Moves the legs in the walking direction and puts the hands on the current weapon.</summary>
     [RequireComponent(typeof(PlayerMovement), typeof(PlayerWeapons), typeof(HealthSystem))]
+    [RequireComponent(typeof(PlayerGrenades))]
     public sealed class PlayerAnimator : MonoBehaviour
     {
         private const float DampTime = 0.08f;
@@ -18,24 +19,28 @@ namespace ProjectOaza.Player
 
         private PlayerMovement movement;
         private PlayerWeapons weapons;
+        private PlayerGrenades grenades;
         private HealthSystem health;
 
         private void Awake()
         {
             movement = GetComponent<PlayerMovement>();
             weapons = GetComponent<PlayerWeapons>();
+            grenades = GetComponent<PlayerGrenades>();
             health = GetComponent<HealthSystem>();
         }
 
         private void OnEnable()
         {
             weapons.WeaponChanged += HoldWeapon;
+            grenades.HeldChanged += OnGrenadeHeldChanged;
             health.Died += OnDied;
         }
 
         private void OnDisable()
         {
             weapons.WeaponChanged -= HoldWeapon;
+            grenades.HeldChanged -= OnGrenadeHeldChanged;
             health.Died -= OnDied;
         }
 
@@ -54,6 +59,18 @@ namespace ProjectOaza.Player
         private void HoldWeapon(Weapon weapon)
         {
             handIK.SetGrips(weapon.RightHandGrip, weapon.LeftHandGrip);
+        }
+
+        private void OnGrenadeHeldChanged(bool isHeld)
+        {
+            if (isHeld)
+            {
+                handIK.SetGrips(grenades.Hand, null);
+            }
+            else
+            {
+                HoldWeapon(weapons.Current);
+            }
         }
 
         private void OnDied()

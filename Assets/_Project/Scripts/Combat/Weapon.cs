@@ -1,3 +1,5 @@
+using System;
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.Combat
@@ -12,12 +14,14 @@ namespace ProjectOaza.Combat
         [SerializeField] private Transform rightHandGrip;
         [SerializeField] private Transform leftHandGrip;
 
+        private readonly int[] upgradeLevels = new int[Enum.GetValues(typeof(WeaponStat)).Length];
         private float nextAttackTime;
 
         public abstract WeaponData Data { get; }
         public Transform RightHandGrip => rightHandGrip;
         public Transform LeftHandGrip => leftHandGrip;
         protected LayerMask HitMask => hitMask;
+        protected float Damage => Data.Damage * GetMultiplier(WeaponStat.Damage);
 
         public void TryAttack(Vector3 origin, Vector3 direction)
         {
@@ -28,6 +32,41 @@ namespace ProjectOaza.Combat
 
             nextAttackTime = Time.time + Data.AttackInterval;
             Attack(origin, direction);
+        }
+
+        public int GetLevel(WeaponStat stat)
+        {
+            return upgradeLevels[(int)stat];
+        }
+
+        public bool CanUpgrade(WeaponStat stat)
+        {
+            return HasStat(stat) && GetLevel(stat) < Data.MaxUpgradeLevel;
+        }
+
+        public void Upgrade(WeaponStat stat)
+        {
+            upgradeLevels[(int)stat]++;
+        }
+
+        public virtual WeaponSave Capture()
+        {
+            return new WeaponSave { weapon = Data.name, upgradeLevels = (int[])upgradeLevels.Clone() };
+        }
+
+        public virtual void Restore(WeaponSave save)
+        {
+            Array.Copy(save.upgradeLevels, upgradeLevels, Mathf.Min(save.upgradeLevels.Length, upgradeLevels.Length));
+        }
+
+        protected float GetMultiplier(WeaponStat stat)
+        {
+            return 1f + GetLevel(stat) * Data.UpgradeBonus;
+        }
+
+        protected virtual bool HasStat(WeaponStat stat)
+        {
+            return stat == WeaponStat.Damage;
         }
 
         /// <summary>Returns false when the weapon cannot attack right now (for example, no ammo).</summary>

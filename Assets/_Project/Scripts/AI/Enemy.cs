@@ -1,4 +1,5 @@
 using ProjectOaza.Combat;
+using ProjectOaza.Core;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -32,6 +33,9 @@ namespace ProjectOaza.AI
         public AttackState AttackState { get; private set; }
         public StaggerState StaggerState { get; private set; }
         public DeadState DeadState { get; private set; }
+
+        /// <summary>Damage adjusted by the difficulty.</summary>
+        public float AttackDamage => data.AttackDamage * GameManager.Instance.Difficulty.EnemyDamageMultiplier;
 
         public bool IsStaggered => stateMachine.Current == StaggerState;
         public bool HasLivingTarget => Target != null && !Target.IsDead;
@@ -79,7 +83,7 @@ namespace ProjectOaza.AI
             Target = player != null ? player.GetComponent<HealthSystem>() : null;
 
             Health.SetMax(data.MaxHealth);
-            Agent.speed = data.MoveSpeed;
+            Agent.speed = data.MoveSpeed * GameManager.Instance.Difficulty.EnemySpeedMultiplier;
             stateMachine.ChangeState(IdleState);
         }
 
