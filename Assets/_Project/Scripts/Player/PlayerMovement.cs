@@ -31,6 +31,9 @@ namespace ProjectOaza.Player
         /// <summary>World velocity where length 1 means full running speed.</summary>
         public Vector3 NormalizedVelocity => Vector3.ClampMagnitude(planarVelocity / moveSpeed, 1f);
 
+        /// <summary>Slows walking down for a moment, for example right after a dash. 1 is normal speed.</summary>
+        public float SpeedMultiplier { get; set; } = 1f;
+
         private void Awake()
         {
             controller = GetComponent<CharacterController>();
@@ -42,7 +45,7 @@ namespace ProjectOaza.Player
         {
             if (!isForced)
             {
-                Vector3 targetVelocity = MoveDirection * moveSpeed;
+                Vector3 targetVelocity = MoveDirection * (moveSpeed * SpeedMultiplier);
                 float rate = targetVelocity.sqrMagnitude > 0f ? acceleration : deceleration;
                 planarVelocity = Vector3.MoveTowards(planarVelocity, targetVelocity, rate * Time.deltaTime);
             }
@@ -54,6 +57,7 @@ namespace ProjectOaza.Player
             controller.Move((planarVelocity + Vector3.up * verticalSpeed) * Time.deltaTime);
         }
 
+        /// <summary>Takes over the walking. Call again every frame to change the velocity.</summary>
         public void BeginForcedMove(Vector3 velocity)
         {
             isForced = true;

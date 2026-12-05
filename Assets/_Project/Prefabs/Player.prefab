@@ -80,6 +80,11 @@ GameObject:
   - component: {fileID: 5370967139120452439}
   - component: {fileID: 4084004400438679333}
   - component: {fileID: 358271614578278744}
+  - component: {fileID: 1623203866124884486}
+  - component: {fileID: 7041923728230662426}
+  - component: {fileID: 1479921344367640098}
+  - component: {fileID: 295091608319917129}
+  - component: {fileID: 4244584094221168568}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -186,11 +191,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc174847045589d479268a4f261c5232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerDash
-  dashSpeed: 24
-  dashDuration: 0.18
-  invulnerabilityDuration: 0.25
+  dashSpeed: 17
+  dashDuration: 0.26
+  speedCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.55
+      value: 0.75
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0.25
+      inSlope: -1.5
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  invulnerabilityDuration: 0.14
   maxCharges: 2
-  rechargeTime: 1.2
+  rechargeTime: 2.6
+  minInterval: 0.5
+  recoveryTime: 0.25
+  recoverySpeed: 0.55
 --- !u!114 &4977830161502696565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,10 +260,15 @@ MonoBehaviour:
   weaponSocket: {fileID: 5922683885199973739}
   weaponPrefabs:
   - {fileID: 1968706892004229351, guid: 06b84209846446b4fa6ba33562532daf, type: 3}
+  - {fileID: 1968706892004229351, guid: e02bc5a1f6113784a9e8f018a585d6b6, type: 3}
+  - {fileID: 1968706892004229351, guid: 60eb36975d358744d8391c6302955834, type: 3}
+  - {fileID: 1968706892004229351, guid: e62c83add72e57b449438d51357ba947, type: 3}
   - {fileID: 1233967559485729139, guid: 7cd70dc4dd0b3334fadb8b48f3ed0a38, type: 3}
   - {fileID: 3761292403430926645, guid: b904b5abef987a54da2cc574496383ab, type: 3}
   - {fileID: 872693904788947047, guid: 10d2e9f4603448f4787e3cacd2f7f441, type: 3}
-  startingWeapons: 2
+  startingWeapons:
+  - {fileID: 11400000, guid: e7bc62bc9cf772e4f99f6523e894adf7, type: 2}
+  - {fileID: 11400000, guid: 9cdc883b4a5618a4994288264b7e4fd8, type: 2}
 --- !u!114 &5404699262498460176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -324,12 +370,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4b2f0128557d94740833bbf697ad5f0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerGrenades
-  data: {fileID: 11400000, guid: fd878382165145c4b96e8a0b3eef511c, type: 2}
-  grenadePrefab: {fileID: 1659628138188211500, guid: c177e4c9af7c391418c699a79dcbea43, type: 3}
+  throwables:
+  - data: {fileID: 11400000, guid: fd878382165145c4b96e8a0b3eef511c, type: 2}
+    prefab: {fileID: 1659628138188211500, guid: c177e4c9af7c391418c699a79dcbea43, type: 3}
+    handModel: {fileID: 1586157448811961849}
+  - data: {fileID: 11400000, guid: ca6d21d7d36ebe94393e551eae15b6ed, type: 2}
+    prefab: {fileID: 4543812625191049649, guid: 3af663bf96ce78c41849bbd5357ff12b, type: 3}
+    handModel: {fileID: 5271296943130618267}
   preview: {fileID: 5291331390013008384}
   weaponSocket: {fileID: 8550872166325922322}
   hand: {fileID: 6755133786038992641}
-  handModel: {fileID: 1586157448811961849}
   throwEndPosition: {x: 0.2, y: 1.3, z: 0.6}
 --- !u!114 &5370967139120452439
 MonoBehaviour:
@@ -344,7 +394,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerMedkits
   startCount: 1
-  maxCount: 2
+  baseMaxCount: 1
+  maxBonus: 1
   healAmount: 50
 --- !u!114 &4084004400438679333
 MonoBehaviour:
@@ -373,6 +424,98 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerDialogue
   baseLineTime: 2
   timePerCharacter: 0.055
+--- !u!114 &1623203866124884486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656070459123572866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c274015f99b33a644a2a10f30c7a8abb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerHints
+  hintTime: 5
+--- !u!114 &7041923728230662426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656070459123572866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8951bc1a5bc0884a898a72f5d9da9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.ContextHints
+  lowHealth: 0.4
+  cellsForShopHint: 40
+--- !u!114 &1479921344367640098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656070459123572866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7791f4016a900e041b69104d826cf9c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerHurtShake
+  minShake: 0.2
+  maxShake: 0.6
+  damageForMaxShake: 40
+--- !u!114 &295091608319917129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656070459123572866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab8d3658e22c93419dfde63ae1dfe67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.BloodDecals
+  material: {fileID: 2100000, guid: 49db71cc590d30744b212440e553cea2, type: 2}
+  color: {r: 0.35, g: 0.02, b: 0.02, a: 0.9}
+  maxSplats: 80
+  lifetime: 40
+  fadeTime: 5
+  minSize: 0.6
+  maxSize: 1.6
+  damageForMaxSize: 60
+  deathSizeBonus: 0.8
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 1
+  throwDistance: 0.6
+--- !u!114 &4244584094221168568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656070459123572866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09b8c654a3ceff5418d30b38edd01ea3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerDashEffects
+  body: {fileID: 6217445836635554471}
+  animator: {fileID: 54392615345975233}
+  leanAngle: 16
+  duckDepth: 0.12
+  recoverTime: 0.18
+  legSpeed: 1.8
+  dustPrefab: {fileID: 1396646347491578057, guid: 0f0b822baf8006048b660b55c47ebe5a, type: 3}
+  source: {fileID: 723806388410340710}
+  ghostMaterial: {fileID: 2100000, guid: 10b44560e82712e4d9c136a7fafc9b57, type: 2}
+  ghostColor: {r: 0.72, g: 0.72, b: 0.68, a: 0.2}
+  ghostCount: 5
+  ghostSpacing: 0.75
+  ghostLifetime: 0.22
 --- !u!1 &1105845537287066601
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,6 +546,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1958802251386457047}
+  - {fileID: 1015009122613746581}
   m_Father: {fileID: 1212629489909035069}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1586157448811961849
@@ -935,6 +1079,142 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1212629489909035069}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &306148880897908322
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6755133786038992641}
+    m_Modifications:
+    - target: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9924039
+      objectReference: {fileID: 0}
+    - target: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.08682408
+      objectReference: {fileID: 0}
+    - target: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.0075961226
+      objectReference: {fileID: 0}
+    - target: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.08682408
+      objectReference: {fileID: 0}
+    - target: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5555401714052020217, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_Name
+      value: MolotovModel
+      objectReference: {fileID: 0}
+    - target: {fileID: 5555401714052020217, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4812614985655617251}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+--- !u!4 &1015009122613746581 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 732294138751469047, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+  m_PrefabInstance: {fileID: 306148880897908322}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5271296943130618267 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5555401714052020217, guid: 78a3f654b199da34f8663f82ca4d677f, type: 3}
+  m_PrefabInstance: {fileID: 306148880897908322}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5298516119005670673
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1015009122613746581}
+    m_Modifications:
+    - target: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.37
+      objectReference: {fileID: 0}
+    - target: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8075969297868584440, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+      propertyPath: m_Name
+      value: RagFlame
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+--- !u!4 &4812614985655617251 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 811153169839696882, guid: ca3ea61feca496a4e960665f4e8b3ae8, type: 3}
+  m_PrefabInstance: {fileID: 5298516119005670673}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5884982478558024272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1006,6 +1286,11 @@ PrefabInstance:
 --- !u!95 &54392615345975233 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 6c4e8adc87b617645a5f19b55c7fb16f, type: 3}
+  m_PrefabInstance: {fileID: 5884982478558024272}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &723806388410340710 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6602508436842350390, guid: 6c4e8adc87b617645a5f19b55c7fb16f, type: 3}
   m_PrefabInstance: {fileID: 5884982478558024272}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &6206260586895127995 stripped
