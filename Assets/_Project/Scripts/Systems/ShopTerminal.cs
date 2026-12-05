@@ -6,15 +6,32 @@ using UnityEngine;
 
 namespace ProjectOaza.Systems
 {
-    /// <summary>Vending machine. The shop screen listens to it.</summary>
+    /// <summary>
+    /// Boris' supply terminal. In the village Boris stands next to it; everywhere else he is reached over
+    /// the radio and sends the goods to the bunker. The shop screen listens to it.
+    /// </summary>
     public sealed class ShopTerminal : MonoBehaviour, IInteractable
     {
         [SerializeField] private ShopItem[] items;
 
+        [Tooltip("On when Boris is not here in person and the player calls him over the radio.")]
+        [SerializeField] private bool isRadio = true;
+        [Tooltip("Shown only for the radio version.")]
+        [SerializeField] private GameObject radioProp;
+
         public event Action<PlayerInventory> Opened;
 
         public IReadOnlyList<ShopItem> Items => items;
-        public string Prompt => "Open shop";
+        public bool IsRadio => isRadio;
+        public string Prompt => isRadio ? "Radio Boris" : "Open shop";
+
+        private void Awake()
+        {
+            if (radioProp != null)
+            {
+                radioProp.SetActive(isRadio);
+            }
+        }
 
         public void Interact(PlayerInventory player)
         {

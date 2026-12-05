@@ -24,6 +24,7 @@ namespace ProjectOaza.UI
 
         [SerializeField] private ShopTerminal terminal;
         [SerializeField] private GameObject panel;
+        [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_Text cellsText;
         [SerializeField] private TMP_Text quoteText;
         [SerializeField] private Button closeButton;
@@ -61,7 +62,15 @@ namespace ProjectOaza.UI
         [SerializeField] private Color unavailableColor = new Color(0.9f, 0.88f, 0.81f, 0.6f);
 
         [Header("Boris")]
+        [SerializeField] private string title = "BORIS' SUPPLY";
+        [SerializeField] private string radioTitle = "BORIS' SUPPLY DROP";
+        [Tooltip("Put in front of every line when Boris talks over the radio.")]
+        [SerializeField] private string radioPrefix = "<color=#9BE564>RADIO</color>  ";
+        [Tooltip("Radio noise sometimes added to the end of a line.")]
+        [SerializeField] private string[] radioStatic = { " ...krrsh...", " ...over." };
         [SerializeField, TextArea] private string[] greetings;
+        [Tooltip("Greetings over the radio, used instead of the normal ones.")]
+        [SerializeField, TextArea] private string[] radioGreetings;
         [SerializeField, TextArea] private string[] thanks;
         [SerializeField, TextArea] private string[] tooPoor;
 
@@ -128,8 +137,9 @@ namespace ProjectOaza.UI
         {
             player = customer;
             selected = null;
+            titleText.text = terminal.IsRadio ? radioTitle : title;
             SetOpen(true);
-            Say(greetings);
+            Say(terminal.IsRadio && radioGreetings.Length > 0 ? radioGreetings : greetings);
             SelectCategory(ShopCategory.Supplies);
         }
 
@@ -350,10 +360,21 @@ namespace ProjectOaza.UI
 
         private void Say(string[] lines)
         {
-            if (lines.Length > 0)
+            if (lines.Length == 0)
             {
-                quoteText.text = $"\"{lines[Random.Range(0, lines.Length)]}\"";
+                return;
             }
+
+            string line = $"\"{lines[Random.Range(0, lines.Length)]}\"";
+            if (terminal.IsRadio)
+            {
+                string noise = radioStatic.Length > 0 && Random.value < 0.5f
+                    ? radioStatic[Random.Range(0, radioStatic.Length)]
+                    : string.Empty;
+                line = radioPrefix + line + noise;
+            }
+
+            quoteText.text = line;
         }
 
         private void ShowPopup(string text)

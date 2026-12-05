@@ -116653,6 +116653,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4304951515887171471, guid: bdf12185b7a464a4fafbc7f02394c834, type: 3}
+      propertyPath: isRadio
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6209714480652692122, guid: bdf12185b7a464a4fafbc7f02394c834, type: 3}
       propertyPath: m_Name
       value: Safehouse
