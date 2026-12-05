@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 5417605536543211926}
   - component: {fileID: 639354453497782307}
   - component: {fileID: 6687138534604800687}
+  - component: {fileID: 6516059693292673852}
   m_Layer: 8
   m_Name: Crawler
   m_TagString: Untagged
@@ -193,6 +194,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efa3709116ffad946893ecb78b515020, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.MeleeAttack
+--- !u!114 &6516059693292673852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5698820132270742360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d05e297ede09c544289eaaf795bb6c83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoice
+  hurtInterval: 0.5
 --- !u!1001 &1164938744164107247
 PrefabInstance:
   m_ObjectHideFlags: 0

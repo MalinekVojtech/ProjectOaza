@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.AI
@@ -43,6 +44,14 @@ namespace ProjectOaza.AI
         [SerializeField, Min(0f)] private float spread = 4f;
         [SerializeField, Min(0f)] private float projectileSpeed = 14f;
 
+        [Header("Sound")]
+        [Tooltip("When the windup starts, such as a roar or a scream.")]
+        [SerializeField] private SoundData windupSound;
+        [Tooltip("When the attack lands. For bursts: every bullet.")]
+        [SerializeField] private SoundData executeSound;
+
+        public SoundData WindupSound => windupSound;
+        public SoundData ExecuteSound => executeSound;
         public float MinRange => minRange;
         public float MaxRange => maxRange;
         public float Cooldown => cooldown;

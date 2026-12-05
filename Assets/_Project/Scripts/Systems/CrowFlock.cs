@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using ProjectOaza.Player;
 using UnityEngine;
 
@@ -9,6 +10,10 @@ namespace ProjectOaza.Systems
     {
         [SerializeField, Min(0f)] private float maxDelay = 0.6f;
         [SerializeField, Range(0f, 90f)] private float spread = 35f;
+
+        [Header("Sound")]
+        [SerializeField] private SoundData flapSound;
+        [SerializeField] private SoundData cawSound;
 
         private void OnTriggerEnter(Collider other)
         {
@@ -26,6 +31,8 @@ namespace ProjectOaza.Systems
             }
 
             GetComponent<Collider>().enabled = false;
+            GameAudio.Play(flapSound, transform.position);
+            GameAudio.Play(cawSound, transform.position + Vector3.up * 2f);
         }
     }
 }

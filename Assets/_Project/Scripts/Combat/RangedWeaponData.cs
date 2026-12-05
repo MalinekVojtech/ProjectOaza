@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.Combat
@@ -22,6 +23,15 @@ namespace ProjectOaza.Combat
         [Tooltip("Enemies this close hear each shot and come to look. 0 = silent.")]
         [SerializeField, Min(0f)] private float noiseRadius = 20f;
 
+        [Header("Gun sound")]
+        [SerializeField] private SoundData reloadSound;
+        [SerializeField] private SoundData reloadDoneSound;
+        [Tooltip("Pulling the trigger with no ammo left at all.")]
+        [SerializeField] private SoundData emptySound;
+
+        public SoundData ReloadSound => reloadSound;
+        public SoundData ReloadDoneSound => reloadDoneSound;
+        public SoundData EmptySound => emptySound;
         public int MagazineSize => magazineSize;
         public int StartingReserve => startingReserve;
         public int AmmoPerBox => ammoPerBox;

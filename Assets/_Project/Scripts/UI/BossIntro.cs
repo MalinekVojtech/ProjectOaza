@@ -92,6 +92,10 @@ namespace ProjectOaza.UI
             Quaternion shotRotation = Quaternion.LookRotation(focus - shotPosition);
 
             boss.Animator.PlayRoar();
+            if (boss.Data.Voice != null)
+            {
+                GameAudio.PlayUi(boss.Data.Voice.Alert);
+            }
             yield return Move(view, startPosition, startRotation, shotPosition, shotRotation);
 
             for (float time = 0f; time < roarTime && !isSkipped; time += Time.unscaledDeltaTime)

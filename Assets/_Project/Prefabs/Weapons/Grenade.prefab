@@ -216,6 +216,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Combat.Grenade
   explosionPrefab: {fileID: 5452402082007438936, guid: bad5f009020759240a2b353ae4097b9c, type: 3}
+  firePrefab: {fileID: 0}
+  impactSound: {fileID: 11400000, guid: c910213683778694f967c3fc46a1106e, type: 2}
 --- !u!1 &3509654740725075213
 GameObject:
   m_ObjectHideFlags: 0

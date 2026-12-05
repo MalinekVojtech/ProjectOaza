@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.AI
@@ -25,6 +26,7 @@ namespace ProjectOaza.AI
             aimTime = enemy.Attack.AimTime;
             duration = enemy.Attack.Duration;
             enemy.Attack.BeginWindup();
+            GameAudio.Play(enemy.Attack.WindupSound, enemy.transform.position);
         }
 
         public void Tick()
@@ -42,6 +44,7 @@ namespace ProjectOaza.AI
                 {
                     hasAttacked = true;
                     enemy.Attack.Execute();
+                    GameAudio.Play(enemy.Attack.ExecuteSound, enemy.transform.position);
                 }
             }
             else if (timer >= duration)

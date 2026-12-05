@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd93f8ab911dc3e448a04d86a5c8a252, type: 3}
+  m_Name: Radio
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Core.SoundData
+  clips:
+  - {fileID: 8300000, guid: e2faaa960bc35af46bc86b2da74defa6, type: 3}
+  volume: 0.55
+  pitch: {x: 1, y: 1}
+  is3D: 0
+  minDistance: 3
+  maxDistance: 10
+  cooldown: 0.1
+  maxInstances: 1

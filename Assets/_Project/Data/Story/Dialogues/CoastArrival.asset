@@ -22,3 +22,4 @@ MonoBehaviour:
   - speaker: {fileID: 11400000, guid: 99f5db64d1eb0ec418ecb078d59e9d95, type: 2}
     text: Elias, the lighthouse keeper. Follow the beach to my light. And keep that
       bat close.
+  lineSound: {fileID: 11400000, guid: 6afc517b970cbac41be63b7a3e01a3aa, type: 2}

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bfe39b7fcfdf37448685cd3abea8fc5, type: 3}
+  m_Name: ZombieVoice
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoiceData
+  groan: {fileID: 11400000, guid: 3509d7b43f6695c48a95a8b7453f884c, type: 2}
+  alert: {fileID: 11400000, guid: 0cac2a4b2f2b0a040b989e8614df5b73, type: 2}
+  attack: {fileID: 11400000, guid: 94b885668cf3c8942b212002b07fba21, type: 2}
+  hurt: {fileID: 11400000, guid: 2c865e2cd45004a44b66adef34c49c9f, type: 2}
+  death: {fileID: 11400000, guid: 1a48f7caf43ac2e44b660ffc6edfc498, type: 2}
+  groanInterval: {x: 4, y: 10}

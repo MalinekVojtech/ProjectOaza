@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using ProjectOaza.Player;
 using UnityEngine;
 
@@ -12,6 +13,7 @@ namespace ProjectOaza.Items
 
         [SerializeField, Min(0f)] private float magnetRadius = 3.5f;
         [SerializeField, Min(0f)] private float magnetAcceleration = 25f;
+        [SerializeField] private SoundData collectSound;
 
         private float speed;
 
@@ -40,6 +42,7 @@ namespace ProjectOaza.Items
             if (distance <= CollectDistance)
             {
                 Collect();
+                GameAudio.Play(collectSound, transform.position);
                 Destroy(gameObject);
             }
         }

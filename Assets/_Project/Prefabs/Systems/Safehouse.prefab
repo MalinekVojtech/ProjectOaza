@@ -758,6 +758,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce33937cad64fb04b9e7b697e455654a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.SaveTerminal
+  savedSound: {fileID: 11400000, guid: 8a9a5d59b59cf5340a5faed3b2eeb354, type: 2}
 --- !u!208 &1087657750559512224
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -3335,6 +3336,13 @@ MonoBehaviour:
   affordableColor: {r: 0.61, g: 0.9, b: 0.39, a: 1}
   tooExpensiveColor: {r: 0.85, g: 0.27, b: 0.17, a: 1}
   unavailableColor: {r: 0.9, g: 0.88, b: 0.81, a: 0.6}
+  openSound: {fileID: 11400000, guid: f946682cdf4b2de46957a8fffe32c1c9, type: 2}
+  radioSound: {fileID: 11400000, guid: 6ccfec38437a52542b76196f1e963f79, type: 2}
+  closeSound: {fileID: 11400000, guid: 50366567c47c7e84e9198eb01b7d5588, type: 2}
+  selectSound: {fileID: 11400000, guid: 9e402180cabd59f449924a7bfc923c94, type: 2}
+  buySound: {fileID: 11400000, guid: 0e8506020fe7aef4bbdf54a3a5330e4c, type: 2}
+  upgradeSound: {fileID: 11400000, guid: 6ac32bb163853744b8229afa83eae8ad, type: 2}
+  denySound: {fileID: 11400000, guid: 7832f7eb60e8ee64d9896c85d2100dc3, type: 2}
   title: BORIS' SUPPLY
   radioTitle: BORIS' SUPPLY DROP
   radioPrefix: '<color=#9BE564>RADIO</color>  '

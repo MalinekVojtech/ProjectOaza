@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.AI
@@ -19,6 +20,12 @@ namespace ProjectOaza.AI
 
         /// <summary>Length of the whole attack including the rest after it.</summary>
         public virtual float Duration => Enemy.Data.AttackDuration;
+
+        /// <summary>Played when the attack starts winding up, such as a roar before a slam.</summary>
+        public virtual SoundData WindupSound => null;
+
+        /// <summary>Played the moment the attack lands or fires.</summary>
+        public virtual SoundData ExecuteSound => null;
 
         protected virtual void Awake()
         {

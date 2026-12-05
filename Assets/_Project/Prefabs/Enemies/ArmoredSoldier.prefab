@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 5663872193445951964}
   - component: {fileID: 7215164696186074751}
   - component: {fileID: 4800807821863238918}
+  - component: {fileID: 1869910819313182987}
   m_Layer: 8
   m_Name: ArmoredSoldier
   m_TagString: Untagged
@@ -209,6 +210,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8edb0a60540359e4d842a16a7a0c1785, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.FrontalArmor
+  blockSound: {fileID: 11400000, guid: 7cc55a477ded3b94dba7242b4d88f4a5, type: 2}
 --- !u!114 &7215164696186074751
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236,6 +238,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EliteEnemy
   data: {fileID: 11400000, guid: 2175ec9726b7b8e478fbe3958f2cbec9, type: 2}
+--- !u!114 &1869910819313182987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2349928779302852742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d05e297ede09c544289eaaf795bb6c83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoice
+  hurtInterval: 0.5
 --- !u!1 &6005595289799065066
 GameObject:
   m_ObjectHideFlags: 0

@@ -4910,3 +4910,6 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 449
+  shakeStrength: 0.7
+  noiseRadius: 30
+  sound: {fileID: 11400000, guid: dbb9015932cac8347afebd28009e1198, type: 2}

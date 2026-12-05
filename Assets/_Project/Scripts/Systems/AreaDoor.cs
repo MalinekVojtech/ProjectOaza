@@ -13,6 +13,8 @@ namespace ProjectOaza.Systems
         [SerializeField] private string scene;
         [Tooltip("Where the player appears after coming back, in front of the door.")]
         [SerializeField, Min(0f)] private float arrivalDistance = 2.5f;
+        [SerializeField] private SoundData openSound;
+        [SerializeField] private SoundData lockedSound;
 
         [Header("Lock (optional)")]
         [SerializeField] private EnemyData requiredBoss;
@@ -26,10 +28,14 @@ namespace ProjectOaza.Systems
 
         public void Interact(PlayerInventory player)
         {
-            if (!IsLocked)
+            if (IsLocked)
             {
-                player.GetComponent<PlayerSave>().TravelTo(scene);
+                GameAudio.PlayUi(lockedSound);
+                return;
             }
+
+            GameAudio.PlayUi(openSound);
+            player.GetComponent<PlayerSave>().TravelTo(scene);
         }
     }
 }

@@ -1,4 +1,5 @@
 using ProjectOaza.Combat;
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.AI
@@ -8,6 +9,7 @@ namespace ProjectOaza.AI
     {
         [SerializeField] private Projectile projectilePrefab;
         [SerializeField] private ParticleSystem muzzleFlash;
+        [SerializeField] private SoundData fireSound;
         [Tooltip("Solid objects that block the view.")]
         [SerializeField] private LayerMask obstacleMask = 1;
 
@@ -15,6 +17,8 @@ namespace ProjectOaza.AI
         {
             return base.CanReachTarget() && CanSeeTarget(obstacleMask);
         }
+
+        public override SoundData ExecuteSound => fireSound;
 
         public override void Execute()
         {

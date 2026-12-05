@@ -24,6 +24,9 @@ MonoBehaviour:
   isAutomatic: 1
   upgradeBonus: 0.2
   maxUpgradeLevel: 3
+  attackSound: {fileID: 11400000, guid: 2b7f74c80dfe4874180d01ea1d469595, type: 2}
+  hitSound: {fileID: 11400000, guid: 066e906b45ee16442997ad87272ddff9, type: 2}
+  equipSound: {fileID: 11400000, guid: 951bb9c35d520b149bd6832f1c46f3cc, type: 2}
   magazineSize: 30
   startingReserve: 90
   ammoPerBox: 20
@@ -32,3 +35,6 @@ MonoBehaviour:
   spreadAngle: 5
   fireShake: 0.035
   noiseRadius: 24
+  reloadSound: {fileID: 11400000, guid: f84f8bceb6c13d64680aebd3fb459154, type: 2}
+  reloadDoneSound: {fileID: 11400000, guid: 5f620eeb14741584fa98539b7388e1a3, type: 2}
+  emptySound: {fileID: 11400000, guid: 08bc57d966c6edb4f8f78ac84e94632a, type: 2}

@@ -19,3 +19,4 @@ MonoBehaviour:
     text: Commander Voss, I guess. I only want your helicopter.
   - speaker: {fileID: 11400000, guid: 768344bfe71654c4f9cdd044ed14a153, type: 2}
     text: Then come and take it.
+  lineSound: {fileID: 11400000, guid: 6afc517b970cbac41be63b7a3e01a3aa, type: 2}

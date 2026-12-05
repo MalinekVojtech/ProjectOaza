@@ -18,6 +18,7 @@ MonoBehaviour:
     in swarms and bite at your ankles.
   tip: Sweep them with wide swings or the shotgun. Do not let them surround you.
   isBoss: 0
+  voice: {fileID: 11400000, guid: c3d6ca551d271f448aae6223db272515, type: 2}
   maxHealth: 20
   moveSpeed: 3.8
   corpseDuration: 0

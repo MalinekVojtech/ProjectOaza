@@ -310,6 +310,7 @@ GameObject:
   - component: {fileID: 208409768722556655}
   - component: {fileID: 7818898282207320338}
   - component: {fileID: 1511095053325810207}
+  - component: {fileID: 5801999685261845485}
   m_Layer: 0
   m_Name: JournalScreen
   m_TagString: Untagged
@@ -446,10 +447,25 @@ MonoBehaviour:
   statsText: {fileID: 4520786780647386574}
   descriptionText: {fileID: 3783722474360506008}
   tipText: {fileID: 6173373528641178662}
+  pageSound: {fileID: 11400000, guid: c3df32ca92ed8334bb04b5e4aed96e64, type: 2}
   notePage: {fileID: 8410616289123845257}
   noteTitleText: {fileID: 6742315089306844268}
   noteAuthorText: {fileID: 7826752850712869966}
   noteBodyText: {fileID: 4980498898991604138}
+--- !u!114 &5801999685261845485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2788330207937971753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d7ce8e8fa9b3704bb0d227818e3a66e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.UI.PanelSound
+  openSound: {fileID: 11400000, guid: 662d5695946c64d44954e851f05ea502, type: 2}
+  closeSound: {fileID: 11400000, guid: 5bb55d905c1e63040bfea949e6855083, type: 2}
 --- !u!1 &2936384655407065850
 GameObject:
   m_ObjectHideFlags: 0

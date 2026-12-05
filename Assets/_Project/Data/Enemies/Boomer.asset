@@ -18,6 +18,7 @@ MonoBehaviour:
     it dies - it bursts and takes everything nearby with it.
   tip: Kill it from a distance. Shooting one next to a group clears the whole group.
   isBoss: 0
+  voice: {fileID: 11400000, guid: 739a9030eedfe3044b03c75f2e84a5e7, type: 2}
   maxHealth: 80
   moveSpeed: 2.2
   corpseDuration: 0

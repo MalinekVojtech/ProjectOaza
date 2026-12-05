@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd93f8ab911dc3e448a04d86a5c8a252, type: 3}
+  m_Name: CrowCaw
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Core.SoundData
+  clips:
+  - {fileID: 8300000, guid: 09683f9f72c48f843bb429442b5801e0, type: 3}
+  - {fileID: 8300000, guid: cca0cba7180655b40bf71bb79e4593f8, type: 3}
+  - {fileID: 8300000, guid: 02c0502318a519641a652abfbdd0e241, type: 3}
+  volume: 0.5
+  pitch: {x: 0.92, y: 1.08}
+  is3D: 1
+  minDistance: 5
+  maxDistance: 40
+  cooldown: 0.2
+  maxInstances: 2

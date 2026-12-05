@@ -17,3 +17,4 @@ MonoBehaviour:
     text: Tanks. There are people inside these tanks.
   - speaker: {fileID: 11400000, guid: 9ae649f2c0f1d1244bc8985de96e6d27, type: 2}
     text: Volunteers. That's what it said in the papers. I signed every one of them.
+  lineSound: {fileID: 11400000, guid: 6afc517b970cbac41be63b7a3e01a3aa, type: 2}

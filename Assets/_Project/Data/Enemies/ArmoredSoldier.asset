@@ -19,6 +19,7 @@ MonoBehaviour:
   tip: Hit them from behind, or stagger them with heavy melee and the shotgun, then
     strike while they reel.
   isBoss: 0
+  voice: {fileID: 11400000, guid: 739a9030eedfe3044b03c75f2e84a5e7, type: 2}
   maxHealth: 120
   moveSpeed: 1.8
   corpseDuration: 8

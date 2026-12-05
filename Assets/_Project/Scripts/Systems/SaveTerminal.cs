@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using ProjectOaza.Player;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ namespace ProjectOaza.Systems
     {
         private const float MessageDuration = 2f;
 
+        [SerializeField] private SoundData savedSound;
+
         private float messageEndTime;
 
         public string Prompt => Time.time < messageEndTime ? "Game saved" : "Save game";
@@ -15,6 +18,7 @@ namespace ProjectOaza.Systems
         public void Interact(PlayerInventory player)
         {
             player.GetComponent<PlayerSave>().Save();
+            GameAudio.PlayUi(savedSound);
             messageEndTime = Time.time + MessageDuration;
         }
     }

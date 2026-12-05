@@ -48,6 +48,8 @@ MonoBehaviour:
   prompt: Enter
   scene: 
   arrivalDistance: 4
+  openSound: {fileID: 11400000, guid: d79cc2253a481d24f8f51ce25944e968, type: 2}
+  lockedSound: {fileID: 11400000, guid: 1dbfc7b9d7c724d488d6ef6571c52919, type: 2}
   requiredBoss: {fileID: 0}
   lockedPrompt: Locked
 --- !u!1001 &7986742585940783917

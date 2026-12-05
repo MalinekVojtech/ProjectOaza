@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd93f8ab911dc3e448a04d86a5c8a252, type: 3}
+  m_Name: Scream
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Core.SoundData
+  clips:
+  - {fileID: 8300000, guid: 6e1d5226246592045a8e6763e4247f35, type: 3}
+  volume: 0.65
+  pitch: {x: 0.95, y: 1.05}
+  is3D: 1
+  minDistance: 8
+  maxDistance: 50
+  cooldown: 0.5
+  maxInstances: 2

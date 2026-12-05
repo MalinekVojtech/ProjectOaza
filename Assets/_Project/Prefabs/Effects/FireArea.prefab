@@ -122,6 +122,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4594626558094736061}
   - component: {fileID: 751129617527302173}
+  - component: {fileID: 6153185721967363472}
   m_Layer: 0
   m_Name: FireArea
   m_TagString: Untagged
@@ -173,6 +174,22 @@ MonoBehaviour:
   tickInterval: 0.4
   playerDamageMultiplier: 0.25
   noiseRadius: 10
+  igniteSound: {fileID: 11400000, guid: 2bb37650e1dc96049aee69b78063a89d, type: 2}
+  crackle: {fileID: 6153185721967363472}
+--- !u!114 &6153185721967363472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5594361986499448454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18d534e31fffab94d9769693bc2242de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Core.LoopingSound
+  sound: {fileID: 11400000, guid: f1fb6e7f64f52024a9c87b7a1e84aa1e, type: 2}
+  fadeIn: 0.3
 --- !u!1 &8304275142546897960
 GameObject:
   m_ObjectHideFlags: 0

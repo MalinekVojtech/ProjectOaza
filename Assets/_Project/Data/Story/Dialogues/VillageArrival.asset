@@ -16,3 +16,4 @@ MonoBehaviour:
   - speaker: {fileID: 11400000, guid: ecb83ad2648d0be4a9ef079f7fc697fb, type: 2}
     text: Hey! You with the bat! Dead men don't carry bats, so come closer. I have
       something to sell.
+  lineSound: {fileID: 11400000, guid: 6afc517b970cbac41be63b7a3e01a3aa, type: 2}

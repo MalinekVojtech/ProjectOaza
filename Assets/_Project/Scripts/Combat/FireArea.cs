@@ -22,6 +22,9 @@ namespace ProjectOaza.Combat
         [SerializeField, Range(0f, 1f)] private float playerDamageMultiplier = 0.25f;
         [Tooltip("Breaking glass is heard only nearby.")]
         [SerializeField, Min(0f)] private float noiseRadius = 10f;
+        [SerializeField] private SoundData igniteSound;
+        [Tooltip("The crackling fire. Fades out with the flames.")]
+        [SerializeField] private LoopingSound crackle;
 
         private readonly HashSet<IDamageable> hitThisTick = new HashSet<IDamageable>();
         private float damage;
@@ -47,6 +50,7 @@ namespace ProjectOaza.Combat
             }
 
             GameNoise.Make(transform.position, noiseRadius);
+            GameAudio.Play(igniteSound, transform.position);
         }
 
         private void Update()
@@ -63,6 +67,10 @@ namespace ProjectOaza.Combat
             {
                 float fade = (age - burning) / fadeTime;
                 glow.intensity = glowIntensity * (1f - fade);
+                if (crackle != null)
+                {
+                    crackle.Volume = 1f - fade;
+                }
                 foreach (ParticleSystem effect in effects)
                 {
                     if (effect.isEmitting)

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd93f8ab911dc3e448a04d86a5c8a252, type: 3}
+  m_Name: PageFlip
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Core.SoundData
+  clips:
+  - {fileID: 8300000, guid: 3e70a05371c06e1498a5049063bb9839, type: 3}
+  - {fileID: 8300000, guid: 11d8e49c2de7c404db22e6f0c5e40903, type: 3}
+  - {fileID: 8300000, guid: 046eac33716995f4885016f2623ec0e6, type: 3}
+  volume: 0.55
+  pitch: {x: 0.95, y: 1.05}
+  is3D: 0
+  minDistance: 3
+  maxDistance: 10
+  cooldown: 0.05
+  maxInstances: 2

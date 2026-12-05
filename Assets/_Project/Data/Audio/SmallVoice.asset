@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bfe39b7fcfdf37448685cd3abea8fc5, type: 3}
+  m_Name: SmallVoice
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoiceData
+  groan: {fileID: 11400000, guid: de0b9141baca84e419320468a7de4719, type: 2}
+  alert: {fileID: 11400000, guid: 3e03caf0f48fabe41ad36debee5ae4f0, type: 2}
+  attack: {fileID: 11400000, guid: 8da44860a5c97ec469419f43ea37cb1d, type: 2}
+  hurt: {fileID: 11400000, guid: a7581eb300ef89c4ca94b16b60e31523, type: 2}
+  death: {fileID: 11400000, guid: b0a6f880786a3c44390da92063a24cb2, type: 2}
+  groanInterval: {x: 4, y: 10}

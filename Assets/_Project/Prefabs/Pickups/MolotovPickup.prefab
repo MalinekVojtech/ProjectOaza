@@ -47,6 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.GrenadePickup
   magnetRadius: 3.5
   magnetAcceleration: 25
+  collectSound: {fileID: 11400000, guid: ea8652a5c0fa66a4ca722757cc56a95a, type: 2}
   type: {fileID: 11400000, guid: ca6d21d7d36ebe94393e551eae15b6ed, type: 2}
 --- !u!1001 &2812780335476246647
 PrefabInstance:

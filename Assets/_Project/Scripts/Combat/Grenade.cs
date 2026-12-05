@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -20,6 +21,8 @@ namespace ProjectOaza.Combat
         [SerializeField] private Explosion explosionPrefab;
         [Tooltip("Leave empty for a throwable that only explodes.")]
         [SerializeField] private FireArea firePrefab;
+        [Tooltip("When it first hits something, such as a grenade bouncing or a bottle breaking.")]
+        [SerializeField] private SoundData impactSound;
 
         private Rigidbody body;
         private GrenadeData data;
@@ -50,6 +53,7 @@ namespace ProjectOaza.Combat
             // Slowing down keeps the grenade inside the circle the player aimed at.
             hasLanded = true;
             timer = data.FuseTime;
+            GameAudio.Play(impactSound, transform.position);
             body.linearVelocity *= ImpactSlowdown;
             body.angularVelocity *= ImpactSlowdown;
         }

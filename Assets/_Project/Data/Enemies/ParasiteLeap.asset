@@ -29,3 +29,5 @@ MonoBehaviour:
   interval: 0.12
   spread: 4
   projectileSpeed: 14
+  windupSound: {fileID: 11400000, guid: 3e03caf0f48fabe41ad36debee5ae4f0, type: 2}
+  executeSound: {fileID: 11400000, guid: 8da44860a5c97ec469419f43ea37cb1d, type: 2}

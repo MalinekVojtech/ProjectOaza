@@ -11,6 +11,9 @@ namespace ProjectOaza.Core
         private const string QualityKey = "Settings.Quality";
         private const string ShakeKey = "Settings.CameraShake";
         private const string DamageNumbersKey = "Settings.DamageNumbers";
+        private const string MasterVolumeKey = "Settings.MasterVolume";
+        private const string MusicVolumeKey = "Settings.MusicVolume";
+        private const string EffectsVolumeKey = "Settings.EffectsVolume";
 
         /// <summary>Distinct sizes the screen supports, smallest first.</summary>
         public static IReadOnlyList<Vector2Int> Resolutions
@@ -65,6 +68,26 @@ namespace ProjectOaza.Core
         {
             get => PlayerPrefs.GetInt(DamageNumbersKey, 1) == 1;
             set => PlayerPrefs.SetInt(DamageNumbersKey, value ? 1 : 0);
+        }
+
+        /// <summary>Loudness of everything, from 0 to 1.</summary>
+        public static float MasterVolume
+        {
+            get => PlayerPrefs.GetFloat(MasterVolumeKey, 1f);
+            set => PlayerPrefs.SetFloat(MasterVolumeKey, Mathf.Clamp01(value));
+        }
+
+        public static float MusicVolume
+        {
+            get => PlayerPrefs.GetFloat(MusicVolumeKey, 0.7f);
+            set => PlayerPrefs.SetFloat(MusicVolumeKey, Mathf.Clamp01(value));
+        }
+
+        /// <summary>Loudness of sound effects and ambience, from 0 to 1.</summary>
+        public static float EffectsVolume
+        {
+            get => PlayerPrefs.GetFloat(EffectsVolumeKey, 1f);
+            set => PlayerPrefs.SetFloat(EffectsVolumeKey, Mathf.Clamp01(value));
         }
 
         public static void Apply()

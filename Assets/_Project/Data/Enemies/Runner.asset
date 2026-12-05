@@ -19,6 +19,7 @@ MonoBehaviour:
   tip: Wait for the run and dash to the side, then hit back. A pistol shot or two
     finishes them.
   isBoss: 0
+  voice: {fileID: 11400000, guid: a7837db24eca40045a49f84b7b44587f, type: 2}
   maxHealth: 35
   moveSpeed: 5
   corpseDuration: 8

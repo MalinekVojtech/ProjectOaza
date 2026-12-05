@@ -74,6 +74,7 @@ namespace ProjectOaza.Combat
 
             IsReloading = true;
             reloadTimer = ReloadTime;
+            GameAudio.Play(data.ReloadSound, transform.position);
             AmmoChanged?.Invoke();
         }
 
@@ -110,6 +111,10 @@ namespace ProjectOaza.Combat
             if (Magazine <= 0)
             {
                 TryReload();
+                if (!IsReloading)
+                {
+                    GameAudio.Play(data.EmptySound, transform.position);
+                }
             }
 
             return !IsReloading && Magazine > 0;
@@ -122,6 +127,8 @@ namespace ProjectOaza.Combat
                 float angle = Random.Range(-0.5f, 0.5f) * data.SpreadAngle;
                 FirePellet(origin, Quaternion.AngleAxis(angle, Vector3.up) * direction, tracer);
             }
+
+            GameAudio.Play(data.AttackSound, muzzle.position);
 
             muzzleFlash.Play();
             ImpactFeedback.Shake(data.FireShake);
@@ -144,8 +151,12 @@ namespace ProjectOaza.Combat
                     origin, direction, out RaycastHit hit, data.Range, HitMask, QueryTriggerInteraction.Ignore))
             {
                 end = hit.point;
-                hit.collider.GetComponentInParent<IDamageable>()
-                    ?.TakeDamage(new DamageInfo(Damage, direction, data.Knockback));
+                IDamageable damageable = hit.collider.GetComponentInParent<IDamageable>();
+                if (damageable != null)
+                {
+                    damageable.TakeDamage(new DamageInfo(Damage, direction, data.Knockback));
+                    GameAudio.Play(data.HitSound, hit.point);
+                }
             }
 
             tracer.Show(muzzle.position, end);
@@ -157,6 +168,7 @@ namespace ProjectOaza.Combat
             Magazine += loaded;
             Reserve -= loaded;
             IsReloading = false;
+            GameAudio.Play(data.ReloadDoneSound, transform.position);
             AmmoChanged?.Invoke();
         }
     }

@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 6749336231488881901}
   - component: {fileID: 4557722023588142193}
   - component: {fileID: 8083593705491174404}
+  - component: {fileID: 7301781645076158168}
   m_Layer: 8
   m_Name: Runner
   m_TagString: Untagged
@@ -222,6 +223,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EliteEnemy
   data: {fileID: 11400000, guid: 2175ec9726b7b8e478fbe3958f2cbec9, type: 2}
+--- !u!114 &7301781645076158168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6043139607537255371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d05e297ede09c544289eaaf795bb6c83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoice
+  hurtInterval: 0.5
 --- !u!1001 &174601754558113107
 PrefabInstance:
   m_ObjectHideFlags: 0

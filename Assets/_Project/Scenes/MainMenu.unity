@@ -278,6 +278,7 @@ MonoBehaviour:
   button: {fileID: 100564749}
   label: {fileID: 1814245517}
   detail: {fileID: 805842159}
+  clickSound: {fileID: 11400000, guid: 20ac6fe712601db499fb1a98ee937a9d, type: 2}
 --- !u!1 &351840876
 GameObject:
   m_ObjectHideFlags: 0
@@ -1475,6 +1476,58 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1814245515}
   m_CullTransparentMesh: 1
+--- !u!1 &1837375200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1837375202}
+  - component: {fileID: 1837375201}
+  m_Layer: 0
+  m_Name: Ambience
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1837375201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1837375200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ecd1a5d98536794e83233bc62c07198, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.SceneAmbience
+  layers:
+  - sound: {fileID: 11400000, guid: e17bc584383ea204bb4df0a91c40fe15, type: 2}
+    dayVolume: 1
+    nightVolume: 1
+  - sound: {fileID: 11400000, guid: dda7b691941b76140a88f0de05879448, type: 2}
+    dayVolume: 0.7
+    nightVolume: 0.7
+  footsteps: {fileID: 0}
+--- !u!4 &1837375202
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1837375200}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1858611006
 GameObject:
   m_ObjectHideFlags: 0
@@ -2108,3 +2161,4 @@ SceneRoots:
   - {fileID: 1858611009}
   - {fileID: 1438513365}
   - {fileID: 1723488369}
+  - {fileID: 1837375202}

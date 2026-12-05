@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bfe39b7fcfdf37448685cd3abea8fc5, type: 3}
+  m_Name: RunnerVoice
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoiceData
+  groan: {fileID: 11400000, guid: 02f8a761e82913949b0c31561fe21059, type: 2}
+  alert: {fileID: 11400000, guid: 5ddd142dc2e18fc448ed28fe3b7a6aa6, type: 2}
+  attack: {fileID: 11400000, guid: 0014e000b0ef4db42be9381cecddfd28, type: 2}
+  hurt: {fileID: 11400000, guid: ecfedeb0d10dc1d488fd97e5ea94babb, type: 2}
+  death: {fileID: 11400000, guid: 50e649a9c048d274aadab7ef23a57d7d, type: 2}
+  groanInterval: {x: 4, y: 10}

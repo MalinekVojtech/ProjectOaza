@@ -24,4 +24,7 @@ MonoBehaviour:
   isAutomatic: 1
   upgradeBonus: 0.2
   maxUpgradeLevel: 3
+  attackSound: {fileID: 11400000, guid: 16fbeb4c41aea33479c33126fed21f47, type: 2}
+  hitSound: {fileID: 11400000, guid: 77a17c2b8e71e514992f63e11adf3bf1, type: 2}
+  equipSound: {fileID: 11400000, guid: 9b473c1d6e804ba42b5bd618d650cabc, type: 2}
   arcAngle: 80

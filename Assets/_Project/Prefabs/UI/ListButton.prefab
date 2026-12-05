@@ -433,3 +433,4 @@ MonoBehaviour:
   button: {fileID: 3242362156986451826}
   label: {fileID: 3585876437124896176}
   detail: {fileID: 9182292009349630324}
+  clickSound: {fileID: 11400000, guid: 20ac6fe712601db499fb1a98ee937a9d, type: 2}

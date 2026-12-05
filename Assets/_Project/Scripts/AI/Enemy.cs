@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ProjectOaza.Combat;
 using ProjectOaza.Core;
 using UnityEngine;
@@ -19,6 +20,8 @@ namespace ProjectOaza.AI
 
         [SerializeField] private EnemyData data;
 
+        private static readonly List<Enemy> active = new List<Enemy>();
+
         private readonly StateMachine stateMachine = new StateMachine();
         private EnemyAttack[] attacks;
         private float staggerBuildup;
@@ -26,6 +29,12 @@ namespace ProjectOaza.AI
 
         /// <summary>Any enemy was hit: the enemy, the hit and how much health it really lost.</summary>
         public static event Action<Enemy, DamageInfo, float> AnyDamaged;
+
+        /// <summary>Every enemy currently in the scene.</summary>
+        public static IReadOnlyList<Enemy> Active => active;
+
+        /// <summary>The state the enemy has just changed to.</summary>
+        public event Action<IState> StateChanged;
 
         public EnemyData Data => data;
         public NavMeshAgent Agent { get; private set; }
@@ -82,6 +91,7 @@ namespace ProjectOaza.AI
             Health.Damaged += OnDamaged;
             Health.Died += OnDied;
             GameNoise.Made += OnNoise;
+            active.Add(this);
         }
 
         private void OnDisable()
@@ -89,6 +99,7 @@ namespace ProjectOaza.AI
             Health.Damaged -= OnDamaged;
             Health.Died -= OnDied;
             GameNoise.Made -= OnNoise;
+            active.Remove(this);
         }
 
         private void Start()
@@ -127,6 +138,7 @@ namespace ProjectOaza.AI
             if (stateMachine.Current != DeadState)
             {
                 stateMachine.ChangeState(next);
+                StateChanged?.Invoke(next);
             }
         }
 

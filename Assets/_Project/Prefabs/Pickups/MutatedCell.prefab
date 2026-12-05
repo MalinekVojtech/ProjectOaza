@@ -137,4 +137,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.CellPickup
   magnetRadius: 3.5
   magnetAcceleration: 25
+  collectSound: {fileID: 11400000, guid: 1b8bce9d34418e540bb14eb0e97fec77, type: 2}
   cells: 5

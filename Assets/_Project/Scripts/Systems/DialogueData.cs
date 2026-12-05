@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.Systems
@@ -9,8 +10,11 @@ namespace ProjectOaza.Systems
     public sealed class DialogueData : ScriptableObject
     {
         [SerializeField] private DialogueLine[] lines;
+        [Tooltip("Played at the start of every line, such as a radio click for a talk over the radio.")]
+        [SerializeField] private SoundData lineSound;
 
         public IReadOnlyList<DialogueLine> Lines => lines;
+        public SoundData LineSound => lineSound;
     }
 
     [Serializable]

@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 6583740687516469438}
   - component: {fileID: 5304527265426143500}
   - component: {fileID: 4083193476914381963}
+  - component: {fileID: 8054489373823983922}
   m_Layer: 8
   m_Name: WalkerGirl
   m_TagString: Untagged
@@ -222,6 +223,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EliteEnemy
   data: {fileID: 11400000, guid: 2175ec9726b7b8e478fbe3958f2cbec9, type: 2}
+--- !u!114 &8054489373823983922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2347057596932796737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d05e297ede09c544289eaaf795bb6c83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoice
+  hurtInterval: 0.5
 --- !u!1001 &8221515255623982368
 PrefabInstance:
   m_ObjectHideFlags: 0

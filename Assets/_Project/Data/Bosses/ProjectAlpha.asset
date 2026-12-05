@@ -19,6 +19,7 @@ MonoBehaviour:
   tip: Learn his rhythm. Dash through his strikes, punish the landings, and save
     your best ammo for him.
   isBoss: 1
+  voice: {fileID: 11400000, guid: 4fed11a67f20807448de15e69d55e69e, type: 2}
   maxHealth: 1600
   moveSpeed: 4.4
   corpseDuration: 20

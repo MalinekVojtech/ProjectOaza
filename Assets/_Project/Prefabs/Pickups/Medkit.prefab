@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.MedkitPickup
   magnetRadius: 3.5
   magnetAcceleration: 25
-  healAmount: 30
+  collectSound: {fileID: 11400000, guid: 38099d7501289dd4aa246755874cbe1c, type: 2}
 --- !u!1001 &6939304611965842891
 PrefabInstance:
   m_ObjectHideFlags: 0

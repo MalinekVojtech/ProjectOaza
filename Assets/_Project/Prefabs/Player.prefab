@@ -85,6 +85,7 @@ GameObject:
   - component: {fileID: 1479921344367640098}
   - component: {fileID: 295091608319917129}
   - component: {fileID: 4244584094221168568}
+  - component: {fileID: 7108027605760702675}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -410,6 +411,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerFlashlight
   lamp: {fileID: 4900212166095311151}
+  clickSound: {fileID: 11400000, guid: 27bcdaa5d6c0cc8489860bb43a223f68, type: 2}
 --- !u!114 &358271614578278744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -516,6 +518,27 @@ MonoBehaviour:
   ghostCount: 5
   ghostSpacing: 0.75
   ghostLifetime: 0.22
+--- !u!114 &7108027605760702675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656070459123572866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 326dab4d3049c2d46b0fa990f0be36ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerSounds
+  footstep: {fileID: 11400000, guid: 454a964b11257c34c87853fcadeec4db, type: 2}
+  stepLength: 1.7
+  dash: {fileID: 11400000, guid: 51b533208b2ab754ba5b8bd6bd284d32, type: 2}
+  hurt: {fileID: 11400000, guid: 03419db6336727f4db7e3b3ff58232b2, type: 2}
+  death: {fileID: 11400000, guid: e83045941ff18064189a183c96a0c33f, type: 2}
+  heal: {fileID: 11400000, guid: 322f339270636724fbdb369775c34294, type: 2}
+  hurtInterval: 0.35
+  takeOutThrowable: {fileID: 11400000, guid: 8c835b6e23c137848a822bf1b08ad6c8, type: 2}
+  throwSound: {fileID: 11400000, guid: fe243876f879a5b499626d5720806366, type: 2}
 --- !u!1 &1105845537287066601
 GameObject:
   m_ObjectHideFlags: 0

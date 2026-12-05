@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 3268970313527254023}
   - component: {fileID: 5897990885321523118}
   - component: {fileID: 7279322097389898971}
+  - component: {fileID: 1517192385021222696}
   m_Layer: 8
   m_Name: InfectedPolice
   m_TagString: Untagged
@@ -198,6 +199,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.RangedAttack
   projectilePrefab: {fileID: 6859449617251257682, guid: 844b85b1c79aaf8479a5c6416ed320d4, type: 3}
   muzzleFlash: {fileID: 8353659231234062502}
+  fireSound: {fileID: 11400000, guid: eedb2852caddb6741b67e0955c213969, type: 2}
   obstacleMask:
     serializedVersion: 2
     m_Bits: 1
@@ -228,6 +230,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EliteEnemy
   data: {fileID: 11400000, guid: 2175ec9726b7b8e478fbe3958f2cbec9, type: 2}
+--- !u!114 &1517192385021222696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2355163511968350113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d05e297ede09c544289eaaf795bb6c83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoice
+  hurtInterval: 0.5
 --- !u!1 &2781429538899343499
 GameObject:
   m_ObjectHideFlags: 0

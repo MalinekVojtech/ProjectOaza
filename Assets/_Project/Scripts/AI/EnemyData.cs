@@ -14,6 +14,10 @@ namespace ProjectOaza.AI
         [SerializeField, TextArea(2, 4)] private string tip;
         [SerializeField] private bool isBoss;
 
+        [Header("Sound")]
+        [Tooltip("Groans, roars and screams. Enemies of a kind can share one.")]
+        [SerializeField] private EnemyVoiceData voice;
+
         [Header("Body")]
         [SerializeField, Min(1f)] private float maxHealth = 60f;
         [SerializeField, Min(0f)] private float moveSpeed = 2f;
@@ -67,5 +71,6 @@ namespace ProjectOaza.AI
         public float ProjectileSpeed => projectileSpeed;
         public float ExplosionRadius => explosionRadius;
         public float FrontalDamageMultiplier => frontalDamageMultiplier;
+        public EnemyVoiceData Voice => voice;
     }
 }

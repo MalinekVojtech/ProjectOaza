@@ -232,6 +232,7 @@ MonoBehaviour:
   blob: {fileID: 1219919438298398537}
   warning: {fileID: 1772819160872434099}
   puddle: {fileID: 2817980920671021185}
+  landSound: {fileID: 11400000, guid: 7d6b224f75121a344ae28cfe6cf7d238, type: 2}
   flightTime: 1
   lifetime: 6
   damageInterval: 0.5

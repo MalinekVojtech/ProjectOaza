@@ -18,6 +18,7 @@ MonoBehaviour:
     hungry. One is easy. Ten of them around you is how people die.
   tip: Keep moving and use the bat. Do not waste bullets on a single walker.
   isBoss: 0
+  voice: {fileID: 11400000, guid: 739a9030eedfe3044b03c75f2e84a5e7, type: 2}
   maxHealth: 60
   moveSpeed: 2
   corpseDuration: 8

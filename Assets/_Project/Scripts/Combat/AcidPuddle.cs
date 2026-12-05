@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.Combat
@@ -11,6 +12,7 @@ namespace ProjectOaza.Combat
         [Tooltip("Shows where the blob will land.")]
         [SerializeField] private GameObject warning;
         [SerializeField] private GameObject puddle;
+        [SerializeField] private SoundData landSound;
         [SerializeField, Min(0.1f)] private float flightTime = 1f;
         [SerializeField, Min(0.1f)] private float lifetime = 6f;
         [SerializeField, Min(0.1f)] private float damageInterval = 0.5f;
@@ -64,6 +66,7 @@ namespace ProjectOaza.Combat
                 blob.gameObject.SetActive(false);
                 warning.SetActive(false);
                 puddle.SetActive(true);
+                GameAudio.Play(landSound, transform.position);
             }
         }
 

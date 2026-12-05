@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd93f8ab911dc3e448a04d86a5c8a252, type: 3}
+  m_Name: Footstep
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Core.SoundData
+  clips:
+  - {fileID: 8300000, guid: 68eb9fb0bed7e8e4f8dadb5f3019ebae, type: 3}
+  - {fileID: 8300000, guid: 255cfc4ae80955541a78f88436f29259, type: 3}
+  - {fileID: 8300000, guid: 8fe05d8cdd8702b4495892dace353461, type: 3}
+  - {fileID: 8300000, guid: faa29e33da31dde49914ef5426bf8fb5, type: 3}
+  - {fileID: 8300000, guid: 76c636f081aeda740995f3afb81fecc9, type: 3}
+  volume: 0.32
+  pitch: {x: 0.9, y: 1.1}
+  is3D: 1
+  minDistance: 3
+  maxDistance: 12
+  cooldown: 0.05
+  maxInstances: 2

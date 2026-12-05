@@ -12,6 +12,9 @@ namespace ProjectOaza.UI
         [SerializeField] private OptionRow qualityRow;
         [SerializeField] private OptionRow shakeRow;
         [SerializeField] private OptionRow damageNumbersRow;
+        [SerializeField] private OptionRow masterVolumeRow;
+        [SerializeField] private OptionRow musicVolumeRow;
+        [SerializeField] private OptionRow effectsVolumeRow;
         [SerializeField] private ListButton backButton;
 
         public event Action Closed;
@@ -25,8 +28,17 @@ namespace ProjectOaza.UI
                 GameSettings.Quality = Wrap(GameSettings.Quality + step, QualitySettings.names.Length);
             shakeRow.Stepped += _ => GameSettings.CameraShake = !GameSettings.CameraShake;
             damageNumbersRow.Stepped += _ => GameSettings.DamageNumbers = !GameSettings.DamageNumbers;
+            masterVolumeRow.Stepped += step => GameSettings.MasterVolume = StepVolume(GameSettings.MasterVolume, step);
+            musicVolumeRow.Stepped += step => GameSettings.MusicVolume = StepVolume(GameSettings.MusicVolume, step);
+            effectsVolumeRow.Stepped += step =>
+                GameSettings.EffectsVolume = StepVolume(GameSettings.EffectsVolume, step);
 
-            foreach (OptionRow row in new[] { resolutionRow, fullscreenRow, qualityRow, shakeRow, damageNumbersRow })
+            OptionRow[] rows =
+            {
+                resolutionRow, fullscreenRow, qualityRow, shakeRow, damageNumbersRow,
+                masterVolumeRow, musicVolumeRow, effectsVolumeRow
+            };
+            foreach (OptionRow row in rows)
             {
                 row.Stepped += _ => ApplyAndRefresh();
             }
@@ -66,6 +78,20 @@ namespace ProjectOaza.UI
             qualityRow.Show("Graphics quality", QualitySettings.names[GameSettings.Quality]);
             shakeRow.Show("Camera shake", OnOff(GameSettings.CameraShake));
             damageNumbersRow.Show("Damage numbers", OnOff(GameSettings.DamageNumbers));
+            masterVolumeRow.Show("Master volume", Percent(GameSettings.MasterVolume));
+            musicVolumeRow.Show("Music volume", Percent(GameSettings.MusicVolume));
+            effectsVolumeRow.Show("Effects volume", Percent(GameSettings.EffectsVolume));
+        }
+
+        /// <summary>Goes up or down by a tenth and stops at both ends.</summary>
+        private static float StepVolume(float volume, int step)
+        {
+            return Mathf.Clamp01(Mathf.Round(volume * 10f + step) / 10f);
+        }
+
+        private static string Percent(float volume)
+        {
+            return $"{Mathf.RoundToInt(volume * 100f)} %";
         }
 
         private static string OnOff(bool value)

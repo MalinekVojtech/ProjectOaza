@@ -11,10 +11,12 @@ namespace ProjectOaza.Combat
         [SerializeField, Range(0f, 1f)] private float shakeStrength = 0.7f;
         [Tooltip("Enemies this close hear the blast and come to look.")]
         [SerializeField, Min(0f)] private float noiseRadius = 30f;
+        [SerializeField] private SoundData sound;
 
         public void Detonate(float damage, float radius, float knockback)
         {
             ImpactFeedback.Shake(shakeStrength, transform.position);
+            GameAudio.Play(sound, transform.position);
             GameNoise.Make(transform.position, noiseRadius);
 
             HashSet<IDamageable> alreadyHit = new HashSet<IDamageable>();

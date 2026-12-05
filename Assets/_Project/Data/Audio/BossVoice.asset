@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bfe39b7fcfdf37448685cd3abea8fc5, type: 3}
+  m_Name: BossVoice
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoiceData
+  groan: {fileID: 11400000, guid: db7a030ce45b27f4b94ac61ff9660b42, type: 2}
+  alert: {fileID: 11400000, guid: 04d2757170f96b444923f3a8f35f8065, type: 2}
+  attack: {fileID: 11400000, guid: 1049e720b92d7734c80124c0c8f572fb, type: 2}
+  hurt: {fileID: 11400000, guid: e14d33d40087b6944a7fc0eb1d5d6d48, type: 2}
+  death: {fileID: 11400000, guid: 23ee5e77ec6e4ad4fa165487d69d2783, type: 2}
+  groanInterval: {x: 6, y: 12}

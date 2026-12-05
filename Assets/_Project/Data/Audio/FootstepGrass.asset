@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd93f8ab911dc3e448a04d86a5c8a252, type: 3}
+  m_Name: FootstepGrass
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Core.SoundData
+  clips:
+  - {fileID: 8300000, guid: d7c351a336a7f8b4bba7d4d17c83d889, type: 3}
+  - {fileID: 8300000, guid: ef8d5a8c6ff9eba48a05c20a18be3105, type: 3}
+  - {fileID: 8300000, guid: 80f0502b6f7c318449e0cfae531199b8, type: 3}
+  - {fileID: 8300000, guid: 803082f9215216641a3a79bce7baa5c6, type: 3}
+  - {fileID: 8300000, guid: a4fdac8d370a05644b1e103e389e07b4, type: 3}
+  volume: 0.35
+  pitch: {x: 0.9, y: 1.1}
+  is3D: 1
+  minDistance: 3
+  maxDistance: 12
+  cooldown: 0.05
+  maxInstances: 2

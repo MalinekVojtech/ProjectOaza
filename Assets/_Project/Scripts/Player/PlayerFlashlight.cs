@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.Player
@@ -7,6 +8,7 @@ namespace ProjectOaza.Player
     public sealed class PlayerFlashlight : MonoBehaviour
     {
         [SerializeField] private Light lamp;
+        [SerializeField] private SoundData clickSound;
 
         private PlayerInputReader input;
 
@@ -28,6 +30,7 @@ namespace ProjectOaza.Player
         private void Toggle()
         {
             lamp.enabled = !lamp.enabled;
+            GameAudio.PlayUi(clickSound);
         }
     }
 }

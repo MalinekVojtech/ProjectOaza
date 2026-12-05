@@ -23,3 +23,4 @@ MonoBehaviour:
     text: No. Somebody has to keep the light on, so nobody else lands here.
   - speaker: {fileID: 11400000, guid: 99f5db64d1eb0ec418ecb078d59e9d95, type: 2}
     text: Go home, Jack. And never come back to Oasis.
+  lineSound: {fileID: 11400000, guid: 6afc517b970cbac41be63b7a3e01a3aa, type: 2}

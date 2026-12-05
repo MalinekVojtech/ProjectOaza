@@ -10686,6 +10686,58 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3839444653440106052, guid: 8866a00dbcfee3042b28eca7e526e206, type: 3}
   m_PrefabInstance: {fileID: 124112356}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &124818702
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 124818704}
+  - component: {fileID: 124818703}
+  m_Layer: 0
+  m_Name: Ambience
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &124818703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124818702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ecd1a5d98536794e83233bc62c07198, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.SceneAmbience
+  layers:
+  - sound: {fileID: 11400000, guid: dda7b691941b76140a88f0de05879448, type: 2}
+    dayVolume: 0.8
+    nightVolume: 0.6
+  - sound: {fileID: 11400000, guid: 51d8e996f0afc1a43ac092843d3f8afd, type: 2}
+    dayVolume: 0
+    nightVolume: 0.9
+  footsteps: {fileID: 11400000, guid: 8954ea88f2c9a454290ccddcb1bd91d1, type: 2}
+--- !u!4 &124818704
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 124818702}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &126208120
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -107979,6 +108031,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.CrowFlock
   maxDelay: 0.6
   spread: 35
+  flapSound: {fileID: 11400000, guid: 4defbd05b63f42a40ab2c2bacb279922, type: 2}
+  cawSound: {fileID: 11400000, guid: 8206bf4d5bd326b4ea1a187ffe2ec91b, type: 2}
 --- !u!135 &1335062094
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -110646,6 +110700,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.CrowFlock
   maxDelay: 0.6
   spread: 35
+  flapSound: {fileID: 11400000, guid: 4defbd05b63f42a40ab2c2bacb279922, type: 2}
+  cawSound: {fileID: 11400000, guid: 8206bf4d5bd326b4ea1a187ffe2ec91b, type: 2}
 --- !u!135 &1366901218
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -121980,6 +122036,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.CrowFlock
   maxDelay: 0.6
   spread: 35
+  flapSound: {fileID: 11400000, guid: 4defbd05b63f42a40ab2c2bacb279922, type: 2}
+  cawSound: {fileID: 11400000, guid: 8206bf4d5bd326b4ea1a187ffe2ec91b, type: 2}
 --- !u!135 &1521461154
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -166096,6 +166154,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.CrowFlock
   maxDelay: 0.6
   spread: 35
+  flapSound: {fileID: 11400000, guid: 4defbd05b63f42a40ab2c2bacb279922, type: 2}
+  cawSound: {fileID: 11400000, guid: 8206bf4d5bd326b4ea1a187ffe2ec91b, type: 2}
 --- !u!135 &2000373033
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -178647,3 +178707,4 @@ SceneRoots:
   - {fileID: 1661410386}
   - {fileID: 1900759594}
   - {fileID: 399857339}
+  - {fileID: 124818704}

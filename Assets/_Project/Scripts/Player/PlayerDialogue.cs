@@ -12,7 +12,7 @@ namespace ProjectOaza.Player
         [SerializeField, Min(0f)] private float baseLineTime = 2f;
         [SerializeField, Min(0f)] private float timePerCharacter = 0.055f;
 
-        private readonly Queue<DialogueLine> lines = new Queue<DialogueLine>();
+        private readonly Queue<QueuedLine> lines = new Queue<QueuedLine>();
         private float timer;
 
         /// <summary>The new line, or null when the dialogue is over.</summary>
@@ -35,7 +35,7 @@ namespace ProjectOaza.Player
         {
             foreach (DialogueLine line in dialogue.Lines)
             {
-                lines.Enqueue(line);
+                lines.Enqueue(new QueuedLine(line, dialogue.LineSound));
             }
 
             if (Current == null)
@@ -46,14 +46,31 @@ namespace ProjectOaza.Player
 
         public void Next()
         {
-            Current = lines.Count > 0 ? lines.Dequeue() : null;
-            if (Current != null && Current.Speaker != null)
+            QueuedLine next = lines.Count > 0 ? lines.Dequeue() : default;
+            Current = next.Line;
+            if (Current != null)
             {
-                Codex.Unlock(Codex.People, Current.Speaker.name);
+                GameAudio.PlayUi(next.Sound);
+                if (Current.Speaker != null)
+                {
+                    Codex.Unlock(Codex.People, Current.Speaker.name);
+                }
             }
 
             timer = Current == null ? 0f : baseLineTime + Current.Text.Length * timePerCharacter;
             LineChanged?.Invoke(Current);
+        }
+
+        private readonly struct QueuedLine
+        {
+            public QueuedLine(DialogueLine line, SoundData sound)
+            {
+                Line = line;
+                Sound = sound;
+            }
+
+            public DialogueLine Line { get; }
+            public SoundData Sound { get; }
         }
     }
 }

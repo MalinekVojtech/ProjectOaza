@@ -18,6 +18,8 @@ namespace ProjectOaza.Systems
         [SerializeField] private Transform tailRotor;
         [SerializeField, Min(0f)] private float maxRotorSpeed = 1400f;
         [SerializeField, Min(0f)] private float rotorAcceleration = 500f;
+        [Tooltip("Gets louder as the rotors speed up.")]
+        [SerializeField] private LoopingSound rotorSound;
 
         private float rotorSpeed;
         private bool hasEscaped;
@@ -38,6 +40,10 @@ namespace ProjectOaza.Systems
             rotorSpeed = Mathf.MoveTowards(rotorSpeed, maxRotorSpeed, rotorAcceleration * Time.deltaTime);
             mainRotor.Rotate(transform.up, rotorSpeed * Time.deltaTime, Space.World);
             tailRotor.Rotate(transform.right, rotorSpeed * Time.deltaTime, Space.World);
+            if (rotorSound != null)
+            {
+                rotorSound.Volume = rotorSpeed / maxRotorSpeed;
+            }
         }
 
         public void Interact(PlayerInventory player)
@@ -48,6 +54,12 @@ namespace ProjectOaza.Systems
             }
 
             hasEscaped = true;
+            if (rotorSound != null)
+            {
+                rotorSound.Volume = 0f;
+                rotorSound.enabled = true;
+            }
+
             player.gameObject.SetActive(false);
             Escaped?.Invoke();
         }

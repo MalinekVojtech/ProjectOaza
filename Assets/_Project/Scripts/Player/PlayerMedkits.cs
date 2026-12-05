@@ -22,6 +22,9 @@ namespace ProjectOaza.Player
 
         public event Action<int> CountChanged;
 
+        /// <summary>A medkit has just been used.</summary>
+        public event Action Used;
+
         public int Count { get; private set; }
         public int Bonus { get; private set; }
         public int MaxBonus => maxBonus;
@@ -64,6 +67,7 @@ namespace ProjectOaza.Player
             {
                 health.Heal(healAmount);
                 SetCount(Count - 1);
+                Used?.Invoke();
             }
         }
     }

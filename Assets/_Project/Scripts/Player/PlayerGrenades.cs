@@ -38,6 +38,9 @@ namespace ProjectOaza.Player
         /// <summary>True when the hand takes a throwable, false when it returns to the weapon.</summary>
         public event Action<bool> HeldChanged;
 
+        /// <summary>A throwable has just left the hand.</summary>
+        public event Action<GrenadeData> Thrown;
+
         public Transform Hand => hand;
 
         private void Awake()
@@ -214,6 +217,7 @@ namespace ProjectOaza.Player
             Grenade grenade = Instantiate(held.Prefab, aim.AimOrigin, transform.rotation);
             grenade.Launch(held.Data, velocity);
             SetCount(held.Data, held.Count - 1);
+            Thrown?.Invoke(held.Data);
 
             isThrowing = true;
             throwTimer = ThrowDuration;

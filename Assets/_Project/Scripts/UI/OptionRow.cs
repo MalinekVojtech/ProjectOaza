@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using System;
 using TMPro;
 using UnityEngine;
@@ -12,14 +13,21 @@ namespace ProjectOaza.UI
         [SerializeField] private TMP_Text value;
         [SerializeField] private Button previousButton;
         [SerializeField] private Button nextButton;
+        [SerializeField] private SoundData clickSound;
 
         /// <summary>-1 for the previous choice, +1 for the next one.</summary>
         public event Action<int> Stepped;
 
         private void Awake()
         {
-            previousButton.onClick.AddListener(() => Stepped?.Invoke(-1));
-            nextButton.onClick.AddListener(() => Stepped?.Invoke(1));
+            previousButton.onClick.AddListener(() => Step(-1));
+            nextButton.onClick.AddListener(() => Step(1));
+        }
+
+        private void Step(int direction)
+        {
+            GameAudio.PlayUi(clickSound);
+            Stepped?.Invoke(direction);
         }
 
         public void Show(string labelText, string valueText)

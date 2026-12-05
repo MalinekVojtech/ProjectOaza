@@ -44,6 +44,10 @@ namespace ProjectOaza.UI
         [SerializeField] private TMP_Text descriptionText;
         [SerializeField] private TMP_Text tipText;
 
+        [Header("Sound")]
+        [Tooltip("Turning to another tab or entry.")]
+        [SerializeField] private SoundData pageSound;
+
         [Header("Note page")]
         [SerializeField] private GameObject notePage;
         [SerializeField] private TMP_Text noteTitleText;
@@ -75,7 +79,11 @@ namespace ProjectOaza.UI
             {
                 ListButton button = Instantiate(entryPrefab, list);
                 int index = i;
-                button.Clicked += () => ShowPage(shown[index]);
+                button.Clicked += () =>
+                {
+                    GameAudio.PlayUi(pageSound);
+                    ShowPage(shown[index]);
+                };
                 buttons.Add(button);
             }
 
@@ -106,6 +114,7 @@ namespace ProjectOaza.UI
 
         private void SelectTab(int index)
         {
+            GameAudio.PlayUi(pageSound);
             tab = index;
             Refresh();
         }

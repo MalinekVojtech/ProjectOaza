@@ -1,3 +1,4 @@
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.Combat
@@ -24,6 +25,17 @@ namespace ProjectOaza.Combat
         [SerializeField, Min(0f)] private float upgradeBonus = 0.2f;
         [SerializeField, Min(0)] private int maxUpgradeLevel = 3;
 
+        [Header("Sound")]
+        [Tooltip("A shot or a swing.")]
+        [SerializeField] private SoundData attackSound;
+        [Tooltip("When the attack hits someone.")]
+        [SerializeField] private SoundData hitSound;
+        [Tooltip("When the weapon is taken into the hands.")]
+        [SerializeField] private SoundData equipSound;
+
+        public SoundData AttackSound => attackSound;
+        public SoundData HitSound => hitSound;
+        public SoundData EquipSound => equipSound;
         public string DisplayName => displayName;
         public Sprite Icon => icon;
         public string Description => description;

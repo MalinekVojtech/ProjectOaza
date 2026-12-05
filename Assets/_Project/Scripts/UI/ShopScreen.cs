@@ -61,6 +61,17 @@ namespace ProjectOaza.UI
         [SerializeField] private Color tooExpensiveColor = new Color(0.85f, 0.27f, 0.17f);
         [SerializeField] private Color unavailableColor = new Color(0.9f, 0.88f, 0.81f, 0.6f);
 
+        [Header("Sound")]
+        [SerializeField] private SoundData openSound;
+        [Tooltip("Played instead of the open sound when Boris is on the radio.")]
+        [SerializeField] private SoundData radioSound;
+        [SerializeField] private SoundData closeSound;
+        [SerializeField] private SoundData selectSound;
+        [SerializeField] private SoundData buySound;
+        [Tooltip("Played on top of the buy sound for weapons, upgrades and bigger pouches.")]
+        [SerializeField] private SoundData upgradeSound;
+        [SerializeField] private SoundData denySound;
+
         [Header("Boris")]
         [SerializeField] private string title = "BORIS' SUPPLY";
         [SerializeField] private string radioTitle = "BORIS' SUPPLY DROP";
@@ -138,6 +149,7 @@ namespace ProjectOaza.UI
             player = customer;
             selected = null;
             titleText.text = terminal.IsRadio ? radioTitle : title;
+            GameAudio.PlayUi(terminal.IsRadio ? radioSound : openSound);
             SetOpen(true);
             Say(terminal.IsRadio && radioGreetings.Length > 0 ? radioGreetings : greetings);
             SelectCategory(ShopCategory.Supplies);
@@ -145,6 +157,7 @@ namespace ProjectOaza.UI
 
         private void Close()
         {
+            GameAudio.PlayUi(closeSound);
             SetOpen(false);
         }
 
@@ -172,6 +185,7 @@ namespace ProjectOaza.UI
 
         private void SelectCategory(ShopCategory newCategory)
         {
+
             category = newCategory;
             selected = null;
             Refresh();
@@ -179,6 +193,7 @@ namespace ProjectOaza.UI
 
         private void Select(ShopItem item)
         {
+            GameAudio.PlayUi(selectSound);
             selected = item;
             Refresh();
         }
@@ -199,12 +214,19 @@ namespace ProjectOaza.UI
             int price = selected.GetPrice(player);
             if (selected.TryBuy(player))
             {
+                GameAudio.PlayUi(buySound);
+                if (selected.Category == ShopCategory.Upgrades || selected.Category == ShopCategory.Weapons ||
+                    selected is CapacityShopItem)
+                {
+                    GameAudio.PlayUi(upgradeSound);
+                }
                 Say(thanks);
                 ShowPopup($"-{price}");
                 cards[IndexOf(selected)].Pulse();
             }
             else
             {
+                GameAudio.PlayUi(denySound);
                 Say(tooPoor);
             }
 

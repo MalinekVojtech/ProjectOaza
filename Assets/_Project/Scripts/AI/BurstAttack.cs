@@ -1,4 +1,5 @@
 using ProjectOaza.Combat;
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.AI
@@ -44,9 +45,13 @@ namespace ProjectOaza.AI
             }
         }
 
+        /// <summary>Every bullet plays the sound, not only the first one.</summary>
+        public override SoundData ExecuteSound => null;
+
         private void Shoot()
         {
             muzzleFlash.Play();
+            GameAudio.Play(Data.ExecuteSound, AimOrigin);
 
             float angle = Random.Range(-0.5f, 0.5f) * Data.Spread;
             Vector3 direction = Quaternion.Euler(0f, angle, 0f) * Enemy.ToTarget.normalized;

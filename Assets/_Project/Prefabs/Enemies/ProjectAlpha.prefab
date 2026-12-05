@@ -7194,6 +7194,7 @@ GameObject:
   - component: {fileID: 785129017320601440}
   - component: {fileID: 5935045958981696238}
   - component: {fileID: 6201922995838557593}
+  - component: {fileID: 5977830707432008191}
   m_Layer: 8
   m_Name: ProjectAlpha
   m_TagString: Untagged
@@ -7376,6 +7377,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootDropper
   lootTable: {fileID: 11400000, guid: 777c0ca639cddc049bb0e3403831f6c0, type: 2}
+  nightMultiplier: 1.5
 --- !u!114 &2972055161386155415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7452,6 +7454,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.BossProgress
   defeatDialogue: {fileID: 11400000, guid: e64aa9ce6a36dc54c90b8534a9c55753, type: 2}
+--- !u!114 &5977830707432008191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7478918745775354896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d05e297ede09c544289eaaf795bb6c83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoice
+  hurtInterval: 0.5
 --- !u!1 &7674950158868945844
 GameObject:
   m_ObjectHideFlags: 0

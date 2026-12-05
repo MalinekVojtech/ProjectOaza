@@ -159,6 +159,7 @@ GameObject:
   - component: {fileID: 6352741336012062452}
   - component: {fileID: 7486519917796793708}
   - component: {fileID: 2545728095766901623}
+  - component: {fileID: 251318734368294873}
   m_Layer: 8
   m_Name: Parasite
   m_TagString: Untagged
@@ -348,6 +349,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootDropper
   lootTable: {fileID: 11400000, guid: 25655df854eb41c4d82d3aecc63d5515, type: 2}
+  nightMultiplier: 1.5
 --- !u!114 &2545728095766901623
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -364,6 +366,19 @@ MonoBehaviour:
   telegraph: {fileID: 4745398334107701565}
   body: {fileID: 8208958165474690630}
   impactPrefab: {fileID: 9164801495978526790, guid: 4d19d7892ce0d214ba558b4b18c5c2d6, type: 3}
+--- !u!114 &251318734368294873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6307093325260668500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d05e297ede09c544289eaaf795bb6c83, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoice
+  hurtInterval: 0.5
 --- !u!1 &8743956219940088036
 GameObject:
   m_ObjectHideFlags: 0

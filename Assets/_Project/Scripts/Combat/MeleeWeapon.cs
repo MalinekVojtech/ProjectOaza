@@ -55,6 +55,7 @@ namespace ProjectOaza.Combat
         {
             swingTimer = swingDuration;
             alreadyHit.Clear();
+            GameAudio.Play(data.AttackSound, origin);
 
             int count = Physics.OverlapSphereNonAlloc(
                 origin, data.Range, overlaps, HitMask, QueryTriggerInteraction.Ignore);
@@ -66,6 +67,7 @@ namespace ProjectOaza.Combat
 
             if (alreadyHit.Count > 0)
             {
+                GameAudio.Play(data.HitSound, origin + direction);
                 ImpactFeedback.HitStop(hitStopDuration);
                 ImpactFeedback.Shake(hitShake);
             }

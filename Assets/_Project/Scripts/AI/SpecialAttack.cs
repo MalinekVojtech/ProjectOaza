@@ -1,4 +1,5 @@
 using ProjectOaza.Combat;
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.AI
@@ -13,6 +14,9 @@ namespace ProjectOaza.AI
         public override float Windup => data.Windup * TimeMultiplier;
         public override float AimTime => Windup * data.AimPart;
         public override float Duration => Windup + Rest;
+
+        public override SoundData WindupSound => data.WindupSound;
+        public override SoundData ExecuteSound => data.ExecuteSound;
 
         protected SpecialAttackData Data => data;
         protected float Rest => data.Rest * TimeMultiplier;

@@ -18,3 +18,4 @@ MonoBehaviour:
   - speaker: {fileID: 11400000, guid: 9ae649f2c0f1d1244bc8985de96e6d27, type: 2}
     text: Not a single living one. I'm at the shelter north of the gate. Hurry, before
       they hear you.
+  lineSound: {fileID: 11400000, guid: 6afc517b970cbac41be63b7a3e01a3aa, type: 2}
