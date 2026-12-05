@@ -15,3 +15,7 @@ MonoBehaviour:
   displayName: ELIAS
   color: {r: 0.94, g: 0.74, b: 0.25, a: 1}
   portrait: {fileID: 21300000, guid: 55bb859f62b318143b70fcb1579573d3, type: 3}
+  role: Lighthouse keeper
+  bio: The old man who warned me away from the pier over the radio. He has kept the
+    lighthouse burning for a month, so that nobody else lands on Oasis. He knows
+    the island better than anyone - and he wants every note about the outbreak found.

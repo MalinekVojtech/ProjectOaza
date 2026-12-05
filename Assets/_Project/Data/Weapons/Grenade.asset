@@ -12,11 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b959ba6c938d218418071f6e8521fb29, type: 3}
   m_Name: Grenade
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Combat.GrenadeData
+  displayName: Grenade
+  icon: {fileID: 21300000, guid: 1ab0ebff293272946aa6d0588eb0729b, type: 3}
+  description: Military frag grenade. Bounces once, then blows up everything around
+    it - the best answer to a horde. G to aim, click to throw.
   damage: 120
   radius: 4
   knockback: 10
   fuseTime: 0.6
   maxRange: 15
   flightTime: {x: 0.6, y: 1.1}
-  startCount: 2
-  maxCount: 5
+  startCount: 1
+  maxCount: 1
+  maxBonus: 2

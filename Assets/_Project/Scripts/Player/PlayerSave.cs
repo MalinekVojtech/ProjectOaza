@@ -55,13 +55,19 @@ namespace ProjectOaza.Player
                 savedAt = DateTime.UtcNow.Ticks,
                 scene = SceneManager.GetActiveScene().path,
                 position = transform.position,
+                timeOfDay = WorldClock.Hours,
                 health = inventory.Health.Current,
                 cells = inventory.Cells,
-                grenades = inventory.Grenades.Count,
+                grenades = inventory.Grenades.GetCount(inventory.Grenades.GetData(0)),
+                molotovs = inventory.Grenades.GetCount(inventory.Grenades.GetData(1)),
                 medkits = inventory.Medkits.Count,
+                medkitBonus = inventory.Medkits.Bonus,
+                grenadeBonus = inventory.Grenades.GetBonus(inventory.Grenades.GetData(0)),
                 weapons = inventory.Weapons.Capture(),
                 defeatedBosses = GameManager.Instance.Save?.defeatedBosses ?? new List<string>(),
-                heardDialogues = GameManager.Instance.Save?.heardDialogues ?? new List<string>()
+                heardDialogues = GameManager.Instance.Save?.heardDialogues ?? new List<string>(),
+                killedEnemies = GameManager.Instance.Save?.killedEnemies ?? new List<string>(),
+                triggeredEvents = GameManager.Instance.Save?.triggeredEvents ?? new List<string>()
             };
         }
 
@@ -69,6 +75,7 @@ namespace ProjectOaza.Player
         public void ReturnToLastSave()
         {
             GameManager game = GameManager.Instance;
+            game.RecordDeath();
             SaveData save = game.Save;
             save.cells += Mathf.RoundToInt(inventory.UnbankedCells * (1f - game.Difficulty.CellLossOnDeath));
             save.health = inventory.Health.Max;
@@ -81,7 +88,11 @@ namespace ProjectOaza.Player
             inventory.Health.SetCurrent(save.health);
             inventory.SetBankedCells(save.cells);
             inventory.Weapons.Restore(save.weapons);
-            inventory.Grenades.SetCount(save.grenades);
+            // Bigger pouches first, so the counts fit in.
+            inventory.Medkits.SetBonus(save.medkitBonus);
+            inventory.Grenades.SetBonus(inventory.Grenades.GetData(0), save.grenadeBonus);
+            inventory.Grenades.SetCount(inventory.Grenades.GetData(0), save.grenades);
+            inventory.Grenades.SetCount(inventory.Grenades.GetData(1), save.molotovs);
             inventory.Medkits.SetCount(save.medkits);
 
             if (!string.IsNullOrEmpty(save.previousScene))

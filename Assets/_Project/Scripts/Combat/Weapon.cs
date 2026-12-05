@@ -61,7 +61,13 @@ namespace ProjectOaza.Combat
 
         protected float GetMultiplier(WeaponStat stat)
         {
-            return 1f + GetLevel(stat) * Data.UpgradeBonus;
+            return GetMultiplierAt(GetLevel(stat));
+        }
+
+        /// <summary>How much an upgraded value is multiplied at the given level.</summary>
+        public float GetMultiplierAt(int level)
+        {
+            return 1f + level * Data.UpgradeBonus;
         }
 
         protected virtual bool HasStat(WeaponStat stat)

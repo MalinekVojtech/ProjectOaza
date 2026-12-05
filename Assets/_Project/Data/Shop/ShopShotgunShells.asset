@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b02a9dcd6e721b84ab1c0859baaf77a6, type: 3}
+  m_Name: ShopShotgunShells
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.GunAmmoShopItem
+  displayName: Shotgun Shells
+  price: 16
+  category: 1
+  icon: {fileID: 21300000, guid: f18f9c4a92d5134429da693c285a9953, type: 3}
+  description: Two boxes of buckshot for the shotgun.
+  gun: {fileID: 11400000, guid: 0fc182baee895d2439c73b582bb7c557, type: 2}
+  boxes: 2

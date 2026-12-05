@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ProjectOaza.Core;
 using ProjectOaza.Systems;
 using UnityEngine;
 
@@ -46,6 +47,11 @@ namespace ProjectOaza.Player
         public void Next()
         {
             Current = lines.Count > 0 ? lines.Dequeue() : null;
+            if (Current != null && Current.Speaker != null)
+            {
+                Codex.Unlock(Codex.People, Current.Speaker.name);
+            }
+
             timer = Current == null ? 0f : baseLineTime + Current.Text.Length * timePerCharacter;
             LineChanged?.Invoke(Current);
         }

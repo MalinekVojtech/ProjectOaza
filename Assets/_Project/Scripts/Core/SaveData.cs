@@ -19,13 +19,24 @@ namespace ProjectOaza.Core
         /// <summary>Set after walking here from another area. The player then starts at the door back.</summary>
         public string previousScene;
 
+        /// <summary>Hour of the day on the island, see <see cref="WorldClock"/>.</summary>
+        public float timeOfDay = WorldClock.NewGameHour;
+
         public float health;
         public int cells;
         public int grenades;
+        public int molotovs;
         public int medkits;
+
+        /// <summary>Extra medkit and grenade slots bought in the shop.</summary>
+        public int medkitBonus;
+        public int grenadeBonus;
         public List<WeaponSave> weapons = new List<WeaponSave>();
         public List<string> defeatedBosses = new List<string>();
         public List<string> heardDialogues = new List<string>();
+        public List<string> killedEnemies = new List<string>();
+        public List<string> triggeredEvents = new List<string>();
+        public GameStats stats = new GameStats();
     }
 
     /// <summary>State of one weapon the player owns.</summary>

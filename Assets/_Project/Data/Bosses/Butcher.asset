@@ -12,7 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377654db01a94e446a681e0c9a65ebac, type: 3}
   m_Name: Butcher
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
-  maxHealth: 1000
+  displayName: The Mutated Butcher
+  portrait: {fileID: -3318583585889705142, guid: 523c0cd47747f20408d341345b81c0e6, type: 3}
+  description: The village butcher, grown huge. He still carries his cleaver and
+    swings it into the ground hard enough to crack stone. When he lowers his head,
+    he charges.
+  tip: Watch the red circles and step out. After a charge he needs a moment - that
+    is your chance.
+  isBoss: 1
+  maxHealth: 850
   moveSpeed: 3.4
   corpseDuration: 20
   detectionRange: 14

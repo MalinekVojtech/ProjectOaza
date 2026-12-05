@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c78a3c8ad8f29449e173acb29e73b0, type: 3}
+  m_Name: Note10_Consent
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.NoteData
+  title: Consent Form
+  author: Filing cabinet, Bio-Lab
+  text: 'I, the undersigned volunteer, agree to receive the experimental vaccine
+    OASIS-7. I understand the possible side effects, which may include fever, aggression
+    and loss of memory.
+
+
+    Signature of volunteer: <i>empty</i>
+
+    Approved
+    by: Dr. Novak
+
+
+    <i>A note is clipped to the form:</i>
+
+    Form signed after
+    the procedure, the subject could no longer write. File with the others. - N.'

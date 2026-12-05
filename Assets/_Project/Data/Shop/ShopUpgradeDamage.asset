@@ -13,5 +13,9 @@ MonoBehaviour:
   m_Name: ShopUpgradeDamage
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.UpgradeShopItem
   displayName: Damage
-  price: 25
+  price: 40
+  category: 3
+  icon: {fileID: 21300000, guid: d276f11286c83664a883920c1c27b161, type: 3}
+  description: Boris files, balances and sharpens the weapon. Every hit lands harder.
+    Stays forever.
   stat: 0

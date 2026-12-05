@@ -6,6 +6,14 @@ namespace ProjectOaza.AI
     [CreateAssetMenu(fileName = "Enemy", menuName = "Project Oaza/Enemy")]
     public sealed class EnemyData : ScriptableObject
     {
+        [Header("Journal")]
+        [SerializeField] private string displayName = "Walker";
+        [SerializeField] private Sprite portrait;
+        [SerializeField, TextArea(2, 6)] private string description;
+        [Tooltip("How to beat it.")]
+        [SerializeField, TextArea(2, 4)] private string tip;
+        [SerializeField] private bool isBoss;
+
         [Header("Body")]
         [SerializeField, Min(1f)] private float maxHealth = 60f;
         [SerializeField, Min(0f)] private float moveSpeed = 2f;
@@ -38,6 +46,11 @@ namespace ProjectOaza.AI
         [Tooltip("Damage taken from the front when armored. 0.25 = a quarter.")]
         [SerializeField, Range(0f, 1f)] private float frontalDamageMultiplier = 0.25f;
 
+        public string DisplayName => displayName;
+        public Sprite Portrait => portrait;
+        public string Description => description;
+        public string Tip => tip;
+        public bool IsBoss => isBoss;
         public float MaxHealth => maxHealth;
         public float MoveSpeed => moveSpeed;
         public float CorpseDuration => corpseDuration;

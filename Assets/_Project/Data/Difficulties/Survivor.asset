@@ -17,4 +17,6 @@ MonoBehaviour:
   ammoDropMultiplier: 1
   enemyDamageMultiplier: 1
   enemySpeedMultiplier: 1
+  enemyCountMultiplier: 1
+  shopPriceMultiplier: 1
   cellLossOnDeath: 0

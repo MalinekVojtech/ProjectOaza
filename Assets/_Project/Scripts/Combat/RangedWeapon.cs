@@ -124,6 +124,8 @@ namespace ProjectOaza.Combat
             }
 
             muzzleFlash.Play();
+            ImpactFeedback.Shake(data.FireShake);
+            GameNoise.Make(transform.position, data.NoiseRadius);
             Fired?.Invoke();
             Magazine--;
             AmmoChanged?.Invoke();

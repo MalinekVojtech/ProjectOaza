@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377654db01a94e446a681e0c9a65ebac, type: 3}
   m_Name: Crawler
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
+  displayName: Crawler
+  portrait: {fileID: 1770013450482122997, guid: 4ba0f8834f7338d48984ff0a8f814d02, type: 3}
+  description: Small, fast pieces of the Amalgamation. Weak alone, but they come
+    in swarms and bite at your ankles.
+  tip: Sweep them with wide swings or the shotgun. Do not let them surround you.
+  isBoss: 0
   maxHealth: 20
   moveSpeed: 3.8
   corpseDuration: 0

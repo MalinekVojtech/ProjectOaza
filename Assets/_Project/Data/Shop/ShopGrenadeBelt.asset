@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4648b1932c7c204d8a72b02fe5107a8, type: 3}
+  m_Name: ShopGrenadeBelt
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.CapacityShopItem
+  displayName: Grenade Belt
+  price: 45
+  category: 2
+  icon: {fileID: 21300000, guid: 8b645f04634ae564da74882fdf8810bd, type: 3}
+  description: Loops for one more grenade. Buy it twice to carry three.
+  grenade: {fileID: 11400000, guid: fd878382165145c4b96e8a0b3eef511c, type: 2}

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c78a3c8ad8f29449e173acb29e73b0, type: 3}
+  m_Name: Note01_Broadcast
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.NoteData
+  title: The Oasis Broadcast
+  author: Printed transcript, nailed to the pier
+  text: '"This is Oasis. If you can hear this, you are not alone. We have food, clean
+    water and doctors. Follow this frequency to the island and bring your family.
+    Everyone is welcome. Every new arrival will be examined."
+
+
+    Repeated every
+    thirty minutes, day and night.
+
+
+    Someone wrote across the bottom in thick
+    pencil:
+
+    <i>The army sends this, not us. Turn your boat around. - E.</i>'

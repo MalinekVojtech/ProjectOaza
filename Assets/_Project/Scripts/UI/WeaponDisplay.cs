@@ -27,11 +27,10 @@ namespace ProjectOaza.UI
 
         private void Start()
         {
-            slots = new WeaponSlot[Player.Weapons.All.Count];
+            slots = new WeaponSlot[Player.Weapons.SlotCount];
             for (int i = 0; i < slots.Length; i++)
             {
                 slots[i] = Instantiate(slotPrefab, slotList);
-                slots[i].SetWeapon(Player.Weapons.All[i].Data.Icon, i + 1);
             }
 
             Player.Weapons.WeaponChanged += ShowWeapon;
@@ -54,10 +53,13 @@ namespace ProjectOaza.UI
             icon.sprite = weapon.Data.Icon;
             nameText.text = weapon.Data.DisplayName;
 
+            // Weapons that share a number key share a slot, which shows the one the key would pick.
             for (int i = 0; i < slots.Length; i++)
             {
-                Weapon slotWeapon = Player.Weapons.All[i];
-                slots[i].Show(Player.Weapons.Owns(slotWeapon.Data), slotWeapon == weapon);
+                int key = i + 1;
+                Weapon slotWeapon = Player.Weapons.GetSlotWeapon(key);
+                slots[i].SetWeapon(slotWeapon != null ? slotWeapon.Data.Icon : null, key);
+                slots[i].Show(Player.Weapons.OwnsAnyInSlot(key), weapon.Data.Slot == key);
             }
 
             TrackGun(weapon as RangedWeapon);

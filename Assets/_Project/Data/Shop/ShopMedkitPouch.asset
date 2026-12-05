@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4648b1932c7c204d8a72b02fe5107a8, type: 3}
+  m_Name: ShopMedkitPouch
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.CapacityShopItem
+  displayName: Medkit Pouch
+  price: 60
+  category: 2
+  icon: {fileID: 21300000, guid: 4fa587135d7682c42948b9ff83f4ca6c, type: 3}
+  description: A bigger pouch on your belt. Carry one more medkit, for good.
+  grenade: {fileID: 0}

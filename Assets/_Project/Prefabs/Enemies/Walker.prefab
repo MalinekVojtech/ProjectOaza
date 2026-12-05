@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 884915638993805941}
   - component: {fileID: 8519968942991901916}
   - component: {fileID: 7486068941287119156}
+  - component: {fileID: 802469377727591136}
   m_Layer: 8
   m_Name: Walker
   m_TagString: Untagged
@@ -207,6 +208,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootDropper
   lootTable: {fileID: 11400000, guid: 25655df854eb41c4d82d3aecc63d5515, type: 2}
+  nightMultiplier: 1.5
+--- !u!114 &802469377727591136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6220643800609301416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1f16568306846341a25b8238a853496, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EliteEnemy
+  data: {fileID: 11400000, guid: 2175ec9726b7b8e478fbe3958f2cbec9, type: 2}
 --- !u!1001 &2512001291862946733
 PrefabInstance:
   m_ObjectHideFlags: 0

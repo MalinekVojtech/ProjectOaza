@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377654db01a94e446a681e0c9a65ebac, type: 3}
   m_Name: Boomer
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
+  displayName: Boomer
+  portrait: {fileID: -5151405045572638603, guid: 6c00a1efe0de3d5409e0af7bb151b1d4, type: 3}
+  description: Swollen with gas from the bio-weapon. When it gets close - or when
+    it dies - it bursts and takes everything nearby with it.
+  tip: Kill it from a distance. Shooting one next to a group clears the whole group.
+  isBoss: 0
   maxHealth: 80
   moveSpeed: 2.2
   corpseDuration: 0

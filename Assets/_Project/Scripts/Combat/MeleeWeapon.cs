@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.Combat
@@ -9,6 +10,11 @@ namespace ProjectOaza.Combat
         private const int MaxColliders = 32;
 
         [SerializeField] private MeleeWeaponData data;
+
+        [Header("Impact")]
+        [Tooltip("Real seconds the game almost stops when the swing hits something.")]
+        [SerializeField, Min(0f)] private float hitStopDuration = 0.06f;
+        [SerializeField, Range(0f, 1f)] private float hitShake = 0.15f;
 
         [Header("Swing visual")]
         [SerializeField] private Transform swingPivot;
@@ -56,6 +62,12 @@ namespace ProjectOaza.Combat
             for (int i = 0; i < count; i++)
             {
                 TryHit(overlaps[i], origin, direction);
+            }
+
+            if (alreadyHit.Count > 0)
+            {
+                ImpactFeedback.HitStop(hitStopDuration);
+                ImpactFeedback.Shake(hitShake);
             }
         }
 

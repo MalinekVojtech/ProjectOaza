@@ -233,6 +233,26 @@ namespace ProjectOaza.Core
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""Map"",
+                    ""type"": ""Button"",
+                    ""id"": ""ead3aa25-ab0c-405d-90bc-d25dc7b604ac"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""Molotov"",
+                    ""type"": ""Button"",
+                    ""id"": ""55b19506-7154-474a-bbdf-bdbb0cc046e4"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -629,6 +649,50 @@ namespace ProjectOaza.Core
                     ""processors"": ""Scale(factor=4)"",
                     ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""WeaponSlot"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8d59c246-216a-4d16-9925-e7fef64212bb"",
+                    ""path"": ""<Keyboard>/m"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Map"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5b1f6181-d60e-4ba5-ba5f-7cfdd28f3b49"",
+                    ""path"": ""<Gamepad>/select"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Map"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""394a3755-fa0b-4655-9336-fc91fd0a3e0e"",
+                    ""path"": ""<Keyboard>/t"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""Molotov"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5bbcb626-2a8f-4f5b-8bfe-8ab035aed3a6"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""Molotov"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1240,6 +1304,8 @@ namespace ProjectOaza.Core
             m_Player_Flashlight = m_Player.FindAction("Flashlight", throwIfNotFound: true);
             m_Player_Pause = m_Player.FindAction("Pause", throwIfNotFound: true);
             m_Player_WeaponSlot = m_Player.FindAction("WeaponSlot", throwIfNotFound: true);
+            m_Player_Map = m_Player.FindAction("Map", throwIfNotFound: true);
+            m_Player_Molotov = m_Player.FindAction("Molotov", throwIfNotFound: true);
             // UI
             m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
             m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1347,6 +1413,8 @@ namespace ProjectOaza.Core
         private readonly InputAction m_Player_Flashlight;
         private readonly InputAction m_Player_Pause;
         private readonly InputAction m_Player_WeaponSlot;
+        private readonly InputAction m_Player_Map;
+        private readonly InputAction m_Player_Molotov;
         /// <summary>
         /// Provides access to input actions defined in input action map "Player".
         /// </summary>
@@ -1415,6 +1483,14 @@ namespace ProjectOaza.Core
             /// </summary>
             public InputAction @WeaponSlot => m_Wrapper.m_Player_WeaponSlot;
             /// <summary>
+            /// Provides access to the underlying input action "Player/Map".
+            /// </summary>
+            public InputAction @Map => m_Wrapper.m_Player_Map;
+            /// <summary>
+            /// Provides access to the underlying input action "Player/Molotov".
+            /// </summary>
+            public InputAction @Molotov => m_Wrapper.m_Player_Molotov;
+            /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
             public InputActionMap Get() { return m_Wrapper.m_Player; }
@@ -1482,6 +1558,12 @@ namespace ProjectOaza.Core
                 @WeaponSlot.started += instance.OnWeaponSlot;
                 @WeaponSlot.performed += instance.OnWeaponSlot;
                 @WeaponSlot.canceled += instance.OnWeaponSlot;
+                @Map.started += instance.OnMap;
+                @Map.performed += instance.OnMap;
+                @Map.canceled += instance.OnMap;
+                @Molotov.started += instance.OnMolotov;
+                @Molotov.performed += instance.OnMolotov;
+                @Molotov.canceled += instance.OnMolotov;
             }
 
             /// <summary>
@@ -1535,6 +1617,12 @@ namespace ProjectOaza.Core
                 @WeaponSlot.started -= instance.OnWeaponSlot;
                 @WeaponSlot.performed -= instance.OnWeaponSlot;
                 @WeaponSlot.canceled -= instance.OnWeaponSlot;
+                @Map.started -= instance.OnMap;
+                @Map.performed -= instance.OnMap;
+                @Map.canceled -= instance.OnMap;
+                @Molotov.started -= instance.OnMolotov;
+                @Molotov.performed -= instance.OnMolotov;
+                @Molotov.canceled -= instance.OnMolotov;
             }
 
             /// <summary>
@@ -1933,6 +2021,20 @@ namespace ProjectOaza.Core
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnWeaponSlot(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Map" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnMap(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "Molotov" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnMolotov(InputAction.CallbackContext context);
         }
         /// <summary>
         /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

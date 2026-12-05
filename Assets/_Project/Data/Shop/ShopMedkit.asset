@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: ShopMedkit
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.MedkitShopItem
   displayName: Medkit
-  price: 15
-  healAmount: 50
+  price: 30
+  category: 0
+  icon: {fileID: 21300000, guid: 93790bbee2713684b854d65601c84466, type: 3}
+  description: Army field medkit. Stops the bleeding and gets you back on your feet.

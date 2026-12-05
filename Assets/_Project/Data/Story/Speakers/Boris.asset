@@ -15,3 +15,6 @@ MonoBehaviour:
   displayName: BORIS
   color: {r: 0.9, g: 0.4, b: 0.3, a: 1}
   portrait: {fileID: 21300000, guid: 548e455027468b34c81683368c6dc17d, type: 3}
+  role: Trader, Abandoned Village
+  bio: A trader who sells guns and medkits for Mutated Cells. He does not ask questions
+    and he does not give discounts. Somehow he always has exactly what you need.

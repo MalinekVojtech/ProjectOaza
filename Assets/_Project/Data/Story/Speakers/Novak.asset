@@ -15,3 +15,7 @@ MonoBehaviour:
   displayName: DR. NOVAK
   color: {r: 0.6, g: 0.86, b: 0.95, a: 1}
   portrait: {fileID: 21300000, guid: ad0ed8341bd41144f8ae0e617094c35c, type: 3}
+  role: Scientist, Bio-Lab
+  bio: Dr. Novak worked on the OASIS-7 vaccine in the laboratory under the city,
+    and signed the papers for every test subject. Now the doctor wants to help stop
+    what the lab created - starting with the Amalgamation.

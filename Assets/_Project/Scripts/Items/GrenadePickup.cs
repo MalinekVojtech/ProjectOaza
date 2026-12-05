@@ -1,16 +1,21 @@
+using ProjectOaza.Combat;
+using UnityEngine;
+
 namespace ProjectOaza.Items
 {
-    /// <summary>One grenade. Stays on the ground while the player cannot carry more.</summary>
+    /// <summary>One grenade or molotov. Stays on the ground while the player cannot carry more.</summary>
     public sealed class GrenadePickup : Pickup
     {
+        [SerializeField] private GrenadeData type;
+
         protected override bool CanCollect()
         {
-            return Player.Grenades.Count < Player.Grenades.MaxCount;
+            return Player.Grenades.CanAdd(type);
         }
 
         protected override void Collect()
         {
-            Player.Grenades.SetCount(Player.Grenades.Count + 1);
+            Player.Grenades.SetCount(type, Player.Grenades.GetCount(type) + 1);
         }
     }
 }

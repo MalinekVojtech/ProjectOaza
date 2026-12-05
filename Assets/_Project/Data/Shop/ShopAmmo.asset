@@ -12,5 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 170d2751820f55343be10167b25aec8d, type: 3}
   m_Name: ShopAmmo
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.AmmoShopItem
-  displayName: Ammo for all guns
-  price: 10
+  displayName: Ammo Box
+  price: 20
+  category: 1
+  icon: {fileID: 21300000, guid: 0276fa5f7a3367246bdfb53e263883c4, type: 3}
+  description: One box of rounds for every gun you carry.
+  boxes: 1

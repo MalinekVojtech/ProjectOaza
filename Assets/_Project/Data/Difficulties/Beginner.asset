@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Beginner
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Core.DifficultyData
   displayName: Beginner
-  description: More ammo, weaker enemies
+  description: More ammo, fewer and weaker enemies, cheaper shop
   ammoDropMultiplier: 1.5
   enemyDamageMultiplier: 0.7
   enemySpeedMultiplier: 1
+  enemyCountMultiplier: 0.8
+  shopPriceMultiplier: 0.8
   cellLossOnDeath: 0

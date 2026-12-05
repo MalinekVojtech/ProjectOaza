@@ -12,6 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377654db01a94e446a681e0c9a65ebac, type: 3}
   m_Name: Amalgamation
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
+  displayName: The Amalgamation
+  portrait: {fileID: 4426179911550437432, guid: cb6e303030d83cb4c891f387c8356258, type: 3}
+  description: Many lab workers grown into one. It spits acid, slams the floor and
+    keeps giving birth to crawlers. It carries the Military Keycard.
+  tip: Kill the crawlers quickly and keep moving so the acid misses. Never stand
+    in the green puddles.
+  isBoss: 1
   maxHealth: 1300
   moveSpeed: 2.8
   corpseDuration: 20

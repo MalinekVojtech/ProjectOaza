@@ -12,6 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377654db01a94e446a681e0c9a65ebac, type: 3}
   m_Name: Runner
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
+  displayName: Runner
+  portrait: {fileID: -2343693395358084441, guid: 9faf1ab3c83a96a41877648323843568, type: 3}
+  description: Fresher bodies that still remember how to sprint. They spot you from
+    far away and close the distance in seconds, but they fall apart quickly.
+  tip: Wait for the run and dash to the side, then hit back. A pistol shot or two
+    finishes them.
+  isBoss: 0
   maxHealth: 35
   moveSpeed: 5
   corpseDuration: 8

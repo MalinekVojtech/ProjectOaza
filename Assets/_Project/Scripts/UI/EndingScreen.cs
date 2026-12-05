@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using ProjectOaza.Core;
 using ProjectOaza.Systems;
 using TMPro;
@@ -38,6 +39,9 @@ namespace ProjectOaza.UI
         [SerializeField] private CanvasGroup page;
         [SerializeField] private TMP_Text pageText;
         [SerializeField, TextArea] private string[] pages;
+        [Tooltip("Shown before the last page. {0} play time, {1} kills, {2} deaths, {3} difficulty.")]
+        [SerializeField, TextArea] private string statsPage =
+            "Time on the island: {0}\nZombies killed: {1}\nDeaths: {2}\nDifficulty: {3}";
         [SerializeField] private RectTransform credits;
         [SerializeField] private TMP_Text creditsText;
         [SerializeField] private string menuScene = "MainMenu";
@@ -155,7 +159,7 @@ namespace ProjectOaza.UI
 
         private IEnumerator PlayPages()
         {
-            foreach (string content in pages)
+            foreach (string content in BuildPages())
             {
                 pageText.text = content;
                 yield return Fade(page, 1f);
@@ -170,6 +174,20 @@ namespace ProjectOaza.UI
                     yield break;
                 }
             }
+        }
+
+        private List<string> BuildPages()
+        {
+            GameManager game = GameManager.Instance;
+            GameStats stats = game.Stats;
+            System.TimeSpan time = System.TimeSpan.FromSeconds(stats.playSeconds);
+            string statsText = string.Format(statsPage,
+                $"{(int)time.TotalHours}:{time.Minutes:00}:{time.Seconds:00}",
+                stats.kills, stats.deaths, game.Difficulty.DisplayName);
+
+            List<string> all = new List<string>(pages);
+            all.Insert(Mathf.Max(0, all.Count - 1), statsText);
+            return all;
         }
 
         private IEnumerator PlayCredits()

@@ -14,10 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Combat.MeleeWeaponData
   displayName: Baseball Bat
   icon: {fileID: 21300000, guid: 85477a16d4d310e4bbc785b9066e8f77, type: 3}
+  description: The bat I brought from the boat. Quiet, never runs out, and knocks
+    the dead back a step. My best friend on this island.
+  slot: 1
   damage: 35
   range: 2.2
   knockback: 8
-  attackInterval: 0.45
+  attackInterval: 0.5
   isAutomatic: 1
   upgradeBonus: 0.2
   maxUpgradeLevel: 3

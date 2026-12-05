@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c78a3c8ad8f29449e173acb29e73b0, type: 3}
+  m_Name: Note12_KaneLetter
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.NoteData
+  title: Unsent Letter
+  author: Barracks locker, Military Base
+  text: 'Anna,
+
+
+    they say the post goes out on Friday. It will not. Nothing leaves
+    this island any more.
+
+
+    If you ever hear a radio message about a safe place
+    called Oasis, do not believe a word of it. Turn the radio off.
+
+
+    Tell Mikey
+    his dad is sorry he will miss his birthday. Tell him I was brave. Maybe tomorrow
+    I will be.
+
+
+    I love you both.
+
+    - Kane'

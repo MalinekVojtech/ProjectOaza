@@ -10,12 +10,6 @@ namespace ProjectOaza.Items
     {
         [SerializeField] private WeaponStat stat;
 
-        public override string GetLabel(PlayerInventory player)
-        {
-            Weapon weapon = player.Weapons.Current;
-            return $"{weapon.Data.DisplayName}: {DisplayName} (level {weapon.GetLevel(stat)})";
-        }
-
         public override int GetPrice(PlayerInventory player)
         {
             return base.GetPrice(player) * (player.Weapons.Current.GetLevel(stat) + 1);
@@ -26,9 +20,53 @@ namespace ProjectOaza.Items
             return player.Weapons.Current.CanUpgrade(stat);
         }
 
+        /// <summary>Melee weapons have no magazine, so those upgrades are not offered for them.</summary>
+        public override bool IsVisible(PlayerInventory player)
+        {
+            return stat == WeaponStat.Damage || player.Weapons.Current is RangedWeapon;
+        }
+
+        public override string GetStock(PlayerInventory player)
+        {
+            Weapon weapon = player.Weapons.Current;
+            return $"Level {weapon.GetLevel(stat)} / {weapon.Data.MaxUpgradeLevel}";
+        }
+
+        public override string GetPreview(PlayerInventory player)
+        {
+            Weapon weapon = player.Weapons.Current;
+            int level = weapon.GetLevel(stat);
+            bool canUpgrade = weapon.CanUpgrade(stat);
+            float now = weapon.GetMultiplierAt(level);
+            float next = weapon.GetMultiplierAt(level + 1);
+
+            switch (stat)
+            {
+                case WeaponStat.MagazineSize:
+                    int magazine = ((RangedWeaponData)weapon.Data).MagazineSize;
+                    return Compare("Magazine", $"{Mathf.RoundToInt(magazine * now)}",
+                        $"{Mathf.RoundToInt(magazine * next)}", canUpgrade);
+                case WeaponStat.ReloadSpeed:
+                    float reload = ((RangedWeaponData)weapon.Data).ReloadTime;
+                    return Compare("Reload", $"{reload / now:0.0#} s", $"{reload / next:0.0#} s", canUpgrade);
+                default:
+                    return Compare("Damage", $"{weapon.Data.Damage * now:0}", $"{weapon.Data.Damage * next:0}", canUpgrade);
+            }
+        }
+
+        public override string GetUnavailableReason(PlayerInventory player)
+        {
+            return "Max level";
+        }
+
         protected override void Apply(PlayerInventory player)
         {
             player.Weapons.Current.Upgrade(stat);
+        }
+
+        private static string Compare(string name, string now, string next, bool canUpgrade)
+        {
+            return canUpgrade ? $"{name}  {now} > {next}" : $"{name}  {now}";
         }
     }
 }

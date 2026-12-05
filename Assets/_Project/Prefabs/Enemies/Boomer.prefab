@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 574846733628068383}
   - component: {fileID: 1564848366748470006}
   - component: {fileID: 4610891986519987749}
+  - component: {fileID: 7986350785544610172}
   m_Layer: 8
   m_Name: Boomer
   m_TagString: Untagged
@@ -209,6 +210,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootDropper
   lootTable: {fileID: 11400000, guid: 0054d998a0aa64c468aad12633e7e257, type: 2}
+  nightMultiplier: 1.5
+--- !u!114 &7986350785544610172
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5741554686457785110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1f16568306846341a25b8238a853496, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EliteEnemy
+  data: {fileID: 11400000, guid: 2175ec9726b7b8e478fbe3958f2cbec9, type: 2}
 --- !u!1001 &3295096340379979642
 PrefabInstance:
   m_ObjectHideFlags: 0

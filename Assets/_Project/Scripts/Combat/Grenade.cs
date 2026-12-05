@@ -1,8 +1,12 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace ProjectOaza.Combat
 {
-    /// <summary>Thrown grenade. Explodes shortly after it hits something solid.</summary>
+    /// <summary>
+    /// Thrown grenade or molotov. Goes off shortly after it hits something solid: a grenade explodes,
+    /// a molotov sets the ground on fire.
+    /// </summary>
     [RequireComponent(typeof(Rigidbody))]
     public sealed class Grenade : MonoBehaviour
     {
@@ -10,7 +14,12 @@ namespace ProjectOaza.Combat
         private const float ImpactSlowdown = 0.05f;
         private const float SpinSpeed = 12f;
 
+        private const float GroundSearchDistance = 3f;
+
+        [Tooltip("Leave empty for a throwable that only burns.")]
         [SerializeField] private Explosion explosionPrefab;
+        [Tooltip("Leave empty for a throwable that only explodes.")]
+        [SerializeField] private FireArea firePrefab;
 
         private Rigidbody body;
         private GrenadeData data;
@@ -55,8 +64,24 @@ namespace ProjectOaza.Combat
 
         private void Explode()
         {
-            Explosion explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
-            explosion.Detonate(data.Damage, data.Radius, data.Knockback);
+            if (explosionPrefab != null)
+            {
+                Explosion explosion = Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+                explosion.Detonate(data.Damage, data.Radius, data.Knockback);
+            }
+
+            if (firePrefab != null)
+            {
+                // A bottle that broke on a wall still spills the fire on the ground below.
+                Vector3 position = transform.position;
+                if (NavMesh.SamplePosition(position, out NavMeshHit hit, GroundSearchDistance, NavMesh.AllAreas))
+                {
+                    position = hit.position;
+                }
+
+                Instantiate(firePrefab, position, Quaternion.identity).Ignite(data.Damage, data.Radius);
+            }
+
             Destroy(gameObject);
         }
     }

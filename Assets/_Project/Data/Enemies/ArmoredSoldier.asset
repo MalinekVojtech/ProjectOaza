@@ -12,6 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377654db01a94e446a681e0c9a65ebac, type: 3}
   m_Name: ArmoredSoldier
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
+  displayName: Armored Soldier
+  portrait: {fileID: -1288119010268573640, guid: f1950b139b430554fb84739dfea57ec3, type: 3}
+  description: Soldiers from the base, still in their body armor. Bullets bounce
+    off the front plates.
+  tip: Hit them from behind, or stagger them with heavy melee and the shotgun, then
+    strike while they reel.
+  isBoss: 0
   maxHealth: 120
   moveSpeed: 1.8
   corpseDuration: 8

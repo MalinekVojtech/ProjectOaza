@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c78a3c8ad8f29449e173acb29e73b0, type: 3}
+  m_Name: Note07_NovakDiary
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.NoteData
+  title: Dr. Novak's Diary
+  author: Torn page, Infested City
+  text: '<b>Day 31.</b> Subject 12 heals a cut in under a minute. Voss is delighted
+    and wants to see it in a soldier.
+
+
+    <b>Day 33.</b> Subject 12 bit an orderly.
+    The orderly died in the night and woke up hungry an hour later.
+
+
+    <b>Day
+    34.</b> I told Voss we have to stop the trials and warn the mainland. He doubled
+    the dose and moved the lab under the city, so the patients are closer.
+
+
+    <b>Day
+    35.</b> I am a coward. I signed the next forms.'

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.Combat
@@ -7,9 +8,15 @@ namespace ProjectOaza.Combat
     public sealed class Explosion : MonoBehaviour
     {
         [SerializeField] private LayerMask hitMask = ~0;
+        [SerializeField, Range(0f, 1f)] private float shakeStrength = 0.7f;
+        [Tooltip("Enemies this close hear the blast and come to look.")]
+        [SerializeField, Min(0f)] private float noiseRadius = 30f;
 
         public void Detonate(float damage, float radius, float knockback)
         {
+            ImpactFeedback.Shake(shakeStrength, transform.position);
+            GameNoise.Make(transform.position, noiseRadius);
+
             HashSet<IDamageable> alreadyHit = new HashSet<IDamageable>();
             foreach (Collider target in Physics.OverlapSphere(
                          transform.position, radius, hitMask, QueryTriggerInteraction.Ignore))

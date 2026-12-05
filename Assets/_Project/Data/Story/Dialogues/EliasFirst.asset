@@ -30,3 +30,11 @@ MonoBehaviour:
       to the village and find Boris.
   - speaker: {fileID: 11400000, guid: 99f5db64d1eb0ec418ecb078d59e9d95, type: 2}
     text: Take what I left around the lighthouse. I won't need it.
+  - speaker: {fileID: 11400000, guid: 99f5db64d1eb0ec418ecb078d59e9d95, type: 2}
+    text: One more thing. Before the end, people wrote down what they saw. Their
+      notes are all over the island.
+  - speaker: {fileID: 11400000, guid: 99f5db64d1eb0ec418ecb078d59e9d95, type: 2}
+    text: Read every one you find, and keep them in your journal. They tell the truth
+      the army wanted to bury.
+  - speaker: {fileID: 11400000, guid: 9e47c818f300177488c36c328c72d11d, type: 2}
+    text: Notes. Got it. Look for the glowing paper.

@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 528fd65b608fa344aaf672139c8ffc1e, type: 3}
   m_Name: ShopUpgradeMagazine
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.UpgradeShopItem
-  displayName: Magazine size
-  price: 25
+  displayName: Magazine Size
+  price: 40
+  category: 3
+  icon: {fileID: 21300000, guid: c1cf99864f8910142a0242284bdeb1b8, type: 3}
+  description: An extended magazine. More shots before you have to reload. Stays
+    forever.
   stat: 1

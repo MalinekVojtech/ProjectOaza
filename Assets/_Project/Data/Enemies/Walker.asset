@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377654db01a94e446a681e0c9a65ebac, type: 3}
   m_Name: Walker
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
+  displayName: Walker
+  portrait: {fileID: -6248698276573809173, guid: 9273605d6f6b951418f4eb9fe4cee89d, type: 3}
+  description: Most of the island's people ended up like this. Slow, clumsy and always
+    hungry. One is easy. Ten of them around you is how people die.
+  tip: Keep moving and use the bat. Do not waste bullets on a single walker.
+  isBoss: 0
   maxHealth: 60
   moveSpeed: 2
   corpseDuration: 8

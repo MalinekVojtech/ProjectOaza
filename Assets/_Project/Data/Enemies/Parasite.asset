@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377654db01a94e446a681e0c9a65ebac, type: 3}
   m_Name: Parasite
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
+  displayName: Parasite
+  portrait: {fileID: 1501133510963329140, guid: 53241df2ceb726f47a39b9c71d354274, type: 3}
+  description: Something from the lab, wearing a body like a coat. It leaps across
+    the room and lands where you were standing.
+  tip: When it crouches, dash away. It is helpless for a moment after landing.
+  isBoss: 0
   maxHealth: 55
   moveSpeed: 4.2
   corpseDuration: 8

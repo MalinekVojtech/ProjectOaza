@@ -1,3 +1,4 @@
+using System;
 using ProjectOaza.Combat;
 using ProjectOaza.Core;
 using UnityEngine;
@@ -21,6 +22,10 @@ namespace ProjectOaza.AI
         private readonly StateMachine stateMachine = new StateMachine();
         private EnemyAttack[] attacks;
         private float staggerBuildup;
+        private bool isHuntingOnStart;
+
+        /// <summary>Any enemy was hit: the enemy, the hit and how much health it really lost.</summary>
+        public static event Action<Enemy, DamageInfo, float> AnyDamaged;
 
         public EnemyData Data => data;
         public NavMeshAgent Agent { get; private set; }
@@ -36,6 +41,9 @@ namespace ProjectOaza.AI
         public AttackState AttackState { get; private set; }
         public StaggerState StaggerState { get; private set; }
         public DeadState DeadState { get; private set; }
+
+        /// <summary>Extra damage on top of the difficulty, for example for elites.</summary>
+        public float DamageMultiplier { get; set; } = 1f;
 
         /// <summary>Damage adjusted by the difficulty.</summary>
         public float AttackDamage => ScaleDamage(data.AttackDamage);
@@ -73,12 +81,14 @@ namespace ProjectOaza.AI
         {
             Health.Damaged += OnDamaged;
             Health.Died += OnDied;
+            GameNoise.Made += OnNoise;
         }
 
         private void OnDisable()
         {
             Health.Damaged -= OnDamaged;
             Health.Died -= OnDied;
+            GameNoise.Made -= OnNoise;
         }
 
         private void Start()
@@ -89,6 +99,16 @@ namespace ProjectOaza.AI
             Health.SetMax(data.MaxHealth);
             Agent.speed = data.MoveSpeed * GameManager.Instance.Difficulty.EnemySpeedMultiplier;
             stateMachine.ChangeState(IdleState);
+            if (isHuntingOnStart)
+            {
+                Alert();
+            }
+        }
+
+        /// <summary>The enemy goes after the player right away, even from far away. Call before Start.</summary>
+        public void HuntOnStart()
+        {
+            isHuntingOnStart = true;
         }
 
         private void Update()
@@ -99,6 +119,11 @@ namespace ProjectOaza.AI
 
         public void ChangeState(IState next)
         {
+            if (next == ChaseState || next == AttackState)
+            {
+                Bestiary.MarkSeen(data.name);
+            }
+
             if (stateMachine.Current != DeadState)
             {
                 stateMachine.ChangeState(next);
@@ -122,7 +147,7 @@ namespace ProjectOaza.AI
 
         public float ScaleDamage(float damage)
         {
-            return damage * GameManager.Instance.Difficulty.EnemyDamageMultiplier;
+            return damage * GameManager.Instance.Difficulty.EnemyDamageMultiplier * DamageMultiplier;
         }
 
         /// <summary>Wakes up an enemy that has not noticed the player yet.</summary>
@@ -146,6 +171,8 @@ namespace ProjectOaza.AI
 
         private void OnDamaged(DamageInfo damage)
         {
+            AnyDamaged?.Invoke(this, damage, Health.LastDamageAmount);
+
             if (Health.IsDead || IsStaggered)
             {
                 return;
@@ -163,8 +190,18 @@ namespace ProjectOaza.AI
             }
         }
 
+        private void OnNoise(Vector3 position, float radius)
+        {
+            if ((position - transform.position).sqrMagnitude <= radius * radius)
+            {
+                Alert();
+            }
+        }
+
         private void OnDied()
         {
+            GameManager.Instance.RecordKill();
+            Bestiary.AddKill(data.name);
             ChangeState(DeadState);
         }
     }

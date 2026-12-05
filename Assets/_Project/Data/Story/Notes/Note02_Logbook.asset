@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c78a3c8ad8f29449e173acb29e73b0, type: 3}
+  m_Name: Note02_Logbook
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.NoteData
+  title: Fisherman's Logbook
+  author: Last pages of a logbook, Coast
+  text: '<b>Day 1.</b> Soldiers closed the harbour. Nobody fishes until further notice.
+
+
+    <b>Day
+    4.</b> They took the boats. Marta went to their clinic for the free check-up.
+
+
+    <b>Day
+    9.</b> Marta did not come back. Shooting from the village all night.
+
+
+    <b>Day
+    12.</b> They come out when it gets dark. Dozens of them, slow, on the beach.
+    I keep the lamp off and the door nailed shut.
+
+
+    If you read this, do not
+    walk the beach at night.'

@@ -12,6 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377654db01a94e446a681e0c9a65ebac, type: 3}
   m_Name: ProjectAlpha
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
+  displayName: Project Alpha
+  portrait: {fileID: -2406702693925055306, guid: 82ae7c53611ef77409fba5b1cdcb5a79, type: 3}
+  description: The base commander, the bio-weapon's final test. He dashes like you,
+    fires bursts from his rifle and jumps across the yard to land on you.
+  tip: Learn his rhythm. Dash through his strikes, punish the landings, and save
+    your best ammo for him.
+  isBoss: 1
   maxHealth: 1600
   moveSpeed: 4.4
   corpseDuration: 20

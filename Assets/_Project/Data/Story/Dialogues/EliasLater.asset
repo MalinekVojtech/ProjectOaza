@@ -15,3 +15,6 @@ MonoBehaviour:
   lines:
   - speaker: {fileID: 11400000, guid: 99f5db64d1eb0ec418ecb078d59e9d95, type: 2}
     text: Forest, village, city, base. I'll keep the light on for you, Jack.
+  - speaker: {fileID: 11400000, guid: 99f5db64d1eb0ec418ecb078d59e9d95, type: 2}
+    text: And keep reading those notes. Somebody has to remember what happened on
+      Oasis.

@@ -15,17 +15,21 @@ MonoBehaviour:
   entries:
   - pickup: {fileID: 3961769504401035238, guid: 295f13e4612e9d04dba03b7ebc72ffd8, type: 3}
     chance: 1
-    minCount: 20
-    maxCount: 25
+    minCount: 14
+    maxCount: 18
   - pickup: {fileID: 4313276320551611812, guid: 7c357745dd20385409269f68827f9262, type: 3}
     chance: 1
-    minCount: 2
-    maxCount: 2
+    minCount: 3
+    maxCount: 3
   - pickup: {fileID: 286767328821470364, guid: 3803f59459f1d2f43be4df75be79130b, type: 3}
     chance: 1
     minCount: 1
     maxCount: 1
   - pickup: {fileID: 4110994933954258506, guid: 71acf8d0a169b434a8a5fffbf9bd29dd, type: 3}
     chance: 1
-    minCount: 2
-    maxCount: 2
+    minCount: 1
+    maxCount: 1
+  - pickup: {fileID: 8745614157972995456, guid: cc0fe072afc6dc249991389d624ce9d9, type: 3}
+    chance: 1
+    minCount: 1
+    maxCount: 1

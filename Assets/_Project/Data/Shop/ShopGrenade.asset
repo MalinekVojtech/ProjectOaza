@@ -13,4 +13,9 @@ MonoBehaviour:
   m_Name: ShopGrenade
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.GrenadeShopItem
   displayName: Grenade
-  price: 20
+  price: 35
+  category: 0
+  icon: {fileID: 21300000, guid: 1ab0ebff293272946aa6d0588eb0729b, type: 3}
+  description: Blows apart everything around it - hordes, bosses and you, if you
+    stand too close.
+  type: {fileID: 11400000, guid: fd878382165145c4b96e8a0b3eef511c, type: 2}

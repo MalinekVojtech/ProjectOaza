@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 528fd65b608fa344aaf672139c8ffc1e, type: 3}
   m_Name: ShopUpgradeReload
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.UpgradeShopItem
-  displayName: Reload speed
-  price: 25
+  displayName: Reload Speed
+  price: 40
+  category: 3
+  icon: {fileID: 21300000, guid: c7b385ad6de26dc409e1a7debabe525d, type: 3}
+  description: A smoother action and a polished magazine well. Reload faster. Stays
+    forever.
   stat: 2

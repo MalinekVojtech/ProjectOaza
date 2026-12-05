@@ -15,3 +15,7 @@ MonoBehaviour:
   displayName: TOMAS
   color: {r: 0.5, g: 0.8, b: 0.5, a: 1}
   portrait: {fileID: 21300000, guid: 3e54221cb86812941aa1b724bf2ea865, type: 3}
+  role: Butcher's brother, Abandoned Village
+  bio: His brother Viktor was the kindest man in the village, until the soldiers
+    took him for one night. Now Viktor is the Butcher, and Tomas only wants him to
+    rest.

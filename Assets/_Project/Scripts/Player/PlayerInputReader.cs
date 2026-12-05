@@ -20,6 +20,7 @@ namespace ProjectOaza.Player
         public event Action NextWeaponPressed;
         public event Action InteractPressed;
         public event Action GrenadePressed;
+        public event Action MolotovPressed;
         public event Action HealPressed;
         public event Action FlashlightPressed;
         public event Action PausePressed;
@@ -53,6 +54,7 @@ namespace ProjectOaza.Player
             actions.Player.WeaponSlot.performed += OnWeaponSlotPerformed;
             actions.Player.Interact.performed += OnInteractPerformed;
             actions.Player.Grenade.performed += OnGrenadePerformed;
+            actions.Player.Molotov.performed += OnMolotovPerformed;
             actions.Player.Heal.performed += OnHealPerformed;
             actions.Player.Flashlight.performed += OnFlashlightPerformed;
             actions.Player.Pause.performed += OnPausePerformed;
@@ -67,6 +69,7 @@ namespace ProjectOaza.Player
             actions.Player.WeaponSlot.performed -= OnWeaponSlotPerformed;
             actions.Player.Interact.performed -= OnInteractPerformed;
             actions.Player.Grenade.performed -= OnGrenadePerformed;
+            actions.Player.Molotov.performed -= OnMolotovPerformed;
             actions.Player.Heal.performed -= OnHealPerformed;
             actions.Player.Flashlight.performed -= OnFlashlightPerformed;
             actions.Player.Pause.performed -= OnPausePerformed;
@@ -123,6 +126,11 @@ namespace ProjectOaza.Player
         private void OnGrenadePerformed(InputAction.CallbackContext context)
         {
             GrenadePressed?.Invoke();
+        }
+
+        private void OnMolotovPerformed(InputAction.CallbackContext context)
+        {
+            MolotovPressed?.Invoke();
         }
 
         private void OnHealPerformed(InputAction.CallbackContext context)

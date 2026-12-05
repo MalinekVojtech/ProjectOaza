@@ -12,6 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 377654db01a94e446a681e0c9a65ebac, type: 3}
   m_Name: Screamer
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
+  displayName: Screamer
+  portrait: {fileID: -2209255722639260490, guid: 1332439a94215614783d3213dc02e9e4, type: 3}
+  description: It does not bite much. It screams - and every infected in the area
+    comes running.
+  tip: Kill it first, before it opens its mouth. Hordes follow its voice.
+  isBoss: 0
   maxHealth: 45
   moveSpeed: 2.6
   corpseDuration: 8

@@ -7,6 +7,10 @@ namespace ProjectOaza.Combat
     {
         [SerializeField] private string displayName = "Weapon";
         [SerializeField] private Sprite icon;
+        [Tooltip("Jack's note about the weapon in the journal.")]
+        [SerializeField, TextArea(2, 6)] private string description;
+        [Tooltip("Number key that selects this weapon. Weapons with the same key take turns.")]
+        [SerializeField, Range(1, 9)] private int slot = 1;
         [SerializeField, Min(0f)] private float damage = 20f;
         [SerializeField, Min(0f)] private float range = 20f;
         [SerializeField, Min(0f)] private float knockback = 2f;
@@ -22,6 +26,8 @@ namespace ProjectOaza.Combat
 
         public string DisplayName => displayName;
         public Sprite Icon => icon;
+        public string Description => description;
+        public int Slot => slot;
         public float Damage => damage;
         public float Range => range;
         public float Knockback => knockback;

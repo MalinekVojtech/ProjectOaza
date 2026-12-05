@@ -16,6 +16,9 @@ namespace ProjectOaza.Combat
         public event Action Died;
 
         public float Current { get; private set; }
+
+        /// <summary>How much the last hit really took, after armor and other modifiers.</summary>
+        public float LastDamageAmount { get; private set; }
         public float Max => maxHealth;
         public bool IsDead => Current <= 0f;
 
@@ -43,6 +46,7 @@ namespace ProjectOaza.Combat
                 return;
             }
 
+            LastDamageAmount = Mathf.Min(amount, Current);
             SetCurrent(Current - amount);
             Damaged?.Invoke(damage);
 

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c78a3c8ad8f29449e173acb29e73b0, type: 3}
+  m_Name: Note11_Orders
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.NoteData
+  title: Classified Orders
+  author: Command office, Military Base
+  text: 'FROM: Commander R. Voss
+
+    TO: All units, Oasis island
+
+
+    1. Project
+    Alpha continues regardless of losses.
+
+    2. The island stays under quarantine.
+    Boats approaching the coast are not to be warned.
+
+    3. The Oasis broadcast
+    continues. We need new test subjects.
+
+    4. If the project fails, the island
+    will be sterilised from the air.
+
+
+    The project will not fail. I will take
+    the final dose myself.'

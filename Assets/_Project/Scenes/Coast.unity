@@ -3386,6 +3386,8 @@ GameObject:
   - component: {fileID: 35280211}
   - component: {fileID: 35280210}
   - component: {fileID: 35280209}
+  - component: {fileID: 35280214}
+  - component: {fileID: 35280213}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -3490,6 +3492,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &35280213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35280208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4cc96198b4696e94b93613ed15542b87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.HitStop
+  slowTimeScale: 0.05
+--- !u!114 &35280214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 35280208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0e25ee2750e2be4e8eb6e363eda6fc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.CameraShake
+  maxOffset: 0.9
+  maxAngle: 1.5
+  decay: 1.6
+  hearingDistance: 30
 --- !u!1001 &36282142
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28913,6 +28944,71 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5893658241353218875, guid: d8f2d439ccf93394484ca793f026321b, type: 3}
   m_PrefabInstance: {fileID: 365173659}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &365750525
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 365750528}
+  - component: {fileID: 365750527}
+  - component: {fileID: 365750526}
+  m_Layer: 0
+  m_Name: DayNight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &365750526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 365750525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d6ac764672e87d41a02e491b41d68fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.NightHunters
+  table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
+  interval: 14
+  maxAlive: 5
+  distance: {x: 24, y: 32}
+  safeRadius: 20
+--- !u!114 &365750527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 365750525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45a57af798ef22446ada5493305e3f7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.DayNightCycle
+  data: {fileID: 11400000, guid: 739c4911f0e5c464295630e15d514b92, type: 2}
+  sun: {fileID: 1284683796}
+  nightStrength: 1
+--- !u!4 &365750528
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 365750525}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &366734352
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32269,6 +32365,60 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7721836987076649287, guid: 40c387a19ad82224385749e9db19f9cc, type: 3}
   m_PrefabInstance: {fileID: 406677879}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &408374362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 408374364}
+  - component: {fileID: 408374363}
+  m_Layer: 0
+  m_Name: TutorialHints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &408374363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408374362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76ab8399f259fa1489ab5c754586b6be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.TutorialHints
+  id: Coast
+  startDelay: 2
+  interval: 7
+  hints:
+  - Move with WASD and aim with the mouse.
+  - Left mouse button attacks. The bat never runs out of ammo.
+  - Space = dash. Nothing can hurt you during a dash.
+  - Press 2 for the pistol and 1 for the bat. R reloads.
+  - G throws a grenade, H uses a medkit.
+  - E talks to people and opens doors. The mouse wheel zooms the camera.
+--- !u!4 &408374364
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408374362}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &408881741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55558,7 +55708,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
-  count: 2
+  count: 3
   radius: 6
 --- !u!1001 &711776257
 PrefabInstance:
@@ -68853,6 +69003,72 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3839444653440106052, guid: 8866a00dbcfee3042b28eca7e526e206, type: 3}
   m_PrefabInstance: {fileID: 843387444}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &845824419
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1850500481}
+    m_Modifications:
+    - target: {fileID: 7757314791774191116, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: data
+      value: 
+      objectReference: {fileID: 11400000, guid: 282b310ccc573174dadf312934a11c55, type: 2}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 64.5936
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.13221462
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 78.30932
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.35835204
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.93358654
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9205878563472477486, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_Name
+      value: Note_Note01_Broadcast
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+--- !u!4 &845824420 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+  m_PrefabInstance: {fileID: 845824419}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &846736390
 PrefabInstance:
@@ -82355,6 +82571,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.CutsceneShot
   duration: 7
   caption: 
+  motion:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  followVehicle: 0
+  followOffset: {x: 0, y: 1.5, z: 0}
   vehicleStart: {fileID: 1882551603}
   vehicleEnd: {fileID: 2126586954}
   cameraStart: {fileID: 1124754024}
@@ -88134,6 +88376,72 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7721836987076649287, guid: 40c387a19ad82224385749e9db19f9cc, type: 3}
   m_PrefabInstance: {fileID: 1050946409}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1051086896
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1850500481}
+    m_Modifications:
+    - target: {fileID: 7757314791774191116, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: data
+      value: 
+      objectReference: {fileID: 11400000, guid: b0e9ea815728327409fa77faa43f0671, type: 2}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 181.80685
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.4669647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 135.3733
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.7185559
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.6954692
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9205878563472477486, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+      propertyPath: m_Name
+      value: Note_Note02_Logbook
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+--- !u!4 &1051086897 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8957190092378835099, guid: 8b7079950a78e1f46929ca6bd0bf9f6a, type: 3}
+  m_PrefabInstance: {fileID: 1051086896}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1051257729
 PrefabInstance:
@@ -100860,7 +101168,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
-  count: 3
+  count: 4
   radius: 6
 --- !u!1001 &1212153788
 PrefabInstance:
@@ -107178,7 +107486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
-  count: 3
+  count: 4
   radius: 6
 --- !u!1001 &1295118484
 PrefabInstance:
@@ -124590,6 +124898,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fa99bfcbb902b2e4283d173254b4858f, type: 3}
+--- !u!4 &1526728601 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8460792882039758894, guid: fa99bfcbb902b2e4283d173254b4858f, type: 3}
+  m_PrefabInstance: {fileID: 1526728600}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1527284402
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127047,6 +127360,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.CutsceneShot
   duration: 7
   caption: "PROJECT O\xC1ZA"
+  motion:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  followVehicle: 0
+  followOffset: {x: 0, y: 1.5, z: 0}
   vehicleStart: {fileID: 551945590}
   vehicleEnd: {fileID: 112803644}
   cameraStart: {fileID: 1576947028}
@@ -148872,6 +149211,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3839444653440106052, guid: 8866a00dbcfee3042b28eca7e526e206, type: 3}
   m_PrefabInstance: {fileID: 1850289435}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1850500480
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1850500481}
+  m_Layer: 0
+  m_Name: Notes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1850500481
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850500480}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 845824420}
+  - {fileID: 1051086897}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1851120165
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -157733,6 +158105,61 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 964975160782021613, guid: 2b0860cc43275e1479ae7d6b909139c9, type: 3}
   m_PrefabInstance: {fileID: 1984597105}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1984820047
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1984820049}
+  - component: {fileID: 1984820048}
+  m_Layer: 0
+  m_Name: Objectives
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1984820048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1984820047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1838e91b373f2a4b91a7eff45e14f60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.ObjectiveTracker
+  objectives:
+  - text: Find the lighthouse keeper
+    target: {fileID: 504882491}
+    bossDefeated: {fileID: 0}
+    weaponOwned: {fileID: 0}
+    dialogueHeard: {fileID: 11400000, guid: e5889817d4556e54788b307381856d11, type: 2}
+  - text: Go through the forest to the village
+    target: {fileID: 1526728601}
+    bossDefeated: {fileID: 0}
+    weaponOwned: {fileID: 0}
+    dialogueHeard: {fileID: 0}
+--- !u!4 &1984820049
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1984820047}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1984853202
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -168137,6 +168564,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.CutsceneShot
   duration: 7
   caption: 
+  motion:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  followVehicle: 0
+  followOffset: {x: 0, y: 1.5, z: 0}
   vehicleStart: {fileID: 292913272}
   vehicleEnd: {fileID: 1414763816}
   cameraStart: {fileID: 1096159279}
@@ -175490,3 +175943,7 @@ SceneRoots:
   - {fileID: 345558875}
   - {fileID: 572346965}
   - {fileID: 1718586722}
+  - {fileID: 1984820049}
+  - {fileID: 408374364}
+  - {fileID: 365750528}
+  - {fileID: 1850500481}

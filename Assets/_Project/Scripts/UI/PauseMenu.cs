@@ -16,6 +16,10 @@ namespace ProjectOaza.UI
         [SerializeField] private GameObject panel;
         [SerializeField] private TMP_Text lastSaveText;
         [SerializeField] private ListButton resumeButton;
+        [SerializeField] private ListButton settingsButton;
+        [SerializeField] private SettingsScreen settings;
+        [SerializeField] private ListButton journalButton;
+        [SerializeField] private JournalScreen journal;
         [SerializeField] private ListButton menuButton;
         [SerializeField] private ListButton quitButton;
         [SerializeField] private string menuScene = "MainMenu";
@@ -35,6 +39,10 @@ namespace ProjectOaza.UI
             input.PausePressed += Open;
             actions.UI.Cancel.performed += OnCancel;
             resumeButton.Clicked += Close;
+            settingsButton.Clicked += OpenSettings;
+            settings.Closed += OnSettingsClosed;
+            journalButton.Clicked += OpenJournal;
+            journal.Closed += OnSettingsClosed;
             menuButton.Clicked += GoToMenu;
             quitButton.Clicked += Quit;
         }
@@ -45,6 +53,10 @@ namespace ProjectOaza.UI
             actions.UI.Cancel.performed -= OnCancel;
             actions.UI.Cancel.Disable();
             resumeButton.Clicked -= Close;
+            settingsButton.Clicked -= OpenSettings;
+            settings.Closed -= OnSettingsClosed;
+            journalButton.Clicked -= OpenJournal;
+            journal.Closed -= OnSettingsClosed;
             menuButton.Clicked -= GoToMenu;
             quitButton.Clicked -= Quit;
         }
@@ -65,6 +77,25 @@ namespace ProjectOaza.UI
             SetOpen(false);
         }
 
+        private void OpenSettings()
+        {
+            panel.SetActive(false);
+            settings.Open();
+        }
+
+        private void OpenJournal()
+        {
+            panel.SetActive(false);
+            journal.Open();
+        }
+
+        /// <summary>Back from the settings or the journal.</summary>
+        private void OnSettingsClosed()
+        {
+            // Escape closes the whole pause menu, the settings with it.
+            panel.SetActive(Time.timeScale == 0f);
+        }
+
         private void OnCancel(InputAction.CallbackContext context)
         {
             Close();
@@ -73,6 +104,12 @@ namespace ProjectOaza.UI
         private void SetOpen(bool isOpen)
         {
             panel.SetActive(isOpen);
+            if (!isOpen)
+            {
+                settings.gameObject.SetActive(false);
+                journal.gameObject.SetActive(false);
+            }
+
             Time.timeScale = isOpen ? 0f : 1f;
             input.enabled = !isOpen;
 

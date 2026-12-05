@@ -15,3 +15,7 @@ MonoBehaviour:
   displayName: SGT. KANE
   color: {r: 0.66, g: 0.74, b: 0.42, a: 1}
   portrait: {fileID: 21300000, guid: a44fa0c97da287948962489a58b7b989, type: 3}
+  role: Sergeant, Military Base
+  bio: The last soldier on the base who is still human. His unit turned into the
+    Armored Soldiers. He knows how Commander Voss fights - and where the helicopter
+    is.
