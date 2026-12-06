@@ -28,6 +28,14 @@ namespace ProjectOaza.AI
         [SerializeField, Min(0f)] private float detectionRange = 14f;
         [SerializeField, Min(0f)] private float loseRange = 35f;
 
+        [Header("Patrol")]
+        [Tooltip("How far from its spawn point the enemy wanders while it has not noticed the player. 0 = stands still.")]
+        [SerializeField, Min(0f)] private float patrolRadius = 7f;
+        [Tooltip("Walking speed on patrol, as a part of the normal speed.")]
+        [SerializeField, Range(0.1f, 1f)] private float patrolSpeedMultiplier = 0.4f;
+        [Tooltip("Seconds it stands still between two walks (random between x and y).")]
+        [SerializeField] private Vector2 patrolRest = new Vector2(2f, 6f);
+
         [Header("Attack")]
         [SerializeField, Min(0f)] private float attackRange = 1.6f;
         [SerializeField, Min(0f)] private float attackDamage = 10f;
@@ -60,6 +68,9 @@ namespace ProjectOaza.AI
         public float CorpseDuration => corpseDuration;
         public float DetectionRange => detectionRange;
         public float LoseRange => loseRange;
+        public float PatrolRadius => patrolRadius;
+        public float PatrolSpeedMultiplier => patrolSpeedMultiplier;
+        public Vector2 PatrolRest => patrolRest;
         public float AttackRange => attackRange;
         public float AttackDamage => attackDamage;
         public float AttackKnockback => attackKnockback;

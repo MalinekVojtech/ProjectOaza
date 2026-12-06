@@ -4051,8 +4051,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &61986006
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5344,8 +5344,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &79140618
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7298,8 +7298,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 3
-  radius: 6
+  count: 5
+  radius: 7.5
 --- !u!1001 &125148969
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11111,8 +11111,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 5
-  radius: 6
+  count: 8
+  radius: 7.5
 --- !u!1001 &189887276
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26003,8 +26003,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &496935078
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46675,8 +46675,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 3
-  radius: 6
+  count: 5
+  radius: 7.5
 --- !u!1001 &917865443
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48379,8 +48379,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 3
-  radius: 6
+  count: 5
+  radius: 7.5
 --- !u!1001 &945488737
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55978,8 +55978,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &1084483078
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57851,8 +57851,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 5
-  radius: 6
+  count: 8
+  radius: 7.5
 --- !u!1001 &1133616361
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59155,8 +59155,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 5
-  radius: 6
+  count: 8
+  radius: 7.5
 --- !u!1001 &1160095790
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60541,8 +60541,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &1188262906
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -68059,8 +68059,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &1326795786
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77187,8 +77187,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 3
-  radius: 6
+  count: 5
+  radius: 7.5
 --- !u!1001 &1525240748
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77782,8 +77782,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &1536486477
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -85264,8 +85264,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 3
-  radius: 6
+  count: 5
+  radius: 7.5
 --- !u!1001 &1676748784
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -87566,8 +87566,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &1727190030
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1246,6 +1246,11 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2205145661186796788, guid: bdf12185b7a464a4fafbc7f02394c834, type: 3}
+      propertyPath: m_text
+      value: Pick a card, then press BUY.  Everything you buy lasts until this run
+        ends.
+      objectReference: {fileID: 0}
     - target: {fileID: 4304951515887171471, guid: bdf12185b7a464a4fafbc7f02394c834, type: 3}
       propertyPath: arena
       value: 

@@ -35,6 +35,8 @@ namespace ProjectOaza.Core
 
         /// <summary>Names of the perks picked after bosses, in order.</summary>
         public List<string> perks = new List<string>();
+        /// <summary>Perks earned from bosses but not picked yet, for example after dying right after the fight.</summary>
+        public int pendingPerks;
         public List<string> defeatedBosses = new List<string>();
         public List<string> heardDialogues = new List<string>();
         public List<string> killedEnemies = new List<string>();

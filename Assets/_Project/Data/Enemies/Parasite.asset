@@ -16,7 +16,7 @@ MonoBehaviour:
   portrait: {fileID: 1501133510963329140, guid: 53241df2ceb726f47a39b9c71d354274, type: 3}
   description: Something from the lab, wearing a body like a coat. It leaps across
     the room and lands where you were standing.
-  tip: When it crouches, dash away. It is helpless for a moment after landing.
+  tip: When it crouches, step aside. It is helpless for a moment after landing.
   isBoss: 0
   voice: {fileID: 11400000, guid: c3d6ca551d271f448aae6223db272515, type: 2}
   maxHealth: 55
@@ -24,6 +24,9 @@ MonoBehaviour:
   corpseDuration: 8
   detectionRange: 17
   loseRange: 35
+  patrolRadius: 6
+  patrolSpeedMultiplier: 0.3
+  patrolRest: {x: 1, y: 4}
   attackRange: 1.5
   attackDamage: 9
   attackKnockback: 3

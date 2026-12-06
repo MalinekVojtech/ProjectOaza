@@ -24,7 +24,8 @@ namespace ProjectOaza.AI
 
         public void Tick()
         {
-            if (!enemy.HasLivingTarget || enemy.ToTarget.magnitude > enemy.Data.LoseRange)
+            bool isLost = !enemy.IsRelentless && enemy.ToTarget.magnitude > enemy.Data.LoseRange;
+            if (!enemy.HasLivingTarget || isLost)
             {
                 enemy.ChangeState(enemy.IdleState);
                 return;

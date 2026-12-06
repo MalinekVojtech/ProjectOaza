@@ -92,6 +92,7 @@ namespace ProjectOaza.UI
         private PlayerInventory player;
         private ShopCategory category;
         private ShopItem selected;
+        private bool hasBought;
         private Vector2 popupStart;
         private float popupTimer;
         private float cellsPunchTimer;
@@ -148,6 +149,7 @@ namespace ProjectOaza.UI
         {
             player = customer;
             selected = null;
+            hasBought = false;
             titleText.text = terminal.IsRadio ? radioTitle : title;
             GameAudio.PlayUi(terminal.IsRadio ? radioSound : openSound);
             SetOpen(true);
@@ -159,6 +161,11 @@ namespace ProjectOaza.UI
         {
             GameAudio.PlayUi(closeSound);
             SetOpen(false);
+            if (hasBought && !GameManager.Instance.IsArena)
+            {
+                // Shops stand in safehouses: what was bought is saved, so dying later never takes it back.
+                player.GetComponent<PlayerSave>().Save();
+            }
         }
 
         private void SetOpen(bool isOpen)
@@ -214,6 +221,7 @@ namespace ProjectOaza.UI
             int price = selected.GetPrice(player);
             if (selected.TryBuy(player))
             {
+                hasBought = true;
                 GameAudio.PlayUi(buySound);
                 if (selected.Category == ShopCategory.Upgrades || selected.Category == ShopCategory.Weapons ||
                     selected is CapacityShopItem)

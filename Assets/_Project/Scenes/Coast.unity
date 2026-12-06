@@ -448,8 +448,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
-  count: 3
-  radius: 6
+  count: 5
+  radius: 7.5
 --- !u!1001 &2784294
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19932,8 +19932,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &253762057
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55713,8 +55713,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
-  count: 3
-  radius: 6
+  count: 5
+  radius: 7.5
 --- !u!1001 &711776257
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74224,8 +74224,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
-  count: 2
-  radius: 6
+  count: 3
+  radius: 7.5
 --- !u!1001 &880809269
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -101228,8 +101228,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &1212153788
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -107546,8 +107546,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &1295118484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -110171,8 +110171,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: 21c7ea33eb1ce83469f0cc08a98820a4, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &1329831221
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyData
   displayName: Project Alpha
   portrait: {fileID: -2406702693925055306, guid: 82ae7c53611ef77409fba5b1cdcb5a79, type: 3}
-  description: The base commander, the bio-weapon's final test. He dashes like you,
-    fires bursts from his rifle and jumps across the yard to land on you.
-  tip: Learn his rhythm. Dash through his strikes, punish the landings, and save
-    your best ammo for him.
+  description: The base commander, the bio-weapon's final test. He dashes across
+    the yard in a blink, fires bursts from his rifle and jumps to land on you.
+  tip: Learn his rhythm. Step out of his strikes, punish the landings, and save your
+    best ammo for him.
   isBoss: 1
   voice: {fileID: 11400000, guid: 4fed11a67f20807448de15e69d55e69e, type: 2}
   maxHealth: 1600
@@ -25,6 +25,9 @@ MonoBehaviour:
   corpseDuration: 20
   detectionRange: 14
   loseRange: 28
+  patrolRadius: 0
+  patrolSpeedMultiplier: 0.4
+  patrolRest: {x: 2, y: 6}
   attackRange: 1.6
   attackDamage: 10
   attackKnockback: 3

@@ -232,6 +232,12 @@ namespace ProjectOaza.Player
             foreach (WeaponSave save in saves)
             {
                 int index = FindIndex(save.weapon);
+                if (index < 0)
+                {
+                    // A weapon that no longer exists in the game.
+                    continue;
+                }
+
                 owned[index] = true;
                 Codex.Unlock(Codex.Weapons, save.weapon);
                 weapons[index].Restore(save);
@@ -265,7 +271,7 @@ namespace ProjectOaza.Player
 
         private void Equip(int index)
         {
-            if (index == currentIndex || index >= weapons.Length || !owned[index])
+            if (index == currentIndex || index < 0 || index >= weapons.Length || !owned[index])
             {
                 return;
             }

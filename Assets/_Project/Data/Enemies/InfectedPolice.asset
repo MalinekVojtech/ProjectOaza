@@ -16,7 +16,7 @@ MonoBehaviour:
   portrait: {fileID: -4822742091754479983, guid: ecfd49c20437e1d44b00b2b3967763bf, type: 3}
   description: The city's police kept their sidearms. Their aim is bad, but they
     shoot from behind cars and barricades.
-  tip: Close in fast with a dash, or stay behind cover until they reload.
+  tip: Close in while they reload, or stay behind cover and make them come to you.
   isBoss: 0
   voice: {fileID: 11400000, guid: 739a9030eedfe3044b03c75f2e84a5e7, type: 2}
   maxHealth: 50
@@ -24,6 +24,9 @@ MonoBehaviour:
   corpseDuration: 8
   detectionRange: 18
   loseRange: 35
+  patrolRadius: 9
+  patrolSpeedMultiplier: 0.5
+  patrolRest: {x: 2, y: 5}
   attackRange: 11
   attackDamage: 12
   attackKnockback: 3

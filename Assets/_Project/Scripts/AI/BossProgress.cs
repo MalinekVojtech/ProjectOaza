@@ -11,6 +11,8 @@ namespace ProjectOaza.AI
     public sealed class BossProgress : MonoBehaviour
     {
         [SerializeField] private DialogueData defeatDialogue;
+        [Tooltip("Off for the last boss: the game ends right after it.")]
+        [SerializeField] private bool givesPerk = true;
 
         private Enemy enemy;
         private HealthSystem health;
@@ -45,7 +47,10 @@ namespace ProjectOaza.AI
         {
             GameManager.Instance.MarkBossDefeated(id);
             enemy.Target.GetComponent<PlayerDialogue>().Add(defeatDialogue);
-            enemy.Target.GetComponent<PlayerPerks>().Offer();
+            if (givesPerk)
+            {
+                enemy.Target.GetComponent<PlayerPerks>().Earn();
+            }
         }
     }
 }

@@ -1,9 +1,12 @@
+using UnityEngine;
+
 namespace ProjectOaza.AI
 {
-    /// <summary>Stands still until the player comes close.</summary>
+    /// <summary>Stands around for a while, then goes on patrol. Notices the player when they come close.</summary>
     public sealed class IdleState : IState
     {
         private readonly Enemy enemy;
+        private float restTimer;
 
         public IdleState(Enemy enemy)
         {
@@ -12,14 +15,23 @@ namespace ProjectOaza.AI
 
         public void Enter()
         {
+            Vector2 rest = enemy.Data.PatrolRest;
+            restTimer = Random.Range(rest.x, rest.y);
             enemy.Animator.PlayLocomotion();
         }
 
         public void Tick()
         {
-            if (enemy.HasLivingTarget && enemy.ToTarget.magnitude <= enemy.Data.DetectionRange)
+            if (enemy.CanSeeTarget)
             {
                 enemy.ChangeState(enemy.ChaseState);
+                return;
+            }
+
+            restTimer -= Time.deltaTime;
+            if (restTimer <= 0f && enemy.Data.PatrolRadius > 0f && !enemy.Data.IsBoss)
+            {
+                enemy.ChangeState(enemy.PatrolState);
             }
         }
 

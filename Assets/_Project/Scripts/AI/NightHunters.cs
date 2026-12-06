@@ -104,6 +104,8 @@ namespace ProjectOaza.AI
                 rotation = Quaternion.Euler(0f, rotation.eulerAngles.y, 0f);
                 Enemy enemy = Instantiate(table.PickRandom(), hit.position, rotation, transform);
                 enemy.HuntOnStart();
+                // A hunter that lost the player would wander far away and block the next one from coming.
+                enemy.IsRelentless = true;
                 alive.Add(enemy);
                 return;
             }

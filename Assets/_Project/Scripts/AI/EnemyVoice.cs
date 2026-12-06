@@ -14,6 +14,7 @@ namespace ProjectOaza.AI
         [SerializeField, Min(0f)] private float hurtInterval = 0.5f;
 
         private Enemy enemy;
+        private HealthSystem health;
         private EnemyVoiceData voice;
         private float groanTimer;
         private float nextHurtTime;
@@ -24,20 +25,22 @@ namespace ProjectOaza.AI
         private void Awake()
         {
             enemy = GetComponent<Enemy>();
+            // Not enemy.Health: the enemy may wake up after this component.
+            health = GetComponent<HealthSystem>();
         }
 
         private void OnEnable()
         {
             enemy.StateChanged += OnStateChanged;
-            enemy.Health.Damaged += OnDamaged;
-            enemy.Health.Died += OnDied;
+            health.Damaged += OnDamaged;
+            health.Died += OnDied;
         }
 
         private void OnDisable()
         {
             enemy.StateChanged -= OnStateChanged;
-            enemy.Health.Damaged -= OnDamaged;
-            enemy.Health.Died -= OnDied;
+            health.Damaged -= OnDamaged;
+            health.Died -= OnDied;
         }
 
         private void Start()
@@ -52,7 +55,7 @@ namespace ProjectOaza.AI
 
         private void Update()
         {
-            if (voice == null || enemy.Health.IsDead)
+            if (voice == null || health.IsDead)
             {
                 return;
             }
@@ -83,12 +86,12 @@ namespace ProjectOaza.AI
                 GameAudio.Play(voice.Attack, Mouth);
             }
 
-            wasIdle = state == enemy.IdleState;
+            wasIdle = state == enemy.IdleState || state == enemy.PatrolState;
         }
 
         private void OnDamaged(DamageInfo damage)
         {
-            if (voice == null || enemy.Health.IsDead || Time.time < nextHurtTime)
+            if (voice == null || health.IsDead || Time.time < nextHurtTime)
             {
                 return;
             }

@@ -47,10 +47,11 @@ namespace ProjectOaza.Items
                     return Compare("Magazine", $"{Mathf.RoundToInt(magazine * now)}",
                         $"{Mathf.RoundToInt(magazine * next)}", canUpgrade);
                 case WeaponStat.ReloadSpeed:
-                    float reload = ((RangedWeaponData)weapon.Data).ReloadTime;
+                    float reload = ((RangedWeaponData)weapon.Data).ReloadTime / ((RangedWeapon)weapon).PerkReloadSpeed;
                     return Compare("Reload", $"{reload / now:0.0#} s", $"{reload / next:0.0#} s", canUpgrade);
                 default:
-                    return Compare("Damage", $"{weapon.Data.Damage * now:0}", $"{weapon.Data.Damage * next:0}", canUpgrade);
+                    float damage = weapon.Data.Damage * weapon.PerkDamageMultiplier;
+                    return Compare("Damage", $"{damage * now:0}", $"{damage * next:0}", canUpgrade);
             }
         }
 

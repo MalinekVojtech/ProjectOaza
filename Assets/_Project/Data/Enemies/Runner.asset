@@ -16,7 +16,7 @@ MonoBehaviour:
   portrait: {fileID: -2343693395358084441, guid: 9faf1ab3c83a96a41877648323843568, type: 3}
   description: Fresher bodies that still remember how to sprint. They spot you from
     far away and close the distance in seconds, but they fall apart quickly.
-  tip: Wait for the run and dash to the side, then hit back. A pistol shot or two
+  tip: Wait for the run and step to the side, then hit back. A pistol shot or two
     finishes them.
   isBoss: 0
   voice: {fileID: 11400000, guid: a7837db24eca40045a49f84b7b44587f, type: 2}
@@ -25,6 +25,9 @@ MonoBehaviour:
   corpseDuration: 8
   detectionRange: 18
   loseRange: 35
+  patrolRadius: 10
+  patrolSpeedMultiplier: 0.3
+  patrolRest: {x: 3, y: 7}
   attackRange: 1.5
   attackDamage: 8
   attackKnockback: 2

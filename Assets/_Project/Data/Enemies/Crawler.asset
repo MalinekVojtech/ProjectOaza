@@ -24,6 +24,9 @@ MonoBehaviour:
   corpseDuration: 0
   detectionRange: 40
   loseRange: 60
+  patrolRadius: 5
+  patrolSpeedMultiplier: 0.35
+  patrolRest: {x: 2, y: 5}
   attackRange: 1.3
   attackDamage: 6
   attackKnockback: 3

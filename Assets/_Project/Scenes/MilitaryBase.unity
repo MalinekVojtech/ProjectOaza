@@ -596,8 +596,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 5
-  radius: 6
+  count: 8
+  radius: 7.5
 --- !u!1001 &5740997
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6948,8 +6948,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &123429483
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11535,8 +11535,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &212245139
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16141,8 +16141,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 5
-  radius: 6
+  count: 8
+  radius: 7.5
 --- !u!1001 &310351374
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39632,8 +39632,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 3
-  radius: 6
+  count: 5
+  radius: 7.5
 --- !u!1 &781622536 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1556744510687485163, guid: 2bca77fa5f76e4247a785145d2ea814a, type: 3}
@@ -42433,8 +42433,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &851229488
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49447,8 +49447,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 5
-  radius: 6
+  count: 8
+  radius: 7.5
 --- !u!1001 &1005695632
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -61798,8 +61798,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 5
-  radius: 6
+  count: 8
+  radius: 7.5
 --- !u!1001 &1271873792
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -76084,8 +76084,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &1472808731
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -81669,8 +81669,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 3
-  radius: 6
+  count: 5
+  radius: 7.5
 --- !u!1 &1569895203 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6449967464078384530, guid: 62d5dabcb9a00364eaaa188b64c2f72d, type: 3}
@@ -99678,8 +99678,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemySpawner
   table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
-  count: 4
-  radius: 6
+  count: 6
+  radius: 7.5
 --- !u!1001 &1920372700
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -106244,6 +106244,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3823040306363489910, guid: 1cde2a0cd17c59c4daf5d5259e06c258, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6201922995838557593, guid: 1cde2a0cd17c59c4daf5d5259e06c258, type: 3}
+      propertyPath: givesPerk
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7478918745775354896, guid: 1cde2a0cd17c59c4daf5d5259e06c258, type: 3}

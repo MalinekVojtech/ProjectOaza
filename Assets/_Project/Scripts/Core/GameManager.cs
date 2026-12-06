@@ -159,7 +159,7 @@ namespace ProjectOaza.Core
         }
 
         /// <summary>Stores the picked perks in the save at once. Nothing happens in the arena.</summary>
-        public void RecordPerks(List<string> perks)
+        public void RecordPerks(List<string> perks, int pending)
         {
             if (Save == null || IsArena)
             {
@@ -167,6 +167,7 @@ namespace ProjectOaza.Core
             }
 
             Save.perks = perks;
+            Save.pendingPerks = pending;
             WriteSave(Save);
         }
 

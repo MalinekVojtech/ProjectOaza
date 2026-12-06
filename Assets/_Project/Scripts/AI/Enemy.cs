@@ -27,6 +27,9 @@ namespace ProjectOaza.AI
         private float staggerBuildup;
         private bool isHuntingOnStart;
 
+        /// <summary>Never gives up the chase, however far the player runs. Used in the arena.</summary>
+        public bool IsRelentless { get; set; }
+
         /// <summary>Any enemy was hit: the enemy, the hit and how much health it really lost.</summary>
         public static event Action<Enemy, DamageInfo, float> AnyDamaged;
 
@@ -46,6 +49,7 @@ namespace ProjectOaza.AI
         public EnemyAttack Attack { get; private set; }
 
         public IdleState IdleState { get; private set; }
+        public PatrolState PatrolState { get; private set; }
         public ChaseState ChaseState { get; private set; }
         public AttackState AttackState { get; private set; }
         public StaggerState StaggerState { get; private set; }
@@ -58,7 +62,16 @@ namespace ProjectOaza.AI
         public float AttackDamage => ScaleDamage(data.AttackDamage);
 
         public bool IsStaggered => stateMachine.Current == StaggerState;
-        public bool IsFighting => HasLivingTarget && !Health.IsDead && stateMachine.Current != IdleState;
+        public bool IsFighting => HasLivingTarget && !Health.IsDead && !IsCalm;
+
+        /// <summary>Has not noticed the player: standing around or on patrol.</summary>
+        public bool IsCalm => stateMachine.Current == IdleState || stateMachine.Current == PatrolState;
+
+        /// <summary>The player is alive and close enough to be noticed.</summary>
+        public bool CanSeeTarget => HasLivingTarget && ToTarget.magnitude <= data.DetectionRange;
+
+        /// <summary>Where the enemy stood when the scene started. Patrols stay around it.</summary>
+        public Vector3 Home { get; private set; }
         public bool HasLivingTarget => Target != null && !Target.IsDead;
 
         /// <summary>Horizontal offset from the enemy to the player.</summary>
@@ -80,6 +93,7 @@ namespace ProjectOaza.AI
             attacks = GetComponents<EnemyAttack>();
 
             IdleState = new IdleState(this);
+            PatrolState = new PatrolState(this);
             ChaseState = new ChaseState(this);
             AttackState = new AttackState(this);
             StaggerState = new StaggerState(this);
@@ -107,6 +121,7 @@ namespace ProjectOaza.AI
             GameObject player = GameObject.FindGameObjectWithTag(PlayerTag);
             Target = player != null ? player.GetComponent<HealthSystem>() : null;
 
+            Home = transform.position;
             Health.SetMax(data.MaxHealth);
             Agent.speed = data.MoveSpeed * GameManager.Instance.Difficulty.EnemySpeedMultiplier;
             stateMachine.ChangeState(IdleState);
@@ -165,7 +180,7 @@ namespace ProjectOaza.AI
         /// <summary>Wakes up an enemy that has not noticed the player yet.</summary>
         public void Alert()
         {
-            if (stateMachine.Current == IdleState && HasLivingTarget)
+            if (IsCalm && HasLivingTarget)
             {
                 ChangeState(ChaseState);
             }

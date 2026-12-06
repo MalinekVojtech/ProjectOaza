@@ -59,7 +59,10 @@ namespace ProjectOaza.Combat
 
         public virtual void Restore(WeaponSave save)
         {
-            Array.Copy(save.upgradeLevels, upgradeLevels, Mathf.Min(save.upgradeLevels.Length, upgradeLevels.Length));
+            if (save.upgradeLevels != null)
+            {
+                Array.Copy(save.upgradeLevels, upgradeLevels, Mathf.Min(save.upgradeLevels.Length, upgradeLevels.Length));
+            }
         }
 
         protected float GetMultiplier(WeaponStat stat)

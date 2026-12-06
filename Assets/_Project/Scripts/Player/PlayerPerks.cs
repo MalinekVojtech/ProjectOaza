@@ -22,11 +22,15 @@ namespace ProjectOaza.Player
         private PlayerWeapons weapons;
         private PlayerHints hints;
         private float baseMaxHealth;
+        private int pending;
 
         /// <summary>The player should pick one of these.</summary>
         public event Action<IReadOnlyList<PerkData>> OfferRequested;
 
         public IReadOnlyList<PerkData> Taken => taken;
+
+        /// <summary>Perks earned but not picked yet.</summary>
+        public int Pending => pending;
 
         /// <summary>Ammo boxes on the ground give this much more.</summary>
         public float AmmoFindMultiplier { get; private set; } = 1f;
@@ -40,19 +44,36 @@ namespace ProjectOaza.Player
             baseMaxHealth = health.Max;
         }
 
-        /// <summary>Asks the player to pick a perk. Does nothing when every perk is taken.</summary>
-        public void Offer()
+        /// <summary>
+        /// A boss fell: the player has a perk to pick. It is kept in the save until picked,
+        /// so dying or quitting before the choice shows never loses it.
+        /// </summary>
+        public void Earn()
+        {
+            pending++;
+            GameManager.Instance.RecordPerks(Capture(), pending);
+            Offer();
+        }
+
+        private void Offer()
         {
             List<PerkData> offer = PickOffer();
             if (offer.Count > 0)
             {
                 OfferRequested?.Invoke(offer);
             }
+            else
+            {
+                // Everything is taken already: nothing left to give.
+                pending = 0;
+                GameManager.Instance.RecordPerks(Capture(), pending);
+            }
         }
 
         public void Choose(PerkData perk)
         {
             taken.Add(perk);
+            pending = Mathf.Max(0, pending - 1);
             Apply();
             if (hints != null && !string.IsNullOrEmpty(perk.Hint))
             {
@@ -60,7 +81,11 @@ namespace ProjectOaza.Player
             }
 
             // Kept right away, so quitting after a boss does not lose the pick.
-            GameManager.Instance.RecordPerks(Capture());
+            GameManager.Instance.RecordPerks(Capture(), pending);
+            if (pending > 0)
+            {
+                Offer();
+            }
         }
 
         public List<string> Capture()
@@ -75,7 +100,7 @@ namespace ProjectOaza.Player
         }
 
         /// <summary>Takes back the perks of a save. Call before the health is restored.</summary>
-        public void Restore(List<string> names)
+        public void Restore(List<string> names, int pendingPicks)
         {
             taken.Clear();
             foreach (string perkName in names)
@@ -88,6 +113,18 @@ namespace ProjectOaza.Player
             }
 
             Apply();
+            pending = pendingPicks;
+            if (pending > 0)
+            {
+                // The perk screen starts listening in its own OnEnable: ask one frame later.
+                StartCoroutine(OfferNextFrame());
+            }
+        }
+
+        private System.Collections.IEnumerator OfferNextFrame()
+        {
+            yield return null;
+            Offer();
         }
 
         public int CountOf(PerkData perk)
@@ -176,8 +213,10 @@ namespace ProjectOaza.Player
             AmmoFindMultiplier = ammo;
             weapons.SetPerkMultipliers(reload, melee);
             float current = health.Current;
+            float gained = Mathf.Max(0f, baseMaxHealth + extraHealth - health.Max);
             health.SetMax(baseMaxHealth + extraHealth);
-            health.SetCurrent(Mathf.Min(current, health.Max));
+            // New maximum health comes filled, the rest stays as it was.
+            health.SetCurrent(Mathf.Min(current + gained, health.Max));
         }
     }
 }
