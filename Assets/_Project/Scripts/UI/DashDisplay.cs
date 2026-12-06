@@ -8,6 +8,8 @@ namespace ProjectOaza.UI
     public sealed class DashDisplay : HudElement
     {
         [SerializeField] private Image[] icons;
+        [Tooltip("Hidden while the dash is locked.")]
+        [SerializeField] private GameObject label;
         [SerializeField] private Color readyColor = Color.white;
         [SerializeField] private Color usedColor = Color.gray;
 
@@ -27,6 +29,11 @@ namespace ProjectOaza.UI
 
         private void Show(int charges, int maxCharges)
         {
+            if (label != null)
+            {
+                label.SetActive(maxCharges > 0);
+            }
+
             for (int i = 0; i < icons.Length; i++)
             {
                 icons[i].gameObject.SetActive(i < maxCharges);

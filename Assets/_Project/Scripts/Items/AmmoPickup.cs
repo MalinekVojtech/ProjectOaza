@@ -1,4 +1,5 @@
 using ProjectOaza.Core;
+using ProjectOaza.Player;
 
 namespace ProjectOaza.Items
 {
@@ -7,7 +8,9 @@ namespace ProjectOaza.Items
     {
         protected override void Collect()
         {
-            Player.Weapons.AddAmmo(GameManager.Instance.Difficulty.AmmoDropMultiplier);
+            PlayerPerks perks = Player.GetComponent<PlayerPerks>();
+            float perkBonus = perks != null ? perks.AmmoFindMultiplier : 1f;
+            Player.Weapons.AddAmmo(GameManager.Instance.Difficulty.AmmoDropMultiplier * perkBonus);
         }
     }
 }

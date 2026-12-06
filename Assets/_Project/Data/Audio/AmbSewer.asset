@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Core.SoundData
   clips:
   - {fileID: 8300000, guid: 2d26875c2080e724aa5b5f1ef84de1be, type: 3}
-  volume: 0.55
+  volume: 0.45
   pitch: {x: 1, y: 1}
   is3D: 0
   minDistance: 3

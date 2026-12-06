@@ -45,6 +45,7 @@ namespace ProjectOaza.AI
         {
             GameManager.Instance.MarkBossDefeated(id);
             enemy.Target.GetComponent<PlayerDialogue>().Add(defeatDialogue);
+            enemy.Target.GetComponent<PlayerPerks>().Offer();
         }
     }
 }

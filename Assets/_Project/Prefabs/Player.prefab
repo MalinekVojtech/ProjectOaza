@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 295091608319917129}
   - component: {fileID: 4244584094221168568}
   - component: {fileID: 7108027605760702675}
+  - component: {fileID: 2006393093052588150}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -228,7 +229,8 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   invulnerabilityDuration: 0.14
-  maxCharges: 2
+  maxCharges: 1
+  unlockedByDefault: 0
   rechargeTime: 2.6
   minInterval: 0.5
   recoveryTime: 0.25
@@ -539,6 +541,26 @@ MonoBehaviour:
   hurtInterval: 0.35
   takeOutThrowable: {fileID: 11400000, guid: 8c835b6e23c137848a822bf1b08ad6c8, type: 2}
   throwSound: {fileID: 11400000, guid: fe243876f879a5b499626d5720806366, type: 2}
+--- !u!114 &2006393093052588150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 656070459123572866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be89f0852c4de0c4b88d8aaf32195971, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PlayerPerks
+  allPerks:
+  - {fileID: 11400000, guid: a52eb8eea6c657748aa967799e3fcc65, type: 2}
+  - {fileID: 11400000, guid: 5cbfd24d1beb86844bd840d0baf6795b, type: 2}
+  - {fileID: 11400000, guid: 38d8624187869c948b95785be49ce41b, type: 2}
+  - {fileID: 11400000, guid: 5480ccc031dcc3c489f01e9627f2d90a, type: 2}
+  - {fileID: 11400000, guid: 8aae3c9259125b741b96183efd78073d, type: 2}
+  - {fileID: 11400000, guid: d1c821bd10540bf4086fc035291c12e6, type: 2}
+  choices: 3
 --- !u!1 &1105845537287066601
 GameObject:
   m_ObjectHideFlags: 0

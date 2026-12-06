@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f31aa57b72f11b4a8c9e1c773c41172, type: 3}
+  m_Name: ModHorde
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.ArenaModifier
+  displayName: The horde
+  description: A huge crowd of walkers.
+  color: {r: 0.7882353, g: 0.5411765, b: 0.3529412, a: 1}
+  onlyEnemies:
+  - {fileID: 3214113564151594301, guid: 2026176b02b825c4cb411ddeea3111d5, type: 3}
+  - {fileID: 3092593854413883847, guid: 4806a7bc1de752e4e85db823fe23a90a, type: 3}
+  countMultiplier: 1.7
+  eliteChance: 0
+  setHour: -1

@@ -32,6 +32,9 @@ namespace ProjectOaza.Core
         public int medkitBonus;
         public int grenadeBonus;
         public List<WeaponSave> weapons = new List<WeaponSave>();
+
+        /// <summary>Names of the perks picked after bosses, in order.</summary>
+        public List<string> perks = new List<string>();
         public List<string> defeatedBosses = new List<string>();
         public List<string> heardDialogues = new List<string>();
         public List<string> killedEnemies = new List<string>();

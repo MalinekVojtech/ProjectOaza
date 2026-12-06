@@ -185,6 +185,22 @@ namespace ProjectOaza.Player
             }
         }
 
+        /// <summary>Applies the perks: faster reloading for guns, harder hits for melee weapons.</summary>
+        public void SetPerkMultipliers(float reloadSpeed, float meleeDamage)
+        {
+            foreach (Weapon weapon in weapons)
+            {
+                if (weapon is RangedWeapon gun)
+                {
+                    gun.PerkReloadSpeed = reloadSpeed;
+                }
+                else
+                {
+                    weapon.PerkDamageMultiplier = meleeDamage;
+                }
+            }
+        }
+
         /// <summary>Adds one ammo box to every owned gun.</summary>
         public void AddAmmo(float multiplier)
         {

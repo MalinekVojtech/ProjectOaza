@@ -18,12 +18,16 @@ namespace ProjectOaza.Systems
         [SerializeField] private bool isRadio = true;
         [Tooltip("Shown only for the radio version.")]
         [SerializeField] private GameObject radioProp;
+        [Tooltip("Arena only: the shop opens just in the breaks between waves.")]
+        [SerializeField] private ArenaDirector arena;
 
         public event Action<PlayerInventory> Opened;
 
         public IReadOnlyList<ShopItem> Items => items;
         public bool IsRadio => isRadio;
-        public string Prompt => isRadio ? "Radio Boris" : "Open shop";
+        public string Prompt => IsClosed ? "Boris opens between waves" : isRadio ? "Radio Boris" : "Open shop";
+
+        private bool IsClosed => arena != null && !arena.IsBreak;
 
         private void Awake()
         {
@@ -35,7 +39,10 @@ namespace ProjectOaza.Systems
 
         public void Interact(PlayerInventory player)
         {
-            Opened?.Invoke(player);
+            if (!IsClosed)
+            {
+                Opened?.Invoke(player);
+            }
         }
     }
 }

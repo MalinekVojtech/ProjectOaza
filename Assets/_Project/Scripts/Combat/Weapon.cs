@@ -21,7 +21,10 @@ namespace ProjectOaza.Combat
         public Transform RightHandGrip => rightHandGrip;
         public Transform LeftHandGrip => leftHandGrip;
         protected LayerMask HitMask => hitMask;
-        protected float Damage => Data.Damage * GetMultiplier(WeaponStat.Damage);
+        protected float Damage => Data.Damage * GetMultiplier(WeaponStat.Damage) * PerkDamageMultiplier;
+
+        /// <summary>Set by the player's perks, on top of the shop upgrades.</summary>
+        public float PerkDamageMultiplier { get; set; } = 1f;
 
         public void TryAttack(Vector3 origin, Vector3 direction)
         {

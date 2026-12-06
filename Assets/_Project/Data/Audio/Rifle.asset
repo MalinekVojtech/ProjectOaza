@@ -16,7 +16,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 3c092e6bb4422aa4f9f5a53229866fe7, type: 3}
   - {fileID: 8300000, guid: d510e01fed027fa4c91f3846a1f80e6b, type: 3}
   - {fileID: 8300000, guid: 9cfab02da4622964e85708b1a9c27fbf, type: 3}
-  volume: 0.7
+  volume: 0.9
   pitch: {x: 0.95, y: 1.08}
   is3D: 1
   minDistance: 6

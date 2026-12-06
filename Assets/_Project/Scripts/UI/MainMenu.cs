@@ -1,4 +1,5 @@
 using ProjectOaza.Core;
+using ProjectOaza.Systems;
 using UnityEngine;
 
 namespace ProjectOaza.UI
@@ -13,6 +14,16 @@ namespace ProjectOaza.UI
         [SerializeField] private SettingsScreen settings;
         [SerializeField] private ListButton journalButton;
         [SerializeField] private JournalScreen journal;
+
+        [Header("Arena")]
+        [SerializeField] private ListButton arenaButton;
+        [Tooltip("Reading all of them opens the arena.")]
+        [SerializeField] private NoteData[] notes;
+        [SerializeField] private ArenaMapData[] arenaMaps;
+        [Tooltip("The list of arena maps, shown instead of the menu.")]
+        [SerializeField] private GameObject arenaPanel;
+        [SerializeField] private Transform arenaList;
+        [SerializeField] private ListButton arenaBackButton;
         [Tooltip("Hidden while the settings are open.")]
         [SerializeField] private GameObject menuPanel;
 
@@ -35,10 +46,56 @@ namespace ProjectOaza.UI
             settings.Closed += () => menuPanel.SetActive(true);
             settings.gameObject.SetActive(false);
 
+            ShowArena(game);
+
             journalButton.Show("Journal", "Every enemy you have met", true);
             journalButton.Clicked += OpenJournal;
             journal.Closed += () => menuPanel.SetActive(true);
             journal.gameObject.SetActive(false);
+        }
+
+        private void ShowArena(GameManager game)
+        {
+            int read = 0;
+            foreach (NoteData note in notes)
+            {
+                if (NoteArchive.IsRead(note.name))
+                {
+                    read++;
+                }
+            }
+
+            bool isOpen = notes.Length > 0 && read == notes.Length;
+            string detail = isOpen
+                ? "Endless waves of the infected. How long can you last?"
+                : $"Collect all notes to unlock this mode ({read}/{notes.Length})";
+            arenaButton.Show(isOpen ? "Arena" : "Arena  <size=70%>(locked)</size>", detail, isOpen);
+            arenaButton.Clicked += OpenArena;
+
+            foreach (ArenaMapData map in arenaMaps)
+            {
+                ListButton button = Instantiate(difficultyButtonPrefab, arenaList);
+                int best = ArenaRecords.GetBestWave(map.Scene);
+                string record = best > 0 ? $"Best: {best} waves, {ArenaRecords.GetBestKills(map.Scene)} kills" : map.Description;
+                button.Show(map.DisplayName, record, true);
+                button.Clicked += () => game.StartArena(map.Scene);
+            }
+
+            arenaBackButton.Show("Back", "", true);
+            arenaBackButton.Clicked += CloseArena;
+            arenaPanel.SetActive(false);
+        }
+
+        private void OpenArena()
+        {
+            menuPanel.SetActive(false);
+            arenaPanel.SetActive(true);
+        }
+
+        private void CloseArena()
+        {
+            arenaPanel.SetActive(false);
+            menuPanel.SetActive(true);
         }
 
         private void OpenJournal()

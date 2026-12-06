@@ -31,7 +31,10 @@ namespace ProjectOaza.Combat
         /// <summary>0 = just started, 1 = done.</summary>
         public float ReloadProgress => 1f - reloadTimer / ReloadTime;
 
-        private float ReloadTime => data.ReloadTime / GetMultiplier(WeaponStat.ReloadSpeed);
+        private float ReloadTime => data.ReloadTime / (GetMultiplier(WeaponStat.ReloadSpeed) * PerkReloadSpeed);
+
+        /// <summary>Set by the player's perks: 1.2 reloads 20 % faster.</summary>
+        public float PerkReloadSpeed { get; set; } = 1f;
 
         private void Awake()
         {

@@ -64,6 +64,7 @@ namespace ProjectOaza.Player
                 medkitBonus = inventory.Medkits.Bonus,
                 grenadeBonus = inventory.Grenades.GetBonus(inventory.Grenades.GetData(0)),
                 weapons = inventory.Weapons.Capture(),
+                perks = GetComponent<PlayerPerks>().Capture(),
                 defeatedBosses = GameManager.Instance.Save?.defeatedBosses ?? new List<string>(),
                 heardDialogues = GameManager.Instance.Save?.heardDialogues ?? new List<string>(),
                 killedEnemies = GameManager.Instance.Save?.killedEnemies ?? new List<string>(),
@@ -85,6 +86,8 @@ namespace ProjectOaza.Player
 
         private void Restore(SaveData save)
         {
+            // Perks first: they change the maximum health the saved health is clamped to.
+            GetComponent<PlayerPerks>().Restore(save.perks ?? new List<string>());
             inventory.Health.SetCurrent(save.health);
             inventory.SetBankedCells(save.cells);
             inventory.Weapons.Restore(save.weapons);

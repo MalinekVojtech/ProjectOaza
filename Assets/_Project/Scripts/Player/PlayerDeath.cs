@@ -1,5 +1,6 @@
 using System.Collections;
 using ProjectOaza.Combat;
+using ProjectOaza.Core;
 using UnityEngine;
 
 namespace ProjectOaza.Player
@@ -37,7 +38,11 @@ namespace ProjectOaza.Player
             }
 
             hiddenOnDeath.SetActive(false);
-            StartCoroutine(Restart());
+            // The arena shows its own results instead of loading a save.
+            if (!GameManager.Instance.IsArena)
+            {
+                StartCoroutine(Restart());
+            }
         }
 
         private IEnumerator Restart()

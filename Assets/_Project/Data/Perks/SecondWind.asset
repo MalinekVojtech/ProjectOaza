@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a3662de4a1d05c478f302839362e241, type: 3}
+  m_Name: SecondWind
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PerkData
+  displayName: Second Wind
+  description: One more dash before you need to catch your breath.
+  color: {r: 0.37254903, g: 0.7058824, b: 0.9019608, a: 1}
+  effect: 1
+  value: 0
+  maxStacks: 1
+  requires: {fileID: 11400000, guid: a52eb8eea6c657748aa967799e3fcc65, type: 2}
+  isOfferedFirst: 0
+  hint: 

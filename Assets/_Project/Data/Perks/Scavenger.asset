@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a3662de4a1d05c478f302839362e241, type: 3}
+  m_Name: Scavenger
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PerkData
+  displayName: Scavenger
+  description: Ammo boxes on the ground give 30 % more ammo.
+  color: {r: 0.60784316, g: 0.8980392, b: 0.39215687, a: 1}
+  effect: 4
+  value: 0.3
+  maxStacks: 1
+  requires: {fileID: 0}
+  isOfferedFirst: 0
+  hint: 

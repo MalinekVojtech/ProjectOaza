@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a3662de4a1d05c478f302839362e241, type: 3}
+  m_Name: Dash
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Player.PerkData
+  displayName: Dash
+  description: Space throws you a few steps forward. For a split second nothing can
+    hurt you.
+  color: {r: 0.37254903, g: 0.7058824, b: 0.9019608, a: 1}
+  effect: 0
+  value: 0
+  maxStacks: 1
+  requires: {fileID: 0}
+  isOfferedFirst: 1
+  hint: Space = dash. Nothing can hurt you at the start of a dash.

@@ -14,6 +14,11 @@ namespace ProjectOaza.Core
         [Tooltip("Time spent here does not count as play time.")]
         [SerializeField] private string menuScene = "MainMenu";
 
+        [Header("Arena")]
+        [Tooltip("The arena is always played on this difficulty.")]
+        [SerializeField] private DifficultyData arenaDifficulty;
+        [SerializeField, Range(0f, 24f)] private float arenaHour = 19.5f;
+
         public static GameManager Instance { get; private set; }
 
         public IReadOnlyList<DifficultyData> Difficulties => difficulties;
@@ -25,6 +30,12 @@ namespace ProjectOaza.Core
         /// <summary>Kept in memory between saves, so dying never takes the numbers back.</summary>
         public GameStats Stats { get; private set; }
 
+        /// <summary>
+        /// True during an arena run. The story save is then left alone: nothing is saved,
+        /// and it comes back when the player returns to the menu.
+        /// </summary>
+        public bool IsArena { get; private set; }
+
         private void Awake()
         {
             if (Instance != null)
@@ -35,12 +46,35 @@ namespace ProjectOaza.Core
 
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            SceneManager.sceneLoaded += OnSceneLoaded;
 
+            LoadStory();
+            GameSettings.Apply();
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                SceneManager.sceneLoaded -= OnSceneLoaded;
+            }
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (IsArena && scene.name == menuScene)
+            {
+                IsArena = false;
+                LoadStory();
+            }
+        }
+
+        private void LoadStory()
+        {
             Save = SaveFile.Load();
             Difficulty = FindDifficulty(Save?.difficulty);
             Stats = Save?.stats ?? new GameStats();
             WorldClock.Hours = Save?.timeOfDay ?? WorldClock.NewGameHour;
-            GameSettings.Apply();
         }
 
         private void Update()
@@ -54,11 +88,38 @@ namespace ProjectOaza.Core
 
         public void StartNewGame(DifficultyData difficulty)
         {
+            IsArena = false;
             Difficulty = difficulty;
             Save = null;
             Stats = new GameStats();
             WorldClock.Hours = WorldClock.NewGameHour;
             SceneManager.LoadScene(firstScene);
+        }
+
+        /// <summary>Starts a fresh arena run. The story save stays untouched on the disk.</summary>
+        public void StartArena(string scene)
+        {
+            IsArena = false;
+            EnterArena();
+            SceneManager.LoadScene(scene);
+        }
+
+        /// <summary>
+        /// Switches to arena rules without loading anything. The arena scene calls it too,
+        /// so it also works when the scene is opened straight from the editor.
+        /// </summary>
+        public void EnterArena()
+        {
+            if (IsArena)
+            {
+                return;
+            }
+
+            IsArena = true;
+            Save = null;
+            Difficulty = arenaDifficulty != null ? arenaDifficulty : defaultDifficulty;
+            Stats = new GameStats();
+            WorldClock.Hours = arenaHour;
         }
 
         public void LoadLastSave()
@@ -69,6 +130,11 @@ namespace ProjectOaza.Core
 
         public void WriteSave(SaveData data)
         {
+            if (IsArena)
+            {
+                return;
+            }
+
             data.difficulty = Difficulty.name;
             data.stats = Stats;
             Save = data;
@@ -83,7 +149,24 @@ namespace ProjectOaza.Core
         /// <summary>Written right away, so a boss stays dead even if the player dies before saving.</summary>
         public void MarkBossDefeated(string id)
         {
+            if (Save == null)
+            {
+                return;
+            }
+
             Save.defeatedBosses.Add(id);
+            WriteSave(Save);
+        }
+
+        /// <summary>Stores the picked perks in the save at once. Nothing happens in the arena.</summary>
+        public void RecordPerks(List<string> perks)
+        {
+            if (Save == null || IsArena)
+            {
+                return;
+            }
+
+            Save.perks = perks;
             WriteSave(Save);
         }
 
@@ -94,6 +177,11 @@ namespace ProjectOaza.Core
 
         public void MarkDialogueHeard(string id)
         {
+            if (Save == null)
+            {
+                return;
+            }
+
             Save.heardDialogues.Add(id);
             WriteSave(Save);
         }
@@ -116,7 +204,8 @@ namespace ProjectOaza.Core
         /// <summary>Things that happen once per playthrough, such as hints and hordes.</summary>
         public bool IsEventTriggered(string id)
         {
-            return Save != null && Save.triggeredEvents.Contains(id);
+            // The arena is for players who know the game: no tutorial hints there.
+            return IsArena || (Save != null && Save.triggeredEvents.Contains(id));
         }
 
         public void MarkEventTriggered(string id)

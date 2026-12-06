@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bac995d61dfe744f87b85243156fadc, type: 3}
+  m_Name: Arena
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Systems.ArenaData
+  enemies:
+  - prefab: {fileID: 3214113564151594301, guid: 2026176b02b825c4cb411ddeea3111d5, type: 3}
+    fromWave: 1
+    weight: 3
+  - prefab: {fileID: 3092593854413883847, guid: 4806a7bc1de752e4e85db823fe23a90a, type: 3}
+    fromWave: 1
+    weight: 2
+  - prefab: {fileID: 688466683127682590, guid: 9bf5bc3589f619843a571da519a0f825, type: 3}
+    fromWave: 2
+    weight: 2
+  - prefab: {fileID: 8262716535112117729, guid: 9c0e35f1113fa004c8a9f9f89317ee58, type: 3}
+    fromWave: 3
+    weight: 1
+  - prefab: {fileID: 5617924583904830682, guid: 24a91876bcd523147a6c2b82b467cd32, type: 3}
+    fromWave: 3
+    weight: 1
+  - prefab: {fileID: 7695089524123059412, guid: 3393638064feaab499b44b19ffd0b5cc, type: 3}
+    fromWave: 4
+    weight: 1
+  - prefab: {fileID: 4998344741160244430, guid: ad6c72a8a29fc0644b54509ccd827fcc, type: 3}
+    fromWave: 6
+    weight: 0.5
+  - prefab: {fileID: 2943630839114309266, guid: e1f40b02a34da1f4eafb81c47ec00254, type: 3}
+    fromWave: 7
+    weight: 1
+  - prefab: {fileID: 8616820256783764229, guid: 6f03e4be0a34aa34dbc2df1ed4714101, type: 3}
+    fromWave: 8
+    weight: 1
+  firstWaveCount: 6
+  extraPerWave: 3
+  maxAlive: 14
+  spawnInterval: 0.5
+  eliteChancePerWave: 0.025
+  maxEliteChance: 0.35
+  bossEvery: 5
+  bosses:
+  - {fileID: 7767760294670706099, guid: d71bde9400d4c7646a482f6350f2ff52, type: 3}
+  - {fileID: 4787733244921274143, guid: 06c8ab2f48a196e419f700e53813e723, type: 3}
+  - {fileID: 5058966129028341695, guid: 1cde2a0cd17c59c4daf5d5259e06c258, type: 3}
+  modifiers:
+  - {fileID: 11400000, guid: 7f29006cc07de574dba1ab5baa6fd698, type: 2}
+  - {fileID: 11400000, guid: 859305e297b5e354f87609295789c377, type: 2}
+  - {fileID: 11400000, guid: f54761b070ad04b4b9e7b7fead6cedb5, type: 2}
+  - {fileID: 11400000, guid: 7bef82196001ede4fba2e15ac3d99cef, type: 2}
+  - {fileID: 11400000, guid: d718c46ad03d0a44d809a03e5e4cbe41, type: 2}
+  modifiersFromWave: 3
+  modifierChance: 0.35
+  firstBreak: 6
+  breakTime: 12
+  minSpawnDistance: 16
+  maxSpawnDistance: 28
+  weapons:
+  - {fileID: 11400000, guid: 9cdc883b4a5618a4994288264b7e4fd8, type: 2}
+  - {fileID: 11400000, guid: e7bc62bc9cf772e4f99f6523e894adf7, type: 2}
+  - {fileID: 11400000, guid: 89870850ab6fef24ba1af937baf4def2, type: 2}
+  - {fileID: 11400000, guid: 0fc182baee895d2439c73b582bb7c557, type: 2}
+  - {fileID: 11400000, guid: c69c3e1b9c1fafd44a61c3aeac9e31dd, type: 2}
+  grenade: {fileID: 11400000, guid: fd878382165145c4b96e8a0b3eef511c, type: 2}
+  startGrenades: 1
+  startMedkits: 1
+  rewardAmmoBoxes: 2
+  rewardMedkits: 1
+  rewardGrenades: 1
+  rewardHealing: 25

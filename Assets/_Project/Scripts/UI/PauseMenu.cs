@@ -68,7 +68,9 @@ namespace ProjectOaza.UI
 
         private void Open()
         {
-            lastSaveText.text = $"Last save: {DescribeLastSave()}";
+            lastSaveText.text = GameManager.Instance.IsArena
+                ? "Arena run - nothing is saved"
+                : $"Last save: {DescribeLastSave()}";
             SetOpen(true);
         }
 
@@ -140,7 +142,7 @@ namespace ProjectOaza.UI
 
         private static string DescribeLastSave()
         {
-            long ticks = GameManager.Instance.Save.savedAt;
+            long ticks = GameManager.Instance.Save?.savedAt ?? 0;
             if (ticks == 0)
             {
                 return "unknown";

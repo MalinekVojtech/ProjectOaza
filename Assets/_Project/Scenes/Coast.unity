@@ -32402,7 +32402,6 @@ MonoBehaviour:
   hints:
   - Move with WASD and aim with the mouse.
   - Left mouse button attacks. The bat never runs out of ammo.
-  - Space = dash. Nothing can hurt you during a dash.
   - Press 2 for the pistol and 1 for the bat. R reloads.
   - G throws a grenade, H uses a medkit.
   - E talks to people and opens doors. The mouse wheel zooms the camera.

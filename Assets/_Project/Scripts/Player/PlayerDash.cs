@@ -25,7 +25,10 @@ namespace ProjectOaza.Player
         [Header("Limits")]
         [Tooltip("Only the start of the dash dodges damage.")]
         [SerializeField, Min(0f)] private float invulnerabilityDuration = 0.14f;
-        [SerializeField, Min(1)] private int maxCharges = 2;
+        [Tooltip("Charges right after the dash is unlocked. Perks can add more.")]
+        [SerializeField, Min(1)] private int maxCharges = 1;
+        [Tooltip("Off in the real game: the dash is a perk picked after the first boss.")]
+        [SerializeField] private bool unlockedByDefault;
         [Tooltip("Seconds to get one charge back.")]
         [SerializeField, Min(0.01f)] private float rechargeTime = 2.6f;
         [Tooltip("Shortest time between two dashes.")]
@@ -46,6 +49,7 @@ namespace ProjectOaza.Player
         private float rechargeTimer;
         private float intervalTimer;
         private float recoveryTimer;
+        private int extraCharges;
 
         /// <summary>Current charges, maximum charges.</summary>
         public event Action<int, int> ChargesChanged;
@@ -54,7 +58,10 @@ namespace ProjectOaza.Player
         public event Action<Vector3> Dashed;
 
         public int Charges { get; private set; }
-        public int MaxCharges => maxCharges;
+        /// <summary>Zero while the dash is locked.</summary>
+        public int MaxCharges => IsUnlocked ? maxCharges + extraCharges : 0;
+        public bool IsUnlocked { get; private set; }
+        public bool IsUnlockedByDefault => unlockedByDefault;
         public bool IsDashing { get; private set; }
         public bool IsInvulnerable => invulnerabilityTimer > 0f;
 
@@ -65,7 +72,7 @@ namespace ProjectOaza.Player
         public Vector3 Direction => direction;
 
         /// <summary>How far the last charge is recharged, from 0 to 1.</summary>
-        public float RechargeProgress => Charges >= maxCharges ? 1f : rechargeTimer / rechargeTime;
+        public float RechargeProgress => Charges >= MaxCharges ? 1f : rechargeTimer / rechargeTime;
 
         private void Awake()
         {
@@ -73,7 +80,8 @@ namespace ProjectOaza.Player
             input = GetComponent<PlayerInputReader>();
             normalLayer = gameObject.layer;
             dashLayer = LayerMask.NameToLayer(DashLayerName);
-            Charges = maxCharges;
+            IsUnlocked = unlockedByDefault;
+            Charges = MaxCharges;
             direction = transform.forward;
         }
 
@@ -100,6 +108,14 @@ namespace ProjectOaza.Player
             UpdateRecharge();
         }
 
+        /// <summary>Turns the dash on or off and sets the charges added by perks. Refills the charges.</summary>
+        public void SetUnlocked(bool isUnlocked, int extra)
+        {
+            IsUnlocked = isUnlocked;
+            extraCharges = extra;
+            SetCharges(MaxCharges);
+        }
+
         float IDamageModifier.GetDamageMultiplier(DamageInfo damage)
         {
             return IsInvulnerable ? 0f : 1f;
@@ -107,7 +123,7 @@ namespace ProjectOaza.Player
 
         private void TryDash()
         {
-            if (IsDashing || Charges <= 0 || intervalTimer > 0f || Time.timeScale <= 0f)
+            if (!IsUnlocked || IsDashing || Charges <= 0 || intervalTimer > 0f || Time.timeScale <= 0f)
             {
                 return;
             }
@@ -174,7 +190,7 @@ namespace ProjectOaza.Player
 
         private void UpdateRecharge()
         {
-            if (Charges >= maxCharges)
+            if (Charges >= MaxCharges)
             {
                 rechargeTimer = 0f;
                 return;
@@ -191,7 +207,7 @@ namespace ProjectOaza.Player
         private void SetCharges(int value)
         {
             Charges = value;
-            ChargesChanged?.Invoke(Charges, maxCharges);
+            ChargesChanged?.Invoke(Charges, MaxCharges);
         }
     }
 }
