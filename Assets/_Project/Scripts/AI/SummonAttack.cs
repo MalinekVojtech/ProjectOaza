@@ -10,12 +10,16 @@ namespace ProjectOaza.AI
         private const float SampleDistance = 3f;
 
         [SerializeField] private Enemy minionPrefab;
+        [Tooltip("Calls help only below the enraged health of the attack data, as a second phase of the fight.")]
+        [SerializeField] private bool onlyWhenEnraged;
 
         private readonly List<Enemy> minions = new List<Enemy>();
 
+        private bool IsEnraged => Enemy.Health.Current < Enemy.Health.Max * Data.EnragedHealth;
+
         public override bool CanReachTarget()
         {
-            if (!base.CanReachTarget())
+            if (!base.CanReachTarget() || (onlyWhenEnraged && !IsEnraged))
             {
                 return false;
             }
@@ -37,7 +41,10 @@ namespace ProjectOaza.AI
                 if (NavMesh.SamplePosition(
                         transform.position + offset, out NavMeshHit hit, SampleDistance, NavMesh.AllAreas))
                 {
-                    minions.Add(Instantiate(minionPrefab, hit.position, transform.rotation));
+                    Enemy minion = Instantiate(minionPrefab, hit.position, transform.rotation);
+                    // Called to the fight, so they go for the player even when spawned far away.
+                    minion.HuntOnStart();
+                    minions.Add(minion);
                 }
             }
         }

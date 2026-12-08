@@ -8,7 +8,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/MainMenu.unity
     guid: e2a88f9805a53364f93dd9a0a5c66440
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Project/Scenes/MovementSandbox.unity
     guid: eb0154f26f1b59a44aa845fa13a10c3d
   - enabled: 1
@@ -16,13 +16,13 @@ EditorBuildSettings:
     guid: cc1a8632f5a41f245afa1d8673b45caf
   - enabled: 1
     path: Assets/_Project/Scenes/Coast.unity
-    guid: 5c2430f36ee6ba7448a8418d63bf5ad8
+    guid: 53e36fb1993af934b8e5c1871bca6b57
   - enabled: 1
     path: Assets/_Project/Scenes/Village.unity
     guid: e732a473413e974489530cddf3b58c1c
   - enabled: 1
     path: Assets/_Project/Scenes/City.unity
-    guid: 4508fa027b259634b8b089b6e0e32f53
+    guid: 948307f394bc7bd4b940a9bc6c7700c8
   - enabled: 1
     path: Assets/_Project/Scenes/MilitaryBase.unity
     guid: 03701f6860c87c844b2d966666d35d6e
@@ -31,10 +31,10 @@ EditorBuildSettings:
     guid: 0d7223814fa41f84fb950d8c4cf4b77f
   - enabled: 1
     path: Assets/_Project/Scenes/ArenaCity.unity
-    guid: 00000000000000000000000000000000
+    guid: 2fb8e16e5afce654f9a47b2812b27948
   - enabled: 1
     path: Assets/_Project/Scenes/ArenaBase.unity
-    guid: 00000000000000000000000000000000
+    guid: 6cb8a2f28a182e54493c029b449bce15
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

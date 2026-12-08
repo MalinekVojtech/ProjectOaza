@@ -17,6 +17,7 @@ namespace ProjectOaza.AI
         private const string PlayerTag = "Player";
         private const float StaggerDecayPerSecond = 4f;
         private const float TurnSpeed = 360f;
+        private const float TargetSearchInterval = 0.5f;
 
         [SerializeField] private EnemyData data;
 
@@ -26,6 +27,8 @@ namespace ProjectOaza.AI
         private EnemyAttack[] attacks;
         private float staggerBuildup;
         private bool isHuntingOnStart;
+        private HealthSystem target;
+        private float nextTargetSearch;
 
         /// <summary>Never gives up the chase, however far the player runs. Used in the arena.</summary>
         public bool IsRelentless { get; set; }
@@ -43,7 +46,25 @@ namespace ProjectOaza.AI
         public NavMeshAgent Agent { get; private set; }
         public HealthSystem Health { get; private set; }
         public EnemyAnimator Animator { get; private set; }
-        public HealthSystem Target { get; private set; }
+
+        /// <summary>
+        /// The player. Searched again until found: the player is hidden during the new game intro,
+        /// exactly when enemies from spawners look for them for the first time.
+        /// </summary>
+        public HealthSystem Target
+        {
+            get
+            {
+                if (target == null && Time.time >= nextTargetSearch)
+                {
+                    nextTargetSearch = Time.time + TargetSearchInterval;
+                    GameObject player = GameObject.FindGameObjectWithTag(PlayerTag);
+                    target = player != null ? player.GetComponent<HealthSystem>() : null;
+                }
+
+                return target;
+            }
+        }
 
         /// <summary>The attack chosen by <see cref="TrySelectAttack"/>.</summary>
         public EnemyAttack Attack { get; private set; }
@@ -118,9 +139,6 @@ namespace ProjectOaza.AI
 
         private void Start()
         {
-            GameObject player = GameObject.FindGameObjectWithTag(PlayerTag);
-            Target = player != null ? player.GetComponent<HealthSystem>() : null;
-
             Home = transform.position;
             Health.SetMax(data.MaxHealth);
             Agent.speed = data.MoveSpeed * GameManager.Instance.Difficulty.EnemySpeedMultiplier;

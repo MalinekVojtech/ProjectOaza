@@ -17,10 +17,10 @@ MonoBehaviour:
   description: The bat I brought from the boat. Quiet, never runs out, and knocks
     the dead back a step. My best friend on this island.
   slot: 1
-  damage: 35
+  damage: 28
   range: 2.2
-  knockback: 8
-  attackInterval: 0.5
+  knockback: 5
+  attackInterval: 0.65
   isAutomatic: 1
   upgradeBonus: 0.2
   maxUpgradeLevel: 3

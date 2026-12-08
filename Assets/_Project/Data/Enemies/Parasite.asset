@@ -19,7 +19,7 @@ MonoBehaviour:
   tip: When it crouches, step aside. It is helpless for a moment after landing.
   isBoss: 0
   voice: {fileID: 11400000, guid: c3d6ca551d271f448aae6223db272515, type: 2}
-  maxHealth: 55
+  maxHealth: 110
   moveSpeed: 4.2
   corpseDuration: 8
   detectionRange: 17

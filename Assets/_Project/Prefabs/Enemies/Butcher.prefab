@@ -1290,6 +1290,7 @@ GameObject:
   - component: {fileID: 8501313463532179467}
   - component: {fileID: 1211469486804678656}
   - component: {fileID: 4733636671174428109}
+  - component: {fileID: 4633367083130690630}
   - component: {fileID: 7626040418676666841}
   - component: {fileID: 9083563221044911550}
   - component: {fileID: 6044755902855727029}
@@ -1475,6 +1476,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootDropper
   lootTable: {fileID: 11400000, guid: 777c0ca639cddc049bb0e3403831f6c0, type: 2}
   nightMultiplier: 1.5
+--- !u!114 &4633367083130690630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5512523832942140438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b358e46d7b1d624ab024d2001c15980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.SummonAttack
+  data: {fileID: 11400000, guid: 69188199fd1733246a1b3d5d69fd702a, type: 2}
+  minionPrefab: {fileID: 3214113564151594301, guid: 2026176b02b825c4cb411ddeea3111d5, type: 3}
+  onlyWhenEnraged: 1
 --- !u!114 &7626040418676666841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1517,6 +1533,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.BossProgress
   defeatDialogue: {fileID: 11400000, guid: baf5757c877a51b46b18f88cdc3b0aca, type: 2}
+  givesPerk: 1
 --- !u!114 &1426582352235286530
 MonoBehaviour:
   m_ObjectHideFlags: 0
