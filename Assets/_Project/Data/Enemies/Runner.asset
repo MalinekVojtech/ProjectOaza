@@ -20,7 +20,7 @@ MonoBehaviour:
     finishes them.
   isBoss: 0
   voice: {fileID: 11400000, guid: a7837db24eca40045a49f84b7b44587f, type: 2}
-  maxHealth: 35
+  maxHealth: 60
   moveSpeed: 5
   corpseDuration: 8
   detectionRange: 18

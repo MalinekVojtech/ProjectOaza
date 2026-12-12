@@ -94,13 +94,25 @@ namespace ProjectOaza.UI
         /// <summary>Back from the settings or the journal.</summary>
         private void OnSettingsClosed()
         {
-            // Escape closes the whole pause menu, the settings with it.
+            // Closing the whole pause menu hides the settings too: the list stays hidden then.
             panel.SetActive(Time.timeScale == 0f);
         }
 
+        /// <summary>Escape does what the Back button on screen does, one step at a time.</summary>
         private void OnCancel(InputAction.CallbackContext context)
         {
-            Close();
+            if (settings.gameObject.activeSelf)
+            {
+                settings.Close();
+            }
+            else if (journal.gameObject.activeSelf)
+            {
+                journal.Close();
+            }
+            else
+            {
+                Close();
+            }
         }
 
         private void SetOpen(bool isOpen)

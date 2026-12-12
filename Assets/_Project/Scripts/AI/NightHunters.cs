@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using ProjectOaza.Core;
 using ProjectOaza.Player;
-using ProjectOaza.Systems;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -14,8 +13,6 @@ namespace ProjectOaza.AI
     public sealed class NightHunters : MonoBehaviour
     {
         private const string PlayerTag = "Player";
-        private const int PlaceAttempts = 12;
-        private const float SampleDistance = 3f;
 
         [SerializeField] private SpawnTable table;
         [Tooltip("Seconds between two hunters.")]
@@ -28,7 +25,7 @@ namespace ProjectOaza.AI
         [SerializeField, Min(0f)] private float safeRadius = 20f;
 
         private readonly List<Enemy> alive = new List<Enemy>();
-        private readonly List<Transform> safehouses = new List<Transform>();
+        private List<Transform> safehouses;
         private NavMeshPath path;
         private Transform player;
         private PlayerInputReader input;
@@ -40,10 +37,7 @@ namespace ProjectOaza.AI
             GameObject playerObject = GameObject.FindGameObjectWithTag(PlayerTag);
             player = playerObject.transform;
             input = playerObject.GetComponent<PlayerInputReader>();
-            foreach (ShopTerminal shop in FindObjectsByType<ShopTerminal>(FindObjectsSortMode.None))
-            {
-                safehouses.Add(shop.transform);
-            }
+            safehouses = OffscreenSpawn.FindSafehouses();
 
             timer = interval;
         }
@@ -73,42 +67,21 @@ namespace ProjectOaza.AI
 
         private bool IsNearSafehouse()
         {
-            foreach (Transform safehouse in safehouses)
-            {
-                if ((safehouse.position - player.position).sqrMagnitude < safeRadius * safeRadius)
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            return OffscreenSpawn.IsNearAny(safehouses, player.position, safeRadius);
         }
 
         private void TrySpawn()
         {
-            for (int i = 0; i < PlaceAttempts; i++)
+            if (!OffscreenSpawn.TryFindPoint(player.position, distance, path, out Vector3 point))
             {
-                Vector2 direction = Random.insideUnitCircle.normalized;
-                float range = Random.Range(distance.x, distance.y);
-                Vector3 point = player.position + new Vector3(direction.x, 0f, direction.y) * range;
-
-                // The hunter must be able to walk to the player, not stand behind a wall or in the sea.
-                if (!NavMesh.SamplePosition(point, out NavMeshHit hit, SampleDistance, NavMesh.AllAreas)
-                    || !NavMesh.CalculatePath(hit.position, player.position, NavMesh.AllAreas, path)
-                    || path.status != NavMeshPathStatus.PathComplete)
-                {
-                    continue;
-                }
-
-                Quaternion rotation = Quaternion.LookRotation(player.position - hit.position);
-                rotation = Quaternion.Euler(0f, rotation.eulerAngles.y, 0f);
-                Enemy enemy = Instantiate(table.PickRandom(), hit.position, rotation, transform);
-                enemy.HuntOnStart();
-                // A hunter that lost the player would wander far away and block the next one from coming.
-                enemy.IsRelentless = true;
-                alive.Add(enemy);
                 return;
             }
+
+            Enemy enemy = Instantiate(table.PickRandom(), point, OffscreenSpawn.Facing(point, player.position), transform);
+            enemy.HuntOnStart();
+            // A hunter that lost the player would wander far away and block the next one from coming.
+            enemy.IsRelentless = true;
+            alive.Add(enemy);
         }
     }
 }

@@ -1,6 +1,7 @@
 using ProjectOaza.Core;
 using ProjectOaza.Systems;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace ProjectOaza.UI
 {
@@ -26,6 +27,30 @@ namespace ProjectOaza.UI
         [SerializeField] private ListButton arenaBackButton;
         [Tooltip("Hidden while the settings are open.")]
         [SerializeField] private GameObject menuPanel;
+
+        private GameInputActions actions;
+
+        private void Awake()
+        {
+            actions = new GameInputActions();
+        }
+
+        private void OnEnable()
+        {
+            actions.UI.Cancel.performed += OnCancel;
+            actions.UI.Cancel.Enable();
+        }
+
+        private void OnDisable()
+        {
+            actions.UI.Cancel.performed -= OnCancel;
+            actions.UI.Cancel.Disable();
+        }
+
+        private void OnDestroy()
+        {
+            actions.Dispose();
+        }
 
         private void Start()
         {
@@ -84,6 +109,23 @@ namespace ProjectOaza.UI
             arenaBackButton.Show("Back", "", true);
             arenaBackButton.Clicked += CloseArena;
             arenaPanel.SetActive(false);
+        }
+
+        /// <summary>Escape does what the Back button of the open screen does.</summary>
+        private void OnCancel(InputAction.CallbackContext context)
+        {
+            if (settings.gameObject.activeSelf)
+            {
+                settings.Close();
+            }
+            else if (journal.gameObject.activeSelf)
+            {
+                journal.Close();
+            }
+            else if (arenaPanel.activeSelf)
+            {
+                CloseArena();
+            }
         }
 
         private void OpenArena()
