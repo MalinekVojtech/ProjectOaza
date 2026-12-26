@@ -63,7 +63,7 @@ namespace ProjectOaza.AI
             float multiplier = GameManager.Instance.Difficulty.EnemyCountMultiplier;
             int limit = Mathf.Max(1, Mathf.RoundToInt(maxAlive * multiplier));
             int budget = Mathf.RoundToInt(killBudget * multiplier);
-            if (alive.Count < limit && kills < budget && input.enabled && !IsBossFighting()
+            if (alive.Count < limit && kills < budget && input.enabled && !OffscreenSpawn.IsBossFighting()
                 && !OffscreenSpawn.IsNearAny(safehouses, player.position, safeRadius))
             {
                 TrySpawn();
@@ -82,20 +82,6 @@ namespace ProjectOaza.AI
                     Destroy(enemy.gameObject);
                 }
             }
-        }
-
-        /// <summary>A boss fight is its own encounter: nobody wanders in to join it.</summary>
-        private static bool IsBossFighting()
-        {
-            foreach (Enemy enemy in Enemy.Active)
-            {
-                if (enemy.Data.IsBoss && enemy.IsFighting)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private void TrySpawn()

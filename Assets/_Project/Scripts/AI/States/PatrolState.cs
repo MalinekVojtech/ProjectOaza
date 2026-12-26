@@ -3,13 +3,17 @@ using UnityEngine.AI;
 
 namespace ProjectOaza.AI
 {
-    /// <summary>Shuffles slowly to a random spot near home, then rests in <see cref="IdleState"/> again.</summary>
+    /// <summary>
+    /// Shuffles slowly from spot to spot around home. Often walks on to the next spot right away,
+    /// otherwise rests in <see cref="IdleState"/> again.
+    /// </summary>
     public sealed class PatrolState : IState
     {
-        private const int Tries = 6;
+        private const int Tries = 8;
         private const float SampleDistance = 2f;
         private const float ArriveDistance = 0.6f;
-        private const float MaxWalkTime = 12f;
+        private const float MaxWalkTime = 14f;
+        private const float MinStep = 0.35f;
 
         private readonly Enemy enemy;
         private float normalSpeed;
@@ -24,14 +28,8 @@ namespace ProjectOaza.AI
         {
             normalSpeed = enemy.Agent.speed;
             enemy.Agent.speed = normalSpeed * enemy.Data.PatrolSpeedMultiplier;
-            walkTimer = MaxWalkTime;
             enemy.Animator.PlayLocomotion();
-            if (enemy.Agent.isOnNavMesh && TryPickPoint(out Vector3 point))
-            {
-                enemy.Agent.isStopped = false;
-                enemy.Agent.SetDestination(point);
-            }
-            else
+            if (!TryWalkToNextSpot())
             {
                 walkTimer = 0f;
             }
@@ -41,14 +39,20 @@ namespace ProjectOaza.AI
         {
             if (enemy.CanSeeTarget)
             {
-                enemy.ChangeState(enemy.ChaseState);
+                enemy.Notice();
                 return;
             }
 
             walkTimer -= Time.deltaTime;
             bool hasArrived = !enemy.Agent.isOnNavMesh
                               || (!enemy.Agent.pathPending && enemy.Agent.remainingDistance <= ArriveDistance);
-            if (hasArrived || walkTimer <= 0f)
+            if (!hasArrived && walkTimer > 0f)
+            {
+                return;
+            }
+
+            bool walksOn = hasArrived && Random.value < enemy.Data.PatrolChainChance;
+            if (!walksOn || !TryWalkToNextSpot())
             {
                 enemy.ChangeState(enemy.IdleState);
             }
@@ -66,14 +70,30 @@ namespace ProjectOaza.AI
             enemy.Agent.velocity = Vector3.zero;
         }
 
+        private bool TryWalkToNextSpot()
+        {
+            walkTimer = MaxWalkTime;
+            if (!enemy.Agent.isOnNavMesh || !TryPickPoint(out Vector3 point))
+            {
+                return false;
+            }
+
+            enemy.Agent.isStopped = false;
+            enemy.Agent.SetDestination(point);
+            return true;
+        }
+
+        /// <summary>A spot around home, not right next to where the enemy already stands.</summary>
         private bool TryPickPoint(out Vector3 point)
         {
             float radius = enemy.Data.PatrolRadius;
+            float minStepSqr = radius * MinStep * radius * MinStep;
             for (int i = 0; i < Tries; i++)
             {
                 Vector2 offset = Random.insideUnitCircle * radius;
                 Vector3 candidate = enemy.Home + new Vector3(offset.x, 0f, offset.y);
-                if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, SampleDistance, NavMesh.AllAreas))
+                if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, SampleDistance, NavMesh.AllAreas)
+                    && (hit.position - enemy.transform.position).sqrMagnitude >= minStepSqr)
                 {
                     point = hit.position;
                     return true;

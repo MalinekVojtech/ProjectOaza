@@ -18,6 +18,8 @@ namespace ProjectOaza.AI
         private const float StaggerDecayPerSecond = 4f;
         private const float TurnSpeed = 360f;
         private const float TargetSearchInterval = 0.5f;
+        private const float MaxFlankAngle = 55f;
+        private static readonly Vector2 AllyReactionDelay = new Vector2(0.2f, 0.8f);
 
         [SerializeField] private EnemyData data;
 
@@ -29,6 +31,7 @@ namespace ProjectOaza.AI
         private bool isHuntingOnStart;
         private HealthSystem target;
         private float nextTargetSearch;
+        private float pendingAlertTime = -1f;
 
         /// <summary>Never gives up the chase, however far the player runs. Used in the arena.</summary>
         public bool IsRelentless { get; set; }
@@ -73,6 +76,7 @@ namespace ProjectOaza.AI
         public PatrolState PatrolState { get; private set; }
         public ChaseState ChaseState { get; private set; }
         public AttackState AttackState { get; private set; }
+        public SearchState SearchState { get; private set; }
         public StaggerState StaggerState { get; private set; }
         public DeadState DeadState { get; private set; }
 
@@ -85,14 +89,31 @@ namespace ProjectOaza.AI
         public bool IsStaggered => stateMachine.Current == StaggerState;
         public bool IsFighting => HasLivingTarget && !Health.IsDead && !IsCalm;
 
-        /// <summary>Has not noticed the player: standing around or on patrol.</summary>
-        public bool IsCalm => stateMachine.Current == IdleState || stateMachine.Current == PatrolState;
+        /// <summary>Does not know where the player is: standing around, on patrol or searching.</summary>
+        public bool IsCalm => stateMachine.Current == IdleState || stateMachine.Current == PatrolState
+                              || stateMachine.Current == SearchState;
+
+        /// <summary>
+        /// How sharp the senses are right now. Set by the states: lower while feeding, higher while searching.
+        /// </summary>
+        public float SenseMultiplier { get; set; } = 1f;
 
         /// <summary>The player is alive and close enough to be noticed.</summary>
-        public bool CanSeeTarget => HasLivingTarget && ToTarget.magnitude <= data.DetectionRange;
+        public bool CanSeeTarget => HasLivingTarget && ToTarget.magnitude <= data.DetectionRange * SenseMultiplier;
 
-        /// <summary>Where the enemy stood when the scene started. Patrols stay around it.</summary>
-        public Vector3 Home { get; private set; }
+        /// <summary>
+        /// The area the enemy patrols. Starts where it was spawned and moves to where it last searched,
+        /// so an enemy that lost the player stays around there instead of walking back.
+        /// </summary>
+        public Vector3 Home { get; set; }
+
+        /// <summary>Where the player was last seen during a chase.</summary>
+        public Vector3 LastKnownTargetPosition { get; set; }
+
+        /// <summary>
+        /// Each enemy comes in at its own angle, so a group spreads around the player instead of queuing.
+        /// </summary>
+        public float FlankAngle { get; private set; }
         public bool HasLivingTarget => Target != null && !Target.IsDead;
 
         /// <summary>Horizontal offset from the enemy to the player.</summary>
@@ -118,7 +139,9 @@ namespace ProjectOaza.AI
             ChaseState = new ChaseState(this);
             AttackState = new AttackState(this);
             StaggerState = new StaggerState(this);
+            SearchState = new SearchState(this);
             DeadState = new DeadState(this);
+            FlankAngle = UnityEngine.Random.Range(-MaxFlankAngle, MaxFlankAngle);
         }
 
         private void OnEnable()
@@ -158,6 +181,12 @@ namespace ProjectOaza.AI
         private void Update()
         {
             staggerBuildup = Mathf.Max(0f, staggerBuildup - StaggerDecayPerSecond * Time.deltaTime);
+            if (pendingAlertTime >= 0f && Time.time >= pendingAlertTime)
+            {
+                pendingAlertTime = -1f;
+                Alert();
+            }
+
             stateMachine.Tick();
         }
 
@@ -204,6 +233,50 @@ namespace ProjectOaza.AI
             }
         }
 
+        /// <summary>
+        /// The enemy itself noticed the player: it goes after them and calm allies close by follow a moment later.
+        /// Allies do not pass it on, so one zombie cannot wake up the whole map.
+        /// </summary>
+        public void Notice()
+        {
+            if (!IsCalm || !HasLivingTarget)
+            {
+                return;
+            }
+
+            ChangeState(ChaseState);
+            float radius = data.AllyAlertRadius;
+            if (radius <= 0f)
+            {
+                return;
+            }
+
+            foreach (Enemy ally in active)
+            {
+                bool isClose = (ally.transform.position - transform.position).sqrMagnitude <= radius * radius;
+                if (ally != this && ally.IsCalm && isClose)
+                {
+                    ally.QueueAlert(UnityEngine.Random.Range(AllyReactionDelay.x, AllyReactionDelay.y));
+                }
+            }
+        }
+
+        /// <summary>Alerts the enemy after a short reaction time.</summary>
+        public void QueueAlert(float delay)
+        {
+            if (pendingAlertTime < 0f)
+            {
+                pendingAlertTime = Time.time + delay;
+            }
+        }
+
+        /// <summary>Goes to look around a place: where the player was lost, or where a noise came from.</summary>
+        public void Search(Vector3 point)
+        {
+            SearchState.SetPoint(point);
+            ChangeState(SearchState);
+        }
+
         public void FaceTarget()
         {
             Vector3 direction = ToTarget;
@@ -231,15 +304,24 @@ namespace ProjectOaza.AI
             }
             else
             {
-                Alert();
+                Notice();
             }
         }
 
         private void OnNoise(Vector3 position, float radius)
         {
-            if ((position - transform.position).sqrMagnitude <= radius * radius)
+            float distanceSqr = (position - transform.position).sqrMagnitude;
+            if (distanceSqr <= radius * radius)
             {
                 Alert();
+                return;
+            }
+
+            // Farther away it only heard something, so it comes to look. Bosses keep to their arena.
+            float hearing = radius * data.NoiseInvestigateMultiplier;
+            if (IsCalm && !data.IsBoss && distanceSqr <= hearing * hearing)
+            {
+                Search(position);
             }
         }
 

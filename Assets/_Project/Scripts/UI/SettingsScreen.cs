@@ -10,6 +10,8 @@ namespace ProjectOaza.UI
         [SerializeField] private OptionRow resolutionRow;
         [SerializeField] private OptionRow fullscreenRow;
         [SerializeField] private OptionRow qualityRow;
+        [SerializeField] private OptionRow renderScaleRow;
+        [SerializeField] private OptionRow showFpsRow;
         [SerializeField] private OptionRow shakeRow;
         [SerializeField] private OptionRow damageNumbersRow;
         [SerializeField] private OptionRow masterVolumeRow;
@@ -26,6 +28,9 @@ namespace ProjectOaza.UI
             fullscreenRow.Stepped += _ => GameSettings.Fullscreen = !GameSettings.Fullscreen;
             qualityRow.Stepped += step =>
                 GameSettings.Quality = Wrap(GameSettings.Quality + step, QualitySettings.names.Length);
+            renderScaleRow.Stepped += step => GameSettings.RenderScaleIndex =
+                Wrap(GameSettings.RenderScaleIndex + step, GameSettings.RenderScaleChoiceCount);
+            showFpsRow.Stepped += _ => GameSettings.ShowFps = !GameSettings.ShowFps;
             shakeRow.Stepped += _ => GameSettings.CameraShake = !GameSettings.CameraShake;
             damageNumbersRow.Stepped += _ => GameSettings.DamageNumbers = !GameSettings.DamageNumbers;
             masterVolumeRow.Stepped += step => GameSettings.MasterVolume = StepVolume(GameSettings.MasterVolume, step);
@@ -35,7 +40,7 @@ namespace ProjectOaza.UI
 
             OptionRow[] rows =
             {
-                resolutionRow, fullscreenRow, qualityRow, shakeRow, damageNumbersRow,
+                resolutionRow, fullscreenRow, qualityRow, renderScaleRow, showFpsRow, shakeRow, damageNumbersRow,
                 masterVolumeRow, musicVolumeRow, effectsVolumeRow
             };
             foreach (OptionRow row in rows)
@@ -76,6 +81,8 @@ namespace ProjectOaza.UI
             resolutionRow.Show("Resolution", resolution);
             fullscreenRow.Show("Fullscreen", OnOff(GameSettings.Fullscreen));
             qualityRow.Show("Graphics quality", QualitySettings.names[GameSettings.Quality]);
+            renderScaleRow.Show("Render scale", GameSettings.RenderScaleName);
+            showFpsRow.Show("Show FPS", OnOff(GameSettings.ShowFps));
             shakeRow.Show("Camera shake", OnOff(GameSettings.CameraShake));
             damageNumbersRow.Show("Damage numbers", OnOff(GameSettings.DamageNumbers));
             masterVolumeRow.Show("Master volume", Percent(GameSettings.MasterVolume));

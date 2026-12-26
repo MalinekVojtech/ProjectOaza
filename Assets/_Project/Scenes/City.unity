@@ -46607,7 +46607,7 @@ MonoBehaviour:
     dialogueHeard: {fileID: 0}
   - text: Get the keycard from the lab under the city
     target: {fileID: 1329353972}
-    bossDefeated: {fileID: 0}
+    bossDefeated: {fileID: 11400000, guid: db5d8dbe070be0a4abe2cdbd497f78bc, type: 2}
     weaponOwned: {fileID: 0}
     dialogueHeard: {fileID: 0}
   - text: Open the gate to the military base
@@ -108041,6 +108041,60 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6854085316166886313, guid: 11fd1a6071084f74ba0cf2a1349a787e, type: 3}
   m_PrefabInstance: {fileID: 2039060696}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2041672114
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2041672116}
+  - component: {fileID: 2041672115}
+  m_Layer: 0
+  m_Name: RandomHordes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2041672115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041672114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1626b0af9f33a345b1a69766309059e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.RandomHordes
+  table: {fileID: 11400000, guid: 82b22a33c10c88646a57d52ae4c16057, type: 2}
+  interval: {x: 150, y: 240}
+  firstDelay: {x: 90, y: 150}
+  size: {x: 6, y: 9}
+  distance: {x: 30, y: 38}
+  spreadRadius: 4
+  spawnInterval: 0.35
+  safeRadius: 25
+  aliveShareToWait: 0.5
+  warning: A horde is coming!
+--- !u!4 &2041672116
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041672114}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2044457010
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -113043,3 +113097,4 @@ SceneRoots:
   - {fileID: 1122036342}
   - {fileID: 1420522195}
   - {fileID: 1916518155}
+  - {fileID: 2041672116}

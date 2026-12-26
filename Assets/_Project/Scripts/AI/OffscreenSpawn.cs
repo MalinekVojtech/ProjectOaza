@@ -61,6 +61,20 @@ namespace ProjectOaza.AI
             return false;
         }
 
+        /// <summary>A boss fight is its own encounter: nobody wanders in to join it.</summary>
+        public static bool IsBossFighting()
+        {
+            foreach (Enemy enemy in Enemy.Active)
+            {
+                if (enemy.Data.IsBoss && enemy.IsFighting)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>Yaw-only rotation from <paramref name="from"/> towards <paramref name="to"/>.</summary>
         public static Quaternion Facing(Vector3 from, Vector3 to)
         {

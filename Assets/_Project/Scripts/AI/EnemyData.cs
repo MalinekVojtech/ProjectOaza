@@ -35,6 +35,22 @@ namespace ProjectOaza.AI
         [SerializeField, Range(0.1f, 1f)] private float patrolSpeedMultiplier = 0.4f;
         [Tooltip("Seconds it stands still between two walks (random between x and y).")]
         [SerializeField] private Vector2 patrolRest = new Vector2(2f, 6f);
+        [Tooltip("Chance to walk on to the next patrol point right away instead of resting.")]
+        [SerializeField, Range(0f, 1f)] private float patrolChainChance = 0.5f;
+        [Tooltip("Chance that a rest is spent doing something, such as feeding or groaning.")]
+        [SerializeField, Range(0f, 1f)] private float idleActionChance = 0.4f;
+
+        [Header("Search")]
+        [Tooltip("Seconds it searches the place where it lost the player or heard a noise (random between x and y).")]
+        [SerializeField] private Vector2 searchDuration = new Vector2(10f, 16f);
+        [Tooltip("How far from that place it looks around.")]
+        [SerializeField, Min(0f)] private float searchRadius = 7f;
+        [Tooltip("Walking speed while searching, as a part of the normal speed.")]
+        [SerializeField, Range(0.1f, 1f)] private float searchSpeedMultiplier = 0.6f;
+        [Tooltip("Noise this many times farther than its loud radius makes the enemy come and look.")]
+        [SerializeField, Min(1f)] private float noiseInvestigateMultiplier = 1.75f;
+        [Tooltip("Calm allies this close join in when the enemy notices the player. 0 = none.")]
+        [SerializeField, Min(0f)] private float allyAlertRadius = 9f;
 
         [Header("Attack")]
         [SerializeField, Min(0f)] private float attackRange = 1.6f;
@@ -71,6 +87,13 @@ namespace ProjectOaza.AI
         public float PatrolRadius => patrolRadius;
         public float PatrolSpeedMultiplier => patrolSpeedMultiplier;
         public Vector2 PatrolRest => patrolRest;
+        public float PatrolChainChance => patrolChainChance;
+        public float IdleActionChance => idleActionChance;
+        public Vector2 SearchDuration => searchDuration;
+        public float SearchRadius => searchRadius;
+        public float SearchSpeedMultiplier => searchSpeedMultiplier;
+        public float NoiseInvestigateMultiplier => noiseInvestigateMultiplier;
+        public float AllyAlertRadius => allyAlertRadius;
         public float AttackRange => attackRange;
         public float AttackDamage => attackDamage;
         public float AttackKnockback => attackKnockback;

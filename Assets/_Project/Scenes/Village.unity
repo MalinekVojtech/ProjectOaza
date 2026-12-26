@@ -102963,6 +102963,60 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 767126211055347735, guid: 597a40701262266438603daae564def8, type: 3}
   m_PrefabInstance: {fileID: 1282824511}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1283294545
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1283294547}
+  - component: {fileID: 1283294546}
+  m_Layer: 0
+  m_Name: RandomHordes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1283294546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283294545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1626b0af9f33a345b1a69766309059e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.RandomHordes
+  table: {fileID: 11400000, guid: b93289cc895e9244187d763218e3ea38, type: 2}
+  interval: {x: 150, y: 240}
+  firstDelay: {x: 90, y: 150}
+  size: {x: 6, y: 9}
+  distance: {x: 30, y: 38}
+  spreadRadius: 4
+  spawnInterval: 0.35
+  safeRadius: 25
+  aliveShareToWait: 0.5
+  warning: A horde is coming!
+--- !u!4 &1283294547
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283294545}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1284683794
 GameObject:
   m_ObjectHideFlags: 0
@@ -133508,7 +133562,7 @@ MonoBehaviour:
     dialogueHeard: {fileID: 0}
   - text: Kill the Butcher blocking the road
     target: {fileID: 1289065891}
-    bossDefeated: {fileID: 0}
+    bossDefeated: {fileID: 11400000, guid: 2e297318bc2bbd8479882eb9e34bedcf, type: 2}
     weaponOwned: {fileID: 0}
     dialogueHeard: {fileID: 0}
   - text: Head to the city
@@ -179177,3 +179231,4 @@ SceneRoots:
   - {fileID: 46359816}
   - {fileID: 399857339}
   - {fileID: 124818704}
+  - {fileID: 1283294547}

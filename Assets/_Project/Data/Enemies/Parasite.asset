@@ -19,7 +19,7 @@ MonoBehaviour:
   tip: When it crouches, step aside. It is helpless for a moment after landing.
   isBoss: 0
   voice: {fileID: 11400000, guid: c3d6ca551d271f448aae6223db272515, type: 2}
-  maxHealth: 110
+  maxHealth: 190
   moveSpeed: 4.2
   corpseDuration: 8
   detectionRange: 17
@@ -27,6 +27,13 @@ MonoBehaviour:
   patrolRadius: 6
   patrolSpeedMultiplier: 0.3
   patrolRest: {x: 1, y: 4}
+  patrolChainChance: 0.5
+  idleActionChance: 0.4
+  searchDuration: {x: 10, y: 16}
+  searchRadius: 7
+  searchSpeedMultiplier: 0.4
+  noiseInvestigateMultiplier: 1.75
+  allyAlertRadius: 9
   attackRange: 1.5
   attackDamage: 9
   attackKnockback: 3

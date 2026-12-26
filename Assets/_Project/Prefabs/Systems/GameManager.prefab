@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7118201868143108470}
   - component: {fileID: 3216353770012081674}
   - component: {fileID: 5832783435975017278}
+  - component: {fileID: 8148684965045466678}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -53,6 +54,8 @@ MonoBehaviour:
   defaultDifficulty: {fileID: 11400000, guid: 34b1dbe97db4470448e6c4889f500c99, type: 2}
   firstScene: Coast
   menuScene: MainMenu
+  arenaDifficulty: {fileID: 0}
+  arenaHour: 19.5
 --- !u!114 &3216353770012081674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,16 +72,16 @@ MonoBehaviour:
   music:
   - mood: 1
     clip: {fileID: 8300000, guid: a92908e36793d624f94fcc07505ac045, type: 3}
-    volume: 0.5
+    volume: 0.38
   - mood: 2
     clip: {fileID: 8300000, guid: 19c46569261596942972fbb67e0322a9, type: 3}
-    volume: 0.55
+    volume: 0.41
   - mood: 3
     clip: {fileID: 8300000, guid: 4d53ada76e0e39f438b1290b33a5ef0b, type: 3}
-    volume: 0.5
+    volume: 0.38
   - mood: 4
     clip: {fileID: 8300000, guid: dc04a179b56f5be4fb401318841a9e53, type: 3}
-    volume: 0.55
+    volume: 0.41
   musicFade: 2.5
 --- !u!114 &5832783435975017278
 MonoBehaviour:
@@ -96,3 +99,17 @@ MonoBehaviour:
   fightDistance: 28
   fightHold: 6
   checkInterval: 0.5
+--- !u!114 &8148684965045466678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6965546426750307995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d2c04d8fdd15764c8a30e838e5f2cdb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.UI.FpsCounter
+  fontSize: 22
+  margin: {x: 12, y: 8}

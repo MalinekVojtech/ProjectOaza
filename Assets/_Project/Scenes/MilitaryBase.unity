@@ -16415,6 +16415,60 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1300016463996492194, guid: 50529d4b623a66d468d56c3fe0a41e4b, type: 3}
   m_PrefabInstance: {fileID: 312620012}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &314988662
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 314988664}
+  - component: {fileID: 314988663}
+  m_Layer: 0
+  m_Name: RandomHordes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &314988663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314988662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1626b0af9f33a345b1a69766309059e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.RandomHordes
+  table: {fileID: 11400000, guid: fb520ee7f83d8e64a8a4c591e35022aa, type: 2}
+  interval: {x: 150, y: 240}
+  firstDelay: {x: 90, y: 150}
+  size: {x: 6, y: 9}
+  distance: {x: 30, y: 38}
+  spreadRadius: 4
+  spawnInterval: 0.35
+  safeRadius: 25
+  aliveShareToWait: 0.5
+  warning: A horde is coming!
+--- !u!4 &314988664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 314988662}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &316412897
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22598,7 +22652,7 @@ MonoBehaviour:
   objectives:
   - text: Defeat Project Alpha
     target: {fileID: 2070850579}
-    bossDefeated: {fileID: 0}
+    bossDefeated: {fileID: 11400000, guid: 50f812438c6e3984e88eb6beac15d99d, type: 2}
     weaponOwned: {fileID: 0}
     dialogueHeard: {fileID: 0}
   - text: Escape by helicopter
@@ -111207,3 +111261,4 @@ SceneRoots:
   - {fileID: 340437399}
   - {fileID: 603664140}
   - {fileID: 1841737966}
+  - {fileID: 314988664}

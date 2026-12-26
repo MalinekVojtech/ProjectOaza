@@ -25,8 +25,15 @@ MonoBehaviour:
   detectionRange: 16
   loseRange: 35
   patrolRadius: 6
-  patrolSpeedMultiplier: 0.45
+  patrolSpeedMultiplier: 0.2
   patrolRest: {x: 3, y: 7}
+  patrolChainChance: 0.5
+  idleActionChance: 0.4
+  searchDuration: {x: 10, y: 16}
+  searchRadius: 7
+  searchSpeedMultiplier: 0.3
+  noiseInvestigateMultiplier: 1.75
+  allyAlertRadius: 9
   attackRange: 1.6
   attackDamage: 8
   attackKnockback: 3

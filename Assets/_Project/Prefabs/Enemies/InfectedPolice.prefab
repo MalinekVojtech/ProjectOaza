@@ -145,6 +145,9 @@ MonoBehaviour:
   animator: {fileID: 724503322888962900}
   handIK: {fileID: 3245957199694975919}
   moveClipSpeed: 1.66
+  walkClipSpeed: 1.66
+  canFeed: 0
+  canGroan: 0
   attackClipHitTime: 1.05
 --- !u!114 &7695089524123059412
 MonoBehaviour:

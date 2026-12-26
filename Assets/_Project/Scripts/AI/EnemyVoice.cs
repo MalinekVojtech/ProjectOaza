@@ -86,7 +86,7 @@ namespace ProjectOaza.AI
                 GameAudio.Play(voice.Attack, Mouth);
             }
 
-            wasIdle = state == enemy.IdleState || state == enemy.PatrolState;
+            wasIdle = enemy.IsCalm;
         }
 
         private void OnDamaged(DamageInfo damage)

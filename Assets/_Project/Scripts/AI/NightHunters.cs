@@ -8,7 +8,7 @@ namespace ProjectOaza.AI
 {
     /// <summary>
     /// At night, zombies keep coming out of the dark outside the view and go after the player.
-    /// Nobody comes near a safehouse, and nobody comes while the player is not in control.
+    /// Nobody comes near a safehouse, during a boss fight, or while the player is not in control.
     /// </summary>
     public sealed class NightHunters : MonoBehaviour
     {
@@ -59,7 +59,7 @@ namespace ProjectOaza.AI
             timer = interval;
             alive.RemoveAll(enemy => enemy == null || enemy.Health.IsDead);
             int limit = Mathf.Max(1, Mathf.RoundToInt(maxAlive * GameManager.Instance.Difficulty.EnemyCountMultiplier));
-            if (alive.Count < limit && input.enabled && !IsNearSafehouse())
+            if (alive.Count < limit && input.enabled && !OffscreenSpawn.IsBossFighting() && !IsNearSafehouse())
             {
                 TrySpawn();
             }
