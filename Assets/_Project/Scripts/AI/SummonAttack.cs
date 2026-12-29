@@ -44,6 +44,7 @@ namespace ProjectOaza.AI
                     Enemy minion = Instantiate(minionPrefab, hit.position, transform.rotation);
                     // Called to the fight, so they go for the player even when spawned far away.
                     minion.HuntOnStart();
+                    minion.IsBossMinion = true;
                     minions.Add(minion);
                 }
             }

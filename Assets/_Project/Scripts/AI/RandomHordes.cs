@@ -110,7 +110,7 @@ namespace ProjectOaza.AI
             int count = Mathf.Max(1, Mathf.RoundToInt(
                 Random.Range(size.x, size.y + 1) * GameManager.Instance.Difficulty.EnemyCountMultiplier));
             Quaternion facing = OffscreenSpawn.Facing(center, player.position);
-            for (int i = 0; i < count; i++)
+            for (int i = 0; i < count && !OffscreenSpawn.IsBossFighting(); i++)
             {
                 Vector2 offset = Random.insideUnitCircle * spreadRadius;
                 Vector3 position = center + new Vector3(offset.x, 0f, offset.y);

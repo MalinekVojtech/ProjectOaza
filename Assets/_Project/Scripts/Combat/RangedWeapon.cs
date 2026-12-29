@@ -25,6 +25,8 @@ namespace ProjectOaza.Combat
         public override WeaponData Data => data;
         public int Magazine { get; private set; }
         public int Reserve { get; private set; }
+        public int MaxReserve => GetMaxReserveAt(GetLevel(WeaponStat.AmmoCapacity));
+        public bool IsAmmoFull => Reserve >= MaxReserve;
         public bool IsReloading { get; private set; }
         public int MagazineSize => Mathf.RoundToInt(data.MagazineSize * GetMultiplier(WeaponStat.MagazineSize));
 
@@ -39,7 +41,7 @@ namespace ProjectOaza.Combat
         private void Awake()
         {
             Magazine = data.MagazineSize;
-            Reserve = data.StartingReserve;
+            Reserve = Mathf.Min(data.StartingReserve, MaxReserve);
 
             tracers = new BulletTracer[data.PelletCount];
             for (int i = 0; i < tracers.Length; i++)
@@ -81,11 +83,30 @@ namespace ProjectOaza.Combat
             AmmoChanged?.Invoke();
         }
 
-        /// <summary>Adds one ammo box. The multiplier comes from the difficulty.</summary>
+        /// <summary>
+        /// Adds one ammo box, up to the most the player can carry. The multiplier comes from the difficulty.
+        /// </summary>
         public void AddAmmo(float multiplier)
         {
-            Reserve += Mathf.Max(1, Mathf.RoundToInt(data.AmmoPerBox * multiplier));
+            Reserve = GetReserveAfter(Mathf.Max(1, Mathf.RoundToInt(data.AmmoPerBox * multiplier)));
             AmmoChanged?.Invoke();
+        }
+
+        /// <summary>The most spare rounds at the given level of the capacity upgrade.</summary>
+        public int GetMaxReserveAt(int level)
+        {
+            return data.MaxReserve + level * data.ReservePerUpgrade;
+        }
+
+        public override int GetMaxLevel(WeaponStat stat)
+        {
+            return stat == WeaponStat.AmmoCapacity ? data.MaxReserveUpgrades : base.GetMaxLevel(stat);
+        }
+
+        /// <summary>Spare rounds after picking up this many more.</summary>
+        public int GetReserveAfter(int rounds)
+        {
+            return Mathf.Min(Reserve + rounds, MaxReserve);
         }
 
         public override WeaponSave Capture()
@@ -100,7 +121,8 @@ namespace ProjectOaza.Combat
         {
             base.Restore(save);
             Magazine = save.magazine;
-            Reserve = save.reserve;
+            // Saves from before the limit can hold more. The upgrades are already restored above.
+            Reserve = Mathf.Min(save.reserve, MaxReserve);
             AmmoChanged?.Invoke();
         }
 

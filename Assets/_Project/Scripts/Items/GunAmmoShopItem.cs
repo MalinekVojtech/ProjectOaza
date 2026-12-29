@@ -20,7 +20,7 @@ namespace ProjectOaza.Items
 
         public override bool IsAvailable(PlayerInventory player)
         {
-            return player.Weapons.Owns(gun);
+            return player.Weapons.Owns(gun) && !Find(player).IsAmmoFull;
         }
 
         public override string GetLabel(PlayerInventory player)
@@ -30,18 +30,21 @@ namespace ProjectOaza.Items
 
         public override string GetStock(PlayerInventory player)
         {
-            return $"{Find(player).Reserve} spare";
+            RangedWeapon weapon = Find(player);
+            return $"{weapon.Reserve} / {weapon.MaxReserve}";
         }
 
         public override string GetPreview(PlayerInventory player)
         {
-            int reserve = Find(player).Reserve;
-            return $"Spare rounds  {reserve} > {reserve + Amount}";
+            RangedWeapon weapon = Find(player);
+            return weapon.IsAmmoFull
+                ? $"Spare rounds  {weapon.Reserve}"
+                : $"Spare rounds  {weapon.Reserve} > {weapon.GetReserveAfter(Amount)}";
         }
 
         public override string GetUnavailableReason(PlayerInventory player)
         {
-            return "No gun";
+            return player.Weapons.Owns(gun) ? "Full" : "No gun";
         }
 
         protected override void Apply(PlayerInventory player)

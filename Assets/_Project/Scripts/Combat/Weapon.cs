@@ -44,7 +44,12 @@ namespace ProjectOaza.Combat
 
         public bool CanUpgrade(WeaponStat stat)
         {
-            return HasStat(stat) && GetLevel(stat) < Data.MaxUpgradeLevel;
+            return HasStat(stat) && GetLevel(stat) < GetMaxLevel(stat);
+        }
+
+        public virtual int GetMaxLevel(WeaponStat stat)
+        {
+            return Data.MaxUpgradeLevel;
         }
 
         public void Upgrade(WeaponStat stat)

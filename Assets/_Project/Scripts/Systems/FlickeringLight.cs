@@ -9,6 +9,9 @@ namespace ProjectOaza.Systems
         [SerializeField, Range(0f, 1f)] private float amount = 0.35f;
         [SerializeField, Min(0f)] private float speed = 4f;
 
+        /// <summary>Extra multiplier, for example to let the fire die down.</summary>
+        public float Strength { get; set; } = 1f;
+
         private Light source;
         private float baseIntensity;
         private float seed;
@@ -23,7 +26,7 @@ namespace ProjectOaza.Systems
         private void Update()
         {
             float noise = Mathf.PerlinNoise(seed, Time.time * speed);
-            source.intensity = baseIntensity * (1f - amount * noise);
+            source.intensity = baseIntensity * Strength * (1f - amount * noise);
         }
     }
 }

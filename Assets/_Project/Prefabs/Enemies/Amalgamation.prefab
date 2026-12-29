@@ -1445,6 +1445,7 @@ GameObject:
   - component: {fileID: 1054127658551792007}
   - component: {fileID: 9114655668027271188}
   - component: {fileID: 4334260854944579546}
+  - component: {fileID: 8514794815818519998}
   m_Layer: 8
   m_Name: Amalgamation
   m_TagString: Untagged
@@ -1571,6 +1572,9 @@ MonoBehaviour:
   animator: {fileID: 5760783951916345708}
   handIK: {fileID: 0}
   moveClipSpeed: 3
+  walkClipSpeed: 0
+  canFeed: 0
+  canGroan: 0
   attackClipHitTime: 1.32
 --- !u!114 &4787733244921274143
 MonoBehaviour:
@@ -1639,6 +1643,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.SummonAttack
   data: {fileID: 11400000, guid: 43d0670943b66aa43b1905b3aca1a0c3, type: 2}
   minionPrefab: {fileID: 8262716535112117729, guid: 9c0e35f1113fa004c8a9f9f89317ee58, type: 3}
+  onlyWhenEnraged: 0
 --- !u!114 &5298657566695784565
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1682,6 +1687,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.BossProgress
   defeatDialogue: {fileID: 11400000, guid: 88ab87f487f5a2c438c8064ba2e59ecd, type: 2}
+  givesPerk: 1
 --- !u!114 &4334260854944579546
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1695,6 +1701,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoice
   hurtInterval: 0.5
+--- !u!114 &8514794815818519998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7819527701025546870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faff4730d9afecc43ab7e95952075c05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.BossCrowdClearer
+  calmRadius: 22
+  delay: 0.8
 --- !u!1 &7862290293914556956
 GameObject:
   m_ObjectHideFlags: 0

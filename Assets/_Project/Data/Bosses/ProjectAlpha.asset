@@ -20,7 +20,7 @@ MonoBehaviour:
     best ammo for him.
   isBoss: 1
   voice: {fileID: 11400000, guid: 4fed11a67f20807448de15e69d55e69e, type: 2}
-  maxHealth: 1600
+  maxHealth: 2800
   moveSpeed: 4.4
   corpseDuration: 20
   detectionRange: 14
@@ -28,6 +28,13 @@ MonoBehaviour:
   patrolRadius: 0
   patrolSpeedMultiplier: 0.4
   patrolRest: {x: 2, y: 6}
+  patrolChainChance: 0.5
+  idleActionChance: 0.4
+  searchDuration: {x: 10, y: 16}
+  searchRadius: 7
+  searchSpeedMultiplier: 0.6
+  noiseInvestigateMultiplier: 1.75
+  allyAlertRadius: 9
   attackRange: 1.6
   attackDamage: 10
   attackKnockback: 3

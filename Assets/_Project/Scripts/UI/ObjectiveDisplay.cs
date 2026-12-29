@@ -1,3 +1,4 @@
+using ProjectOaza.AI;
 using ProjectOaza.Systems;
 using TMPro;
 using UnityEngine;
@@ -47,6 +48,8 @@ namespace ProjectOaza.UI
             }
 
             text.text = objective.Text;
+            // The boss health bar takes this place, and the goal is clear.
+            text.enabled = !OffscreenSpawn.IsBossFighting();
             Transform target = objective.Target;
             Camera view = Camera.main;
             if (target == null || view == null)

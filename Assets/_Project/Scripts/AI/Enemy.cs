@@ -36,6 +36,9 @@ namespace ProjectOaza.AI
         /// <summary>Never gives up the chase, however far the player runs. Used in the arena.</summary>
         public bool IsRelentless { get; set; }
 
+        /// <summary>Called into the fight by a boss, so it stays when the boss fight begins again.</summary>
+        public bool IsBossMinion { get; set; }
+
         /// <summary>Any enemy was hit: the enemy, the hit and how much health it really lost.</summary>
         public static event Action<Enemy, DamageInfo, float> AnyDamaged;
 
@@ -88,6 +91,9 @@ namespace ProjectOaza.AI
 
         public bool IsStaggered => stateMachine.Current == StaggerState;
         public bool IsFighting => HasLivingTarget && !Health.IsDead && !IsCalm;
+
+        /// <summary>Lost the player or heard something, and is looking for them.</summary>
+        public bool IsSearching => stateMachine.Current == SearchState;
 
         /// <summary>Does not know where the player is: standing around, on patrol or searching.</summary>
         public bool IsCalm => stateMachine.Current == IdleState || stateMachine.Current == PatrolState

@@ -15,8 +15,8 @@ MonoBehaviour:
   entries:
   - pickup: {fileID: 3961769504401035238, guid: 295f13e4612e9d04dba03b7ebc72ffd8, type: 3}
     chance: 1
-    minCount: 4
-    maxCount: 6
+    minCount: 3
+    maxCount: 5
   - pickup: {fileID: 4313276320551611812, guid: 7c357745dd20385409269f68827f9262, type: 3}
     chance: 0.6
     minCount: 1

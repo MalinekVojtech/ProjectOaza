@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ShopMolotov
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.GrenadeShopItem
   displayName: Molotov
-  price: 30
+  price: 40
   category: 0
   icon: {fileID: 21300000, guid: 214c0f93b7f04b54a9e46fb92ad62b55, type: 3}
   description: A bottle of fuel and a rag. Leaves a pool of fire that burns through

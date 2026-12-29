@@ -20,7 +20,7 @@ namespace ProjectOaza.Items
             return player.Weapons.Current.CanUpgrade(stat);
         }
 
-        /// <summary>Melee weapons have no magazine, so those upgrades are not offered for them.</summary>
+        /// <summary>Melee weapons use no ammo, so those upgrades are not offered for them.</summary>
         public override bool IsVisible(PlayerInventory player)
         {
             return stat == WeaponStat.Damage || player.Weapons.Current is RangedWeapon;
@@ -29,7 +29,7 @@ namespace ProjectOaza.Items
         public override string GetStock(PlayerInventory player)
         {
             Weapon weapon = player.Weapons.Current;
-            return $"Level {weapon.GetLevel(stat)} / {weapon.Data.MaxUpgradeLevel}";
+            return $"Level {weapon.GetLevel(stat)} / {weapon.GetMaxLevel(stat)}";
         }
 
         public override string GetPreview(PlayerInventory player)
@@ -49,6 +49,10 @@ namespace ProjectOaza.Items
                 case WeaponStat.ReloadSpeed:
                     float reload = ((RangedWeaponData)weapon.Data).ReloadTime / ((RangedWeapon)weapon).PerkReloadSpeed;
                     return Compare("Reload", $"{reload / now:0.0#} s", $"{reload / next:0.0#} s", canUpgrade);
+                case WeaponStat.AmmoCapacity:
+                    RangedWeapon gun = (RangedWeapon)weapon;
+                    return Compare("Spare rounds", $"{gun.GetMaxReserveAt(level)}",
+                        $"{gun.GetMaxReserveAt(level + 1)}", canUpgrade);
                 default:
                     float damage = weapon.Data.Damage * weapon.PerkDamageMultiplier;
                     return Compare("Damage", $"{damage * now:0}", $"{damage * next:0}", canUpgrade);

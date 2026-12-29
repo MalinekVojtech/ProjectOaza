@@ -9,6 +9,11 @@ namespace ProjectOaza.Combat
         [Header("Ammo")]
         [SerializeField, Min(1)] private int magazineSize = 12;
         [SerializeField, Min(0)] private int startingReserve = 60;
+        [Tooltip("The most spare rounds the player can carry before any upgrade, not counting the magazine.")]
+        [SerializeField, Min(1)] private int maxReserve = 120;
+        [Tooltip("How many more spare rounds each capacity upgrade from the shop allows.")]
+        [SerializeField, Min(0)] private int reservePerUpgrade = 40;
+        [SerializeField, Min(0)] private int maxReserveUpgrades = 2;
         [Tooltip("Ammo from one ammo box.")]
         [SerializeField, Min(1)] private int ammoPerBox = 12;
         [SerializeField, Min(0f)] private float reloadTime = 1.2f;
@@ -34,6 +39,9 @@ namespace ProjectOaza.Combat
         public SoundData EmptySound => emptySound;
         public int MagazineSize => magazineSize;
         public int StartingReserve => startingReserve;
+        public int MaxReserve => maxReserve;
+        public int ReservePerUpgrade => reservePerUpgrade;
+        public int MaxReserveUpgrades => maxReserveUpgrades;
         public int AmmoPerBox => ammoPerBox;
         public float ReloadTime => reloadTime;
         public int PelletCount => pelletCount;

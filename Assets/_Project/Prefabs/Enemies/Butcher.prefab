@@ -1295,6 +1295,7 @@ GameObject:
   - component: {fileID: 9083563221044911550}
   - component: {fileID: 6044755902855727029}
   - component: {fileID: 1426582352235286530}
+  - component: {fileID: 3949369378053669647}
   m_Layer: 8
   m_Name: Butcher
   m_TagString: Untagged
@@ -1422,6 +1423,9 @@ MonoBehaviour:
   animator: {fileID: 784827201139051608}
   handIK: {fileID: 0}
   moveClipSpeed: 2.76
+  walkClipSpeed: 0
+  canFeed: 0
+  canGroan: 0
   attackClipHitTime: 1.32
 --- !u!114 &7767760294670706099
 MonoBehaviour:
@@ -1547,6 +1551,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.EnemyVoice
   hurtInterval: 0.5
+--- !u!114 &3949369378053669647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5512523832942140438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faff4730d9afecc43ab7e95952075c05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.AI.BossCrowdClearer
+  calmRadius: 22
+  delay: 0.8
 --- !u!1 &5922102373300442084
 GameObject:
   m_ObjectHideFlags: 0

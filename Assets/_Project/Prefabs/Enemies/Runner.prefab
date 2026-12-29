@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb3b1b50cbf76144bb02806d6ba6e40e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectOaza.Items.LootDropper
-  lootTable: {fileID: 11400000, guid: 25655df854eb41c4d82d3aecc63d5515, type: 2}
+  lootTable: {fileID: 11400000, guid: d88422a33e17d3d4e9831ea881867454, type: 2}
   nightMultiplier: 1.5
 --- !u!114 &8083593705491174404
 MonoBehaviour:

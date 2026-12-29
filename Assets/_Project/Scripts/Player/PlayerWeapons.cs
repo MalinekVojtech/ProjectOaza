@@ -201,6 +201,20 @@ namespace ProjectOaza.Player
             }
         }
 
+        /// <summary>At least one owned gun has room for more spare rounds.</summary>
+        public bool CanTakeAmmo()
+        {
+            for (int i = 0; i < weapons.Length; i++)
+            {
+                if (owned[i] && weapons[i] is RangedWeapon gun && !gun.IsAmmoFull)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>Adds one ammo box to every owned gun.</summary>
         public void AddAmmo(float multiplier)
         {

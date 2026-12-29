@@ -323,9 +323,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9b38886c2452b404296dee1d9d1cc6a2, type: 2}
   - {fileID: 11400000, guid: e780ecfd64ad67c4c80029097e98b439, type: 2}
   - {fileID: 11400000, guid: 29884cc133fd0c34aaf7fd35ed37d82e, type: 2}
+  - {fileID: 11400000, guid: 9bd3b4398f96cee4183418c1c51edbef, type: 2}
   - {fileID: 11400000, guid: 0a18ed33595ccae44a91fbd96ea09f72, type: 2}
   isRadio: 1
   radioProp: {fileID: 2106893679499588141}
+  arena: {fileID: 0}
 --- !u!208 &8490243514033242187
 NavMeshObstacle:
   m_ObjectHideFlags: 0

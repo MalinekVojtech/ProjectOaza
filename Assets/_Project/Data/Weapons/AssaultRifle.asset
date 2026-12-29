@@ -29,6 +29,9 @@ MonoBehaviour:
   equipSound: {fileID: 11400000, guid: 951bb9c35d520b149bd6832f1c46f3cc, type: 2}
   magazineSize: 30
   startingReserve: 90
+  maxReserve: 180
+  reservePerUpgrade: 60
+  maxReserveUpgrades: 2
   ammoPerBox: 20
   reloadTime: 1.6
   pelletCount: 1

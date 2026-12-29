@@ -12,12 +12,12 @@ namespace ProjectOaza.Items
 
         public override bool IsAvailable(PlayerInventory player)
         {
-            return CountGuns(player) > 0;
+            return player.Weapons.CanTakeAmmo();
         }
 
         public override string GetUnavailableReason(PlayerInventory player)
         {
-            return "No guns";
+            return CountGuns(player) > 0 ? "Full" : "No guns";
         }
 
         public override string GetStock(PlayerInventory player)
@@ -34,7 +34,7 @@ namespace ProjectOaza.Items
                 if (weapon is RangedWeapon gun && player.Weapons.Owns(weapon.Data))
                 {
                     int amount = ((RangedWeaponData)gun.Data).AmmoPerBox * boxes;
-                    preview += $"{gun.Data.DisplayName}  {gun.Reserve} > {gun.Reserve + amount}\n";
+                    preview += $"{gun.Data.DisplayName}  {gun.Reserve} > {gun.GetReserveAfter(amount)} / {gun.MaxReserve}\n";
                 }
             }
 

@@ -52,7 +52,7 @@ namespace ProjectOaza.AI
         private IEnumerator Spawn()
         {
             int finalCount = Mathf.RoundToInt(count * GameManager.Instance.Difficulty.EnemyCountMultiplier);
-            for (int i = 0; i < finalCount; i++)
+            for (int i = 0; i < finalCount && !OffscreenSpawn.IsBossFighting(); i++)
             {
                 Transform point = spawnPoints[i % spawnPoints.Length];
                 Vector2 offset = Random.insideUnitCircle * spawnRadius;

@@ -5,6 +5,7 @@ namespace ProjectOaza.Combat
     {
         Damage,
         MagazineSize,
-        ReloadSpeed
+        ReloadSpeed,
+        AmmoCapacity
     }
 }
